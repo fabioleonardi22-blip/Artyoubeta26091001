@@ -221,7 +221,7 @@ window.addEventListener('beforeunload',stopScanner);
 ArtyouGoogleAuth.init({
   buttonId:'googleLoginButton',
   statusId:'loginStatus',
-  roles:['admin','staff'],
+  roles:['admin','staff','teacher'],
   onAuthorized:function(){
     $('loginOverlay').classList.remove('show');
     setTimeout(async()=>{await loadStats();await startScanner();},250);

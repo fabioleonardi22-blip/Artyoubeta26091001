@@ -13,7 +13,7 @@ module.exports=async function handler(req,res){
   applyRateLimitHeaders(res,general);if(!general.ok)return rejectRateLimited(res,general);
 
   let auth;
-  try{auth=await requireUser(req,["admin","staff"]);}
+  try{auth=await requireUser(req,["admin","staff","teacher"]);}
   catch(authErr){const code=String(authErr&&authErr.message||"auth_error");return res.status(authErrorStatus(code)).json({ok:false,errore:code});}
 
   let body=req.body||{};
