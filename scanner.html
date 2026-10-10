@@ -33,7 +33,7 @@
     .primary{background:var(--orange);color:#211300}.secondary{background:#2a333a;color:#fff}.success{background:var(--green);color:white}.danger{background:var(--red);color:white}
     .manual{display:flex;gap:8px}.manual input,.pinbox input{flex:1;min-width:0;border-radius:11px;border:1px solid #46525a;background:#0f1418;color:#fff;padding:13px;font-size:16px;text-transform:uppercase}
     .hint{font-size:13px;color:var(--muted);line-height:1.45;margin-top:8px}.result{display:none;background:#fff;color:#111;border-radius:18px;padding:20px;border:4px solid transparent}
-    .result.show{display:block}.result.ok{border-color:#43a047}.result.warn{border-color:#d59a22}.result.bad{border-color:#c33}
+    .result.show{display:block}.result .entry-confirm{margin-top:14px;padding:14px;border-radius:12px;font-size:22px;font-weight:900;text-align:center}.result.ok .entry-confirm{background:#e6f4e7;color:#1b5e20}.result.warn .entry-confirm{background:#fff4dc;color:#7a4b00}.result.bad .entry-confirm{background:#fde8e8;color:#8e1b1b}.result.ok{border-color:#43a047}.result.warn{border-color:#d59a22}.result.bad{border-color:#c33}
     .state{font-weight:900;font-size:23px;margin-bottom:14px}.name{font-size:28px;font-weight:900}.event{margin-top:8px;color:#3e474d;font-size:17px;line-height:1.4}
     .meta{display:grid;gap:7px;margin-top:14px}.code{margin-top:16px;background:#12171b;color:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:800;letter-spacing:.5px}
     button:disabled{opacity:.55;cursor:wait}.card[hidden]{display:none}.check{width:100%;margin-top:16px;font-size:18px;min-height:60px}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
@@ -82,7 +82,7 @@
 
     <section id="result" class="result" role="status" aria-live="polite"></section>
     <section id="entryActions" class="card" hidden>
-      <div id="entryHint" class="hint">La scansione verifica il biglietto. Premi Conferma ingresso solo quando le persone entrano.</div>
+      <div id="entryHint" class="hint">La scansione registra subito l'ingresso.</div>
       <button id="checkinBtn" type="button" class="success check" data-action="checkin" style="display:none">✓ CONFERMA INGRESSO</button>
       <button id="nextBtn" type="button" class="secondary check" data-action="scanAnother" style="display:none">↻ SCANSIONA ALTRO BIGLIETTO</button>
     </section>
@@ -99,6 +99,6 @@
   </div>
 </div>
 
-<script src="/js/scanner-app.js"></script>
+<script src="/js/scanner-app.js?v=20261011"></script>
 </body>
 </html>

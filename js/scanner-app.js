@@ -130,79 +130,55 @@ function pauseScannerForResult(){
     }
   }catch(e){}
 }
+// 11/10/2026: la scansione registra subito l'ingresso (una sola chiamata scanner_checkin).
+// Lo Script Google rifiuta da solo i biglietti annullati, già entrati o inesistenti
+// e in quei casi restituisce i dati del biglietto, che vengono mostrati con l'avviso.
 async function lookup(code){
-  current=null;$('checkinBtn').style.display='none';$('entryActions').hidden=false;
-  $('status').textContent='Verifica prenotazione…';
+  current=null;$('checkinBtn').style.display='none';$('entryActions').hidden=false;$('nextBtn').style.display='none';
+  $('entryHint').textContent='';
+  const el=$('result');el.className='result show';el.innerHTML='<div class="state">⏳ REGISTRO L\'INGRESSO…</div><div class="code">'+esc(code)+'</div>';try{el.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
+  $('status').textContent='Registro ingresso…';
   try{
-    const r=await api('lookup',code);
-    if(!r.trovato){
-      renderBad('❌ PRENOTAZIONE NON TROVATA',code);
-      $('nextBtn').style.display='block';
-      $('status').textContent='Biglietto non trovato';
-      busy=false;
-      return;
+    const r=await api('checkin',code);
+    if(r.ok&&r.prenotazione){
+      current=r.prenotazione;
+      renderEntry(current,'ok','✅ INGRESSO CONFERMATO');
+      $('entryHint').textContent='Ingresso salvato. Puoi scansionare il prossimo biglietto.';
+      $('status').textContent='Ingresso confermato';
+      if(navigator.vibrate)navigator.vibrate([100,60,100]);
+      loadStats(current.evento);
+    }else if(r.prenotazione){
+      current=r.prenotazione;
+      const err=String(r.errore||'');
+      if(err==='gia_presente'){
+        renderEntry(current,'warn','⚠️ INGRESSO GIÀ CONFERMATO IN PRECEDENZA');
+        $('entryHint').textContent='Questo biglietto era già stato usato: non viene registrato un secondo ingresso.';
+      }else{
+        renderEntry(current,'bad',err==='prenotazione_annullata'?'❌ PRENOTAZIONE ANNULLATA · NON FAR ENTRARE':'❌ INGRESSO NON REGISTRATO');
+        $('entryHint').textContent='Ingresso non registrato.';
+      }
+      if(navigator.vibrate)navigator.vibrate([300]);
+      $('status').textContent='Ingresso non registrato';
+      loadStats(current.evento);
+    }else{
+      renderBad(r.errore==='prenotazione_non_trovata'?'❌ PRENOTAZIONE NON TROVATA · NON FAR ENTRARE':'❌ INGRESSO NON REGISTRATO',code);
+      if(navigator.vibrate)navigator.vibrate([300]);
+      $('status').textContent='Ingresso non registrato';
     }
-    current=r.prenotazione;
-    renderBooking(current);
-    loadStats(current.evento);
-    $('nextBtn').style.display='block';
-    $('status').textContent='Prenotazione trovata';
-    busy=false;
   }catch(e){
-    renderBad('❌ ERRORE',e.message);
-    $('nextBtn').style.display='block';
-    $('status').textContent='Errore verifica';
-    busy=false;
+    renderBad('❌ ERRORE · INGRESSO NON REGISTRATO',e.message);
+    $('status').textContent='Errore';
   }
+  $('nextBtn').style.display='block';
+  try{$('result').scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
+  busy=false;
 }
-function renderBooking(p){
-  let cls='ok',state='✅ BIGLIETTO VERIFICATO · INGRESSO DA CONFERMARE';
-  const btn=$('checkinBtn');
-  btn.disabled=false;$('entryActions').hidden=false;$('entryHint').textContent='La scansione verifica il biglietto. Premi Conferma ingresso solo quando le persone entrano.';
-  const stateCode=String(p.stato||'').toUpperCase();
-  if(stateCode==='ANNULLATA'||stateCode==='ANNULLATO'||stateCode==='SCADUTO'||stateCode==='SCADUTA'){
-    cls='bad';state=/SCADUT/.test(stateCode)?'❌ PRENOTAZIONE SCADUTA':'❌ PRENOTAZIONE ANNULLATA';btn.style.display='none';$('entryHint').textContent='Questo biglietto non consente di confermare un ingresso.';
-  }
-  else if(stateCode==='PRESENTE'||p.checkin){
-    cls='warn';state='⚠️ INGRESSO GIÀ CONFERMATO';btn.style.display='none';$('entryHint').textContent='Ingresso già registrato. Non viene creato un secondo ingresso.';
-  }
-  else{
-    btn.style.display='block';
-    btn.textContent='✓ CONFERMA INGRESSO · '+String(p.posti)+' '+(Number(p.posti)===1?'persona':'persone');
-  }
+function renderEntry(p,cls,state){
   const el=$('result');el.className='result show '+cls;
-  el.innerHTML='<div class="state">'+state+'</div><div class="name">'+esc(p.nome)+' '+esc(p.cognome)+'</div><div class="event"><strong>'+esc(p.titolo)+'</strong><br>'+esc(p.dataEvento)+(p.oraEvento?' · '+esc(p.oraEvento):'')+'</div><div class="meta"><div>Posti: <strong>'+esc(p.posti)+'</strong></div><div>Stato: <strong>'+esc(p.stato)+'</strong></div>'+(p.checkin?'<div>Check-in: <strong>'+esc(p.checkin)+'</strong></div>':'')+'</div><div class="code">'+esc(p.codice)+'</div>';
+  const persone=Number(p.posti)===1?'persona':'persone';
+  el.innerHTML='<div class="name">'+esc(p.nome)+' '+esc(p.cognome)+'</div><div class="event"><strong>'+esc(p.titolo)+'</strong><br>'+esc(p.dataEvento)+(p.oraEvento?' · '+esc(p.oraEvento):'')+'</div><div class="meta"><div>Ingressi: <strong>'+esc(p.posti)+' '+persone+'</strong></div><div>Stato: <strong>'+esc(p.stato)+'</strong></div>'+(p.checkin?'<div>Check-in: <strong>'+esc(p.checkin)+'</strong></div>':'')+'</div><div class="code">'+esc(p.codice)+'</div><div class="state entry-confirm">'+state+'</div>';
 }
-function renderBad(title,text){current=null;$('checkinBtn').style.display='none';$('entryActions').hidden=false;$('entryHint').textContent='Ingresso non confermato. Verifica nuovamente il biglietto prima di procedere.';const el=$('result');el.className='result show bad';el.innerHTML='<div class="state">'+esc(title)+'</div><div class="event">'+esc(text||'')+'</div>'}
-async function checkin(){
-  if(!current||!current.codice||busy||/^(PRESENTE|ANNULLATA|ANNULLATO|SCADUTO|SCADUTA)$/.test(String(current.stato||'').toUpperCase())||current.checkin)return;
-  busy=true;$('checkinBtn').disabled=true;$('nextBtn').disabled=true;$('status').textContent='Confermo ingresso…';
-  try{
-    const r=await api('checkin',current.codice);
-    if(!r.ok){
-      if(r.prenotazione){current=r.prenotazione;renderBooking(current)}
-      else renderBad('❌ CHECK-IN NON RIUSCITO',r.errore||'');
-      $('nextBtn').style.display='block';
-      $('status').textContent='Check-in non riuscito';
-      busy=false;
-      return;
-    }
-    current=r.prenotazione;
-    $('checkinBtn').style.display='none';
-    $('nextBtn').style.display='block';
-    const el=$('result');el.className='result show ok';
-    el.innerHTML='<div class="state">✅ INGRESSO CONFERMATO</div><div class="name">'+esc(current.nome)+' '+esc(current.cognome)+'</div><div class="event"><strong>'+esc(current.titolo)+'</strong><br>'+esc(current.dataEvento)+(current.oraEvento?' · '+esc(current.oraEvento):'')+'</div><div class="meta"><div>Ingressi: <strong>'+esc(current.posti)+'</strong></div><div>Check-in: <strong>'+esc(current.checkin)+'</strong></div></div><div class="code">'+esc(current.codice)+'</div>';
-    $('status').textContent='Ingresso confermato';$('entryHint').textContent='Ingresso salvato. Ora puoi scansionare il prossimo biglietto.';
-    loadStats(current.evento);
-    if(navigator.vibrate)navigator.vibrate([100,60,100]);
-    busy=false;
-  }catch(e){
-    renderBad('❌ ERRORE CHECK-IN',e.message);
-    $('nextBtn').style.display='block';
-    $('status').textContent='Errore check-in';
-    busy=false;
-  }finally{$('checkinBtn').disabled=false;$('nextBtn').disabled=false}
-}
+function renderBad(title,text){current=null;$('checkinBtn').style.display='none';$('entryActions').hidden=false;$('entryHint').textContent='Ingresso non registrato. Verifica il biglietto prima di far entrare.';const el=$('result');el.className='result show bad';el.innerHTML='<div class="event">'+esc(text||'')+'</div><div class="state entry-confirm">'+esc(title)+'</div>'}
 async function scanAnother(){
   if(busy)return;
   current=null;
@@ -234,5 +210,5 @@ ArtyouGoogleAuth.init({
 });
 
 // Pulsanti collegati qui invece che con onclick="" (consentito dalla CSP senza unsafe-inline).
-document.addEventListener("click",function(e){var b=e.target.closest("[data-action]");if(!b)return;var fn={startScanner:startScanner,stopScanner:stopScanner,checkin:checkin,scanAnother:scanAnother,manualLookup:manualLookup}[b.dataset.action];if(fn)fn();});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-action]");if(!b)return;var fn={startScanner:startScanner,stopScanner:stopScanner,scanAnother:scanAnother,manualLookup:manualLookup}[b.dataset.action];if(fn)fn();});
 

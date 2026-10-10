@@ -1,4 +1,4 @@
-const CACHE="artyou-scanner-v1";
+const CACHE="artyou-scanner-v2";
 const CORE=[
   "/scanner.html",
   "/img/favicon-192.png",
