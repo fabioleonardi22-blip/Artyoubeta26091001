@@ -1,3 +1,4 @@
+// Versione aggiornata dello script reale: google-apps-script/Codice-produzione.gs
 // ATTENZIONE: copia storica, NON coincide con lo script in produzione.
 // Non incollarla nell'editor Apps Script: cancellerebbe scanner, piano operativo,
 // gestionale e scheda Capienza. L'azione "registra" per lo script reale è in
