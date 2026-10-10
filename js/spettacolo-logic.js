@@ -8,7 +8,8 @@ class Component extends DCLogic {
     this.onHash = function () { self.setState({ h: window.location.hash }); };
     this.onBookingCode = function (ev) {
       var code = ev && ev.detail ? String(ev.detail) : "";
-      self.setState({ bookingCode: code });
+      // Prenotazione riuscita: mostra il riquadro "Prenotazione confermata!" con il codice.
+      if (code) self.setState({ bookingCode: code, confirmed: true });
     };
     this.onEventsLoaded = function () { self.setState({ eventsVersion: Date.now() }); };
     window.addEventListener("hashchange", this.onHash);
