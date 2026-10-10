@@ -36,9 +36,9 @@ function render(){
  if(!filtered.length){tb.innerHTML='<tr><td colspan="9" class="empty">Nessun evento corrisponde ai filtri.</td></tr>';cards.innerHTML='<div class="empty">Nessun evento corrisponde ai filtri.</div>';return}
  filtered.forEach(function(x){
    var pct=x.cap>0?Math.round((x.booked/x.cap)*100):0,st=statusFor(x.free,x.cap),tr=document.createElement("tr");
-   tr.innerHTML='<td>'+esc(x.date||"—")+'</td><td><b>'+esc(x.title)+'</b></td><td>'+esc(x.category)+'</td><td class="center">'+x.cap+'</td><td class="center"><b>'+x.booked+'</b></td><td class="center">'+x.free+'</td><td>'+pct+'%</td><td><span class="badge '+st.cls+'">'+st.label+'</span></td><td class="no-print"><div class="action-set"><button class="icon-btn" title="Apri">◉</button><a class="icon-btn edit" title="Modifica" href="/gestionale.html" style="display:grid;place-items:center">✎</a></div></td>';
+   tr.innerHTML='<td>'+esc(x.date||"—")+'</td><td><b>'+esc(x.title)+'</b></td><td>'+esc(x.category)+'</td><td class="center">'+x.cap+'</td><td class="center"><b>'+x.booked+'</b></td><td class="center">'+x.free+'</td><td>'+pct+'%</td><td><span class="badge '+st.cls+'">'+st.label+'</span></td><td class="no-print"><div class="action-set"><button class="icon-btn" data-booking-event="'+esc(x.id)+'" title="Elenco prenotazioni" aria-label="Elenco prenotazioni di '+esc(x.title)+'">👥</button><a class="icon-btn edit" title="Modifica" href="/gestionale.html" style="display:grid;place-items:center">✎</a></div></td>';
    tb.appendChild(tr);
-   var c=document.createElement("div");c.className="mcard";c.innerHTML='<div class="mhead"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.date)+'</div></div><span class="badge '+st.cls+'">'+st.label+'</span></div><div class="mgrid"><div class="mini"><b>'+x.booked+'</b><span>Prenotati</span></div><div class="mini"><b>'+x.free+'</b><span>Liberi</span></div><div class="mini"><b>'+x.cap+'</b><span>Capienza</span></div></div>';cards.appendChild(c)
+   var c=document.createElement("div");c.className="mcard";c.innerHTML='<div class="mhead"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.date)+'</div></div><span class="badge '+st.cls+'">'+st.label+'</span></div><div class="mgrid"><div class="mini"><b>'+x.booked+'</b><span>Prenotati</span></div><div class="mini"><b>'+x.free+'</b><span>Liberi</span></div><div class="mini"><b>'+x.cap+'</b><span>Capienza</span></div></div>';var open=document.createElement("button");open.className="btn btn-primary booking-open";open.textContent="Elenco prenotazioni";open.setAttribute("data-booking-event",x.id);c.appendChild(open);cards.appendChild(c)
  });
 }
 function updateStats(){
@@ -61,6 +61,68 @@ function exportExcel(){
  var xml='<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Prenotazioni"><Table>'+rows.map(function(r){return"<Row>"+r.map(function(v){return'<Cell><Data ss:Type="String">'+xlsEsc(v)+'</Data></Cell>'}).join("")+"</Row>"}).join("")+'</Table></Worksheet></Workbook>';
  var blob=new Blob([xml],{type:"application/vnd.ms-excel;charset=utf-8"}),a=document.createElement("a"),d=new Date().toISOString().slice(0,10);a.href=URL.createObjectURL(blob);a.download="Prenotazioni_ArtyouRoma_"+d+".xls";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},100)
 }
+
+var detail=document.createElement("dialog");detail.className="booking-detail";
+detail.innerHTML='<div class="booking-detail-head"><h2 id="bookingDetailTitle">Prenotazioni</h2><button type="button" class="btn btn-soft" id="bookingDetailClose" aria-label="Chiudi elenco prenotazioni">Chiudi</button></div><p id="bookingDetailStatus" role="status" aria-live="polite"></p><div class="booking-detail-scroll"><table class="booking-detail-table"><thead><tr><th>Nome</th><th>Cognome</th><th>Email</th><th>Telefono</th><th>Posti</th><th>Data</th><th>Codice</th><th>Stato</th><th>Azioni</th></tr></thead><tbody id="bookingDetailRows"></tbody></table></div><button type="button" class="btn btn-soft" id="bookingDetailMore" hidden>Carica altre prenotazioni</button>';
+detail.setAttribute("aria-labelledby","bookingDetailTitle");document.body.appendChild(detail);
+var selectedEvent="",detailVersion=0,nextCursor=null,cancelling=false,loadingDetails=false;
+var statusLabels={HOLD:"In attesa di pagamento",RISERVATO:"Riservata",PAGATO:"Pagata",SCADUTO:"Scaduta",ANNULLATO:"Annullata"};
+function detailMessage(message){$("bookingDetailStatus").textContent=message}
+function renderBooking(b){
+ var tr=document.createElement("tr");
+ [b.firstName,b.lastName,b.email,b.phone,b.seats,b.date,b.code,statusLabels[b.status]||b.status].forEach(function(value){var td=document.createElement("td");td.textContent=value==null||value===""?"—":String(value);tr.appendChild(td)});
+ var action=document.createElement("td");
+ if(["HOLD","RISERVATO","PAGATO"].indexOf(b.status)>=0){
+   var button=document.createElement("button");button.type="button";button.className="btn booking-cancel";button.textContent="Annulla prenotazione";button.setAttribute("aria-label","Annulla prenotazione "+b.code+" di "+b.firstName+" "+b.lastName);button.disabled=cancelling;
+   button.onclick=function(){cancelBooking(b)};action.appendChild(button);
+ }else{action.textContent=b.status==="ANNULLATO"?"Conservata nello storico":"—"}
+ tr.appendChild(action);$("bookingDetailRows").appendChild(tr);
+}
+async function loadDetails(append){
+ if(!selectedEvent)return;
+ var event=selectedEvent,version=++detailVersion,cursor=append?nextCursor:null;
+ loadingDetails=true;$("bookingDetailMore").disabled=true;
+ if(!append)$("bookingDetailRows").replaceChildren();
+ detailMessage("Caricamento prenotazioni…");
+ try{
+   var result=await getJSON(endpoint+"?event="+encodeURIComponent(event)+(cursor?"&cursor="+encodeURIComponent(cursor):""));
+   if(version!==detailVersion||event!==selectedEvent)return;
+   if(!result.ok)throw new Error("Risposta non valida");
+   (result.bookings||[]).forEach(renderBooking);nextCursor=result.nextCursor;
+   $("bookingDetailMore").hidden=!nextCursor;
+   detailMessage($("bookingDetailRows").children.length?"Sono incluse le prenotazioni annullate. Scorri la tabella per vedere tutte le informazioni.":"Nessuna prenotazione per questo evento.");
+ }catch(error){
+   if(version===detailVersion){detailMessage("Impossibile caricare le prenotazioni. Chiudi e riapri l’elenco per riprovare.");$("bookingDetailMore").hidden=!append;}
+ }finally{if(version===detailVersion){loadingDetails=false;$("bookingDetailMore").disabled=false}}
+}
+function openDetails(event){
+ if(cancelling)return;
+ selectedEvent=event;nextCursor=null;$("bookingDetailMore").hidden=true;
+ var item=data.find(function(x){return x.id===event});$("bookingDetailTitle").textContent="Prenotazioni · "+(item?item.title:event);
+ if(!detail.open)detail.showModal();loadDetails(false);
+}
+async function cancelBooking(booking){
+ if(cancelling||loadingDetails)return;
+ var warning="Annullare la prenotazione "+booking.code+" di "+booking.firstName+" "+booking.lastName+" ("+booking.seats+" posti)? I posti saranno liberati e la prenotazione resterà nello storico.";
+ if(booking.status==="PAGATO")warning+=" Il rimborso non viene eseguito automaticamente.";
+ if(!window.confirm(warning))return;
+ cancelling=true;detail.querySelectorAll(".booking-cancel").forEach(function(button){button.disabled=true});$("bookingDetailMore").disabled=true;
+ detailMessage("Annullamento in corso…");
+ try{
+   var response=await fetch("/api/booking-admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"annulla",id:booking.code})});
+   var result=await response.json();
+   if(!response.ok||!result.ok)throw new Error(result.errore||"annullamento_non_riuscito");
+   cancelling=false;await loadDetails(false);refresh();
+   detailMessage("Prenotazione "+booking.code+" annullata. I posti sono stati liberati; la prenotazione resta nello storico.");
+ }catch(error){detailMessage("Annullamento non confermato. Riapri l’elenco per verificare lo stato prima di riprovare. Nessun rimborso automatico.")}
+ finally{cancelling=false;detail.querySelectorAll(".booking-cancel").forEach(function(button){button.disabled=false});$("bookingDetailMore").disabled=false}
+}
+$("bookingDetailClose").onclick=function(){if(cancelling){detailMessage("Attendi la conclusione dell’annullamento.");return}detail.close()};
+detail.addEventListener("cancel",function(event){if(cancelling)event.preventDefault()});
+detail.addEventListener("close",function(){selectedEvent="";detailVersion++;loadingDetails=false});
+$("bookingDetailMore").onclick=function(){if(!loadingDetails&&!cancelling)loadDetails(true)};
+["rows","cards"].forEach(function(id){$(id).addEventListener("click",function(event){var button=event.target.closest("[data-booking-event]");if(button)openDetails(button.getAttribute("data-booking-event"))})});
+
 $("refresh").onclick=refresh;$("printBtn").onclick=function(){window.print()};$("exportBtn").onclick=exportExcel;
 ["eventFilter","typeFilter","statusFilter","fromDate","toDate"].forEach(function(id){$(id).addEventListener("change",applyFilters)});$("search").addEventListener("input",applyFilters);
 $("clearFilters").onclick=function(){$("eventFilter").value="all";$("typeFilter").value="all";$("statusFilter").value="all";$("fromDate").value="";$("toDate").value="";$("search").value="";applyFilters()};
@@ -75,3 +137,4 @@ ArtyouGoogleAuth.init({
   }
 });
 })();
+
