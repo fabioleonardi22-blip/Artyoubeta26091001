@@ -114,6 +114,7 @@ async function onScan(text){
   await lookup(code);
 }
 function manualLookup(){
+  if(busy)return;
   const c=$('manualCode').value.trim();
   if(!c)return flash('Inserisci il codice prenotazione.');
   busy=true;
@@ -130,6 +131,7 @@ function pauseScannerForResult(){
   }catch(e){}
 }
 async function lookup(code){
+  current=null;$('checkinBtn').style.display='none';$('entryActions').hidden=false;
   $('status').textContent='Verifica prenotazione…';
   try{
     const r=await api('lookup',code);
@@ -154,25 +156,27 @@ async function lookup(code){
   }
 }
 function renderBooking(p){
-  let cls='ok',state='✅ PRENOTAZIONE VALIDA';
+  let cls='ok',state='✅ BIGLIETTO VERIFICATO · INGRESSO DA CONFERMARE';
   const btn=$('checkinBtn');
-  if(p.stato==='ANNULLATA'){
-    cls='bad';state='❌ PRENOTAZIONE ANNULLATA';btn.style.display='none';
+  btn.disabled=false;$('entryActions').hidden=false;$('entryHint').textContent='La scansione verifica il biglietto. Premi Conferma ingresso solo quando le persone entrano.';
+  const stateCode=String(p.stato||'').toUpperCase();
+  if(stateCode==='ANNULLATA'||stateCode==='ANNULLATO'||stateCode==='SCADUTO'||stateCode==='SCADUTA'){
+    cls='bad';state=/SCADUT/.test(stateCode)?'❌ PRENOTAZIONE SCADUTA':'❌ PRENOTAZIONE ANNULLATA';btn.style.display='none';$('entryHint').textContent='Questo biglietto non consente di confermare un ingresso.';
   }
-  else if(p.stato==='PRESENTE'){
-    cls='warn';state='⚠️ GIÀ ENTRATO';btn.style.display='none';
+  else if(stateCode==='PRESENTE'||p.checkin){
+    cls='warn';state='⚠️ INGRESSO GIÀ CONFERMATO';btn.style.display='none';$('entryHint').textContent='Ingresso già registrato. Non viene creato un secondo ingresso.';
   }
   else{
     btn.style.display='block';
-    btn.textContent='✓ REGISTRA INGRESSO · '+esc(p.posti)+' '+(Number(p.posti)===1?'posto':'posti');
+    btn.textContent='✓ CONFERMA INGRESSO · '+String(p.posti)+' '+(Number(p.posti)===1?'persona':'persone');
   }
   const el=$('result');el.className='result show '+cls;
   el.innerHTML='<div class="state">'+state+'</div><div class="name">'+esc(p.nome)+' '+esc(p.cognome)+'</div><div class="event"><strong>'+esc(p.titolo)+'</strong><br>'+esc(p.dataEvento)+(p.oraEvento?' · '+esc(p.oraEvento):'')+'</div><div class="meta"><div>Posti: <strong>'+esc(p.posti)+'</strong></div><div>Stato: <strong>'+esc(p.stato)+'</strong></div>'+(p.checkin?'<div>Check-in: <strong>'+esc(p.checkin)+'</strong></div>':'')+'</div><div class="code">'+esc(p.codice)+'</div>';
 }
-function renderBad(title,text){const el=$('result');el.className='result show bad';el.innerHTML='<div class="state">'+esc(title)+'</div><div class="event">'+esc(text||'')+'</div>'}
+function renderBad(title,text){current=null;$('checkinBtn').style.display='none';$('entryActions').hidden=false;$('entryHint').textContent='Ingresso non confermato. Verifica nuovamente il biglietto prima di procedere.';const el=$('result');el.className='result show bad';el.innerHTML='<div class="state">'+esc(title)+'</div><div class="event">'+esc(text||'')+'</div>'}
 async function checkin(){
-  if(!current||!current.codice||busy)return;
-  busy=true;$('status').textContent='Registro ingresso…';
+  if(!current||!current.codice||busy||/^(PRESENTE|ANNULLATA|ANNULLATO|SCADUTO|SCADUTA)$/.test(String(current.stato||'').toUpperCase())||current.checkin)return;
+  busy=true;$('checkinBtn').disabled=true;$('nextBtn').disabled=true;$('status').textContent='Confermo ingresso…';
   try{
     const r=await api('checkin',current.codice);
     if(!r.ok){
@@ -187,8 +191,8 @@ async function checkin(){
     $('checkinBtn').style.display='none';
     $('nextBtn').style.display='block';
     const el=$('result');el.className='result show ok';
-    el.innerHTML='<div class="state">✅ INGRESSO REGISTRATO</div><div class="name">'+esc(current.nome)+' '+esc(current.cognome)+'</div><div class="event"><strong>'+esc(current.titolo)+'</strong><br>'+esc(current.dataEvento)+(current.oraEvento?' · '+esc(current.oraEvento):'')+'</div><div class="meta"><div>Ingressi: <strong>'+esc(current.posti)+'</strong></div><div>Check-in: <strong>'+esc(current.checkin)+'</strong></div></div><div class="code">'+esc(current.codice)+'</div>';
-    $('status').textContent='Ingresso registrato';
+    el.innerHTML='<div class="state">✅ INGRESSO CONFERMATO</div><div class="name">'+esc(current.nome)+' '+esc(current.cognome)+'</div><div class="event"><strong>'+esc(current.titolo)+'</strong><br>'+esc(current.dataEvento)+(current.oraEvento?' · '+esc(current.oraEvento):'')+'</div><div class="meta"><div>Ingressi: <strong>'+esc(current.posti)+'</strong></div><div>Check-in: <strong>'+esc(current.checkin)+'</strong></div></div><div class="code">'+esc(current.codice)+'</div>';
+    $('status').textContent='Ingresso confermato';$('entryHint').textContent='Ingresso salvato. Ora puoi scansionare il prossimo biglietto.';
     loadStats(current.evento);
     if(navigator.vibrate)navigator.vibrate([100,60,100]);
     busy=false;
@@ -197,16 +201,17 @@ async function checkin(){
     $('nextBtn').style.display='block';
     $('status').textContent='Errore check-in';
     busy=false;
-  }
+  }finally{$('checkinBtn').disabled=false;$('nextBtn').disabled=false}
 }
 async function scanAnother(){
+  if(busy)return;
   current=null;
   busy=false;
   $('manualCode').value='';
   $('checkinBtn').style.display='none';
   $('nextBtn').style.display='none';
   $('result').className='result';
-  $('result').innerHTML='';
+  $('result').innerHTML='';$('entryActions').hidden=true;
   try{
     if(qr && active){
       qr.resume();
@@ -230,3 +235,4 @@ ArtyouGoogleAuth.init({
 
 // Pulsanti collegati qui invece che con onclick="" (consentito dalla CSP senza unsafe-inline).
 document.addEventListener("click",function(e){var b=e.target.closest("[data-action]");if(!b)return;var fn={startScanner:startScanner,stopScanner:stopScanner,checkin:checkin,scanAnother:scanAnother,manualLookup:manualLookup}[b.dataset.action];if(fn)fn();});
+

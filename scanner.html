@@ -36,7 +36,7 @@
     .result.show{display:block}.result.ok{border-color:#43a047}.result.warn{border-color:#d59a22}.result.bad{border-color:#c33}
     .state{font-weight:900;font-size:23px;margin-bottom:14px}.name{font-size:28px;font-weight:900}.event{margin-top:8px;color:#3e474d;font-size:17px;line-height:1.4}
     .meta{display:grid;gap:7px;margin-top:14px}.code{margin-top:16px;background:#12171b;color:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:800;letter-spacing:.5px}
-    .check{width:100%;margin-top:16px;font-size:18px;min-height:60px}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+    button:disabled{opacity:.55;cursor:wait}.card[hidden]{display:none}.check{width:100%;margin-top:16px;font-size:18px;min-height:60px}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
     .overlay.show{display:flex}.login{background:#fff;color:#111;max-width:360px;width:100%;border-radius:18px;padding:22px}.login h2{margin:0 0 8px}.pinbox{display:flex;gap:8px;margin-top:16px}
     .stats{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:#12171b;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.stats-title{font-size:13px;color:var(--muted);margin-bottom:3px}.stats-event{font-weight:800;font-size:17px}.stats-count{font-size:28px;font-weight:900;white-space:nowrap}.status{text-align:center;color:var(--muted);font-size:12px}.flash{display:none;padding:13px;border-radius:12px;background:#4b2020;color:#ffdede;font-weight:700}.flash.show{display:block}
     .install-card{display:flex;align-items:center;gap:12px}.install-icon{width:54px;height:54px;border-radius:14px;background:var(--orange);color:#211300;display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 54px}.install-copy{flex:1}.install-copy strong{display:block;font-size:16px}.install-copy span{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:3px}.install-btn{min-height:46px;padding:8px 14px}.ios-help{display:none;margin-top:10px;padding:12px;border-radius:11px;background:#20272d;color:#dce3e8;font-size:13px;line-height:1.45}.ios-help.show{display:block}
@@ -70,8 +70,6 @@
         <button class="primary" data-action="startScanner">📷 Avvia</button>
         <button class="secondary" data-action="stopScanner">Ferma</button>
       </div>
-      <button id="checkinBtn" class="success check" data-action="checkin" style="display:none">✓ REGISTRA INGRESSO</button>
-      <button id="nextBtn" class="secondary check" data-action="scanAnother" style="display:none">↻ SCANSIONA ALTRO BIGLIETTO</button>
       <div class="hint">Apri questa pagina direttamente in Safari o Chrome e consenti l'accesso alla fotocamera.</div>
     </section>
 
@@ -82,7 +80,12 @@
       </div>
     </section>
 
-    <section id="result" class="result"></section>
+    <section id="result" class="result" role="status" aria-live="polite"></section>
+    <section id="entryActions" class="card" hidden>
+      <div id="entryHint" class="hint">La scansione verifica il biglietto. Premi Conferma ingresso solo quando le persone entrano.</div>
+      <button id="checkinBtn" type="button" class="success check" data-action="checkin" style="display:none">✓ CONFERMA INGRESSO</button>
+      <button id="nextBtn" type="button" class="secondary check" data-action="scanAnother" style="display:none">↻ SCANSIONA ALTRO BIGLIETTO</button>
+    </section>
     <div id="status" class="status">Scanner pronto</div>
   </main>
 </div>
