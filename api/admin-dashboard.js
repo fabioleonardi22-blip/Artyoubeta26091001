@@ -24,19 +24,24 @@ module.exports = async function handler(req,res) {
       if (!/^[a-z0-9][a-z0-9-]{0,189}$/i.test(slug) || !/^\d{1,20}$/.test(cursor)) {
         return res.status(400).json({ok:false,errore:"parametri_non_validi"});
       }
-      const events = await query("SELECT id,slug,title FROM events WHERE slug=? LIMIT 1", [slug]);
+      const events = await query(`SELECT e.id,e.slug,e.title,
+        CASE WHEN (SELECT COUNT(*) FROM event_dates d WHERE d.event_id=e.id AND d.active=1)=1
+          THEN (SELECT d.date_label FROM event_dates d WHERE d.event_id=e.id AND d.active=1 LIMIT 1)
+          ELSE NULL END AS single_date
+        FROM events e WHERE e.slug=? LIMIT 1`, [slug]);
       if (!events.length) return res.status(404).json({ok:false,errore:"evento_non_trovato"});
       const bookings = await query(
         `SELECT b.id,b.public_id,b.first_name,b.last_name,b.email,b.phone,b.seats,b.status,
-                b.created_at,ed.date_label,ed.starts_at
+                b.created_at,ed.date_label,ed.starts_at,
+                CASE WHEN ${activeBookingWhere()} THEN 1 ELSE 0 END AS active_booking
          FROM bookings b LEFT JOIN event_dates ed ON ed.id=b.event_date_id
          WHERE b.event_id=? AND b.id>? ORDER BY b.id LIMIT 101`, [events[0].id,cursor]);
       const more = bookings.length > 100;
       const page = bookings.slice(0,100);
-      return res.status(200).json({ok:true,event:{slug:events[0].slug,title:events[0].title},
+      return res.status(200).json({ok:true,event:{slug:events[0].slug,title:events[0].title,date:events[0].single_date||""},
         bookings:page.map(b=>({code:b.public_id,firstName:b.first_name||"",lastName:b.last_name||"",
           email:b.email||"",phone:b.phone||"",seats:Number(b.seats||0),status:b.status,
-          date:b.date_label||"",startsAt:b.starts_at||null,createdAt:b.created_at})),
+          date:b.date_label||"",startsAt:b.starts_at||null,createdAt:b.created_at,active:!!Number(b.active_booking)})),
         nextCursor:more ? String(page[page.length-1].id) : null});
     }
     const rows=await query(
