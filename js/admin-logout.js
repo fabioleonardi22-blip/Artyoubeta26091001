@@ -1,4 +1,4 @@
-document.getElementById("logoutBtn").addEventListener("click",async function(){
+(document.getElementById("adminExitBtn")||document.getElementById("logoutBtn")).addEventListener("click",async function(){
   var button=this;
   button.disabled=true;
   button.textContent="Uscita…";
