@@ -3,11 +3,8 @@
 "use strict";
 var CAT={"Improv around the world":"world","Festival Radar":"radar","Impro People":"people","Dentro l'improv":"inside"};
 var FALLBACK_POOL=[
-  "/img/rome-improv-festival.jpg",
-  "/img/shortyou-4-ottobre.jpg",
-  "/img/amatori-il-gioco-della-scena.jpg",
-  "/img/teatro-prova-gratuita.jpg",
-  "/img/hero-3.jpg",
+  "https://images.unsplash.com/photo-1773487997562-96a3efdc1b6e?auto=format&fit=crop&w=1600&q=82",
+  "https://images.unsplash.com/photo-1764762167194-bc3e97330121?auto=format&fit=crop&w=1600&q=82",
   "https://images.unsplash.com/photo-1581611055683-d7b2b2f92077?auto=format&fit=crop&w=1600&q=82",
   "https://images.unsplash.com/photo-1629276300845-fcae346b4c6d?auto=format&fit=crop&w=1600&q=82"
 ];
@@ -25,7 +22,7 @@ function normalizeImages(list){
     var x=Object.assign({},a);
     var main=x.image||"";
     var key=baseImageUrl(main);
-    if(!main||used[key]){
+    if(!/^https:\/\/images\.unsplash\.com\//.test(main)||used[key]){
       main=fallbackFor(x,index,false);
       key=baseImageUrl(main);
       var guard=0;
@@ -138,7 +135,7 @@ var more=document.getElementById("more");
 if(more){
   load().then(function(d){
     var cur=more.dataset.current,me=d.articles.filter(function(a){return a.slug===cur})[0],cv=document.getElementById("cover");
-    if(me&&cv&&!cv.dataset.ready){
+    if(me&&cv){
       var mi=imageFor(me,false);
       cv.innerHTML='<img src="'+esc(mi)+'" alt="'+esc(me.imageAlt||me.title)+'" width="1600" height="900">'+(me.imageCredit?'<figcaption>Foto di <a href="'+esc(me.imageCredit.url)+'" target="_blank" rel="noopener">'+esc(me.imageCredit.name)+'</a> su <a href="'+esc(me.imageSourceUrl||"https://unsplash.com/")+'" target="_blank" rel="noopener">Unsplash</a></figcaption>':'');
       cv.hidden=false;cv.dataset.ready="1";
