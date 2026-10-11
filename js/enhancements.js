@@ -1,3 +1,13 @@
+/* Load the original site fonts outside the page renderer's Helmet lifecycle. */
+(function(){
+  if(document.getElementById('artyou-original-fonts')) return;
+  var link=document.createElement('link');
+  link.id='artyou-original-fonts';
+  link.rel='stylesheet';
+  link.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap';
+  document.head.appendChild(link);
+})();
+
 /* Cookie consent is owned by the page component: reopening remains possible. */
 
 /* Header WhatsApp: uniform neutral icon on every page */
