@@ -87,7 +87,7 @@ a:hover .arrow{transform:translateX(4px)}
 
 /* ---------- Foto ---------- */
 #ag-photo{position:relative;overflow:hidden;background:#090C0F;height:520px}
-#ag-photo img{display:block;width:100%;height:120%;object-fit:cover;object-position:center 40%;transform:translateY(calc(var(--py,0) * 1px)) scale(1.04);will-change:transform}
+#ag-photo img{display:block;width:100%;height:120%;object-fit:cover;object-position:center 68%;transform:translateY(calc(var(--py,0) * 1px)) scale(1.04);will-change:transform}
 #ag-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,24,29,.55),transparent 22%,transparent 78%,rgba(246,243,236,.35))}
 
 /* ---------- Le aree ---------- */
@@ -244,7 +244,10 @@ a:hover .arrow{transform:translateX(4px)}
 </section>
 
 <section id="ag-photo" aria-label="Foto">
-  <img src="/img/corsi-base-3.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Allievi Artyou Roma abbracciati in cerchio durante una lezione">
+  <picture>
+    <source srcset="/img/artyou-docenti-palco.webp" type="image/webp">
+    <img src="/img/artyou-docenti-palco.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Docenti e staff di Artyou Roma sul palco del teatro">
+  </picture>
 </section>
 
 <section id="ag-intro">
