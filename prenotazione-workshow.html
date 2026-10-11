@@ -871,6 +871,23 @@ a{color:#1A6E99}a:hover{color:#12506F}
     var info=window.ARTYOU_EVENT_INFO||{};
     return {id:id, ev:info[id]||{}};
   }
+  // La disponibilità può arrivare da /api/artyou, che restituisce solo i posti liberi
+  // senza data/orario: in quel caso leggiamo i dettagli dell'evento direttamente da MySQL.
+  var detailState={};
+  function loadDetails(id){
+    if(!id||detailState[id])return;
+    detailState[id]="loading";
+    fetch("/api/mysql-events?evento="+encodeURIComponent(id)+"&_="+Date.now(),{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+      .then(function(res){
+        if(!res||res.ok===false||!res.evento)throw new Error("evento_non_trovato");
+        window.ARTYOU_EVENT_INFO=window.ARTYOU_EVENT_INFO||{};
+        window.ARTYOU_EVENT_INFO[id]=Object.assign({},window.ARTYOU_EVENT_INFO[id]||{},res.evento);
+        detailState[id]="done";
+      })
+      .catch(function(){detailState[id]="failed";})
+      .then(refresh);
+  }
   function refresh(){
     var box=document.getElementById("ws-calendar-box"),g=document.getElementById("ws-calendar-google");
     if(!box||!g)return;
@@ -880,7 +897,9 @@ a{color:#1A6E99}a:hover{color:#12506F}
     var apple=document.getElementById("ws-calendar-apple"),ics=document.getElementById("ws-calendar-ics");
     if(!start){
       box.style.display="flex";
-      if(sub)sub.textContent="Caricamento data e orario dal gestionale…";
+      if(x.id && !detailState[x.id])loadDetails(x.id);
+      var finished=x.id && (detailState[x.id]==="done"||detailState[x.id]==="failed");
+      if(sub)sub.textContent=finished?"Data non ancora disponibile: riprova più tardi.":"Caricamento data e orario dal gestionale…";
       g.href="#"; g.style.opacity=".45"; g.style.pointerEvents="none";
       if(apple){apple.disabled=true;apple.style.opacity=".45";apple.style.cursor="not-allowed";}
       if(ics){ics.disabled=true;ics.style.opacity=".45";ics.style.cursor="not-allowed";}
