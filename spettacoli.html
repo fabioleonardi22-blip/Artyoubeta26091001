@@ -425,7 +425,7 @@ var FALLBACK=[
  {slug:"shortyou-29-novembre",title:"ShortYou · show & aperitivo",cat:"Improvvisazione",poster:(window.SHORTYOU_29_NOV_POSTER||""),desc:"Scene brevi, giochi e tanta complicità con il pubblico: lo show di improvvisazione di Artyou, con aperitivo, al The Spot Improv.",venue:"The Spot Improv",addr:"Via Giuseppe Bonaccorsi, 28 – Roma (Valle Aurelia)",maps:"The Spot Improv, Via Giuseppe Bonaccorsi 28, Roma",price:12,pagaOnline:true,capienza:40,dates:[{label:"Domenica 29 novembre · dalle 19:30",sold:0}],cast:[]},
  {slug:"spettacolo-9-ottobre",title:"Spettacolo di improvvisazione",cat:"Improvvisazione",poster:"",desc:"",venue:"Roma",addr:"",dates:[{label:"Venerdì 9 ottobre · 21:00"}]},
  {slug:"spettacolo-24-ottobre",title:"Spettacolo di teatro",cat:"Teatro",poster:"",desc:"",venue:"Roma",addr:"",dates:[{label:"Sabato 24 ottobre · 20:45"}]},
- {slug:"standup-bistrot68",title:"Stand-up comedy · lo spettacolo del corso",cat:"Stand-up",poster:"",desc:"Gli allievi del corso salgono sul palco con i loro monologhi.",venue:"Bistrot68 Centocelle",addr:"",tbd:true,dates:[{label:"Data da definire"}]}
+ {slug:"standup-bistrot68",title:"Stand-up comedy · lo spettacolo del corso",cat:"Stand-up",poster:"/img/standup-locandina-8-edizione.jpg",desc:"Gli allievi del corso salgono sul palco con i loro monologhi.",venue:"Bistrot68 Centocelle",addr:"",tbd:true,dates:[{label:"Data da definire"}]}
 ];
 var current="Tutti",events=[];
 function badge(label,tbd){
@@ -482,6 +482,7 @@ function renderCard(e,past){
    if(/29\s+novembre|29[-_ ]nov/.test(dateText+" "+slugText))poster=(window.SHORTYOU_29_NOV_POSTER||poster||"");
    else if(/4\s+ottobre|04[-_ ]ott|4[-_ ]ott/.test(dateText+" "+slugText))poster="/img/shortyou-4-ottobre.jpg";
  }
+ if(!poster && slugText==="standup-bistrot68")poster="/img/standup-locandina-8-edizione.jpg";
  var posterStyle=poster?'background-image:url('+encodeURI(String(poster))+');background-color:'+col[0]+';':'background-color:'+col[0]+';';
  var where=[e.venue,e.addr].filter(Boolean).join(" · "),detailHref=eventHref(e,first);
  var actions=past?"":
