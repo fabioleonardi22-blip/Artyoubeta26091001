@@ -721,3 +721,29 @@
   window.addEventListener('pageshow',addLogin);
   new MutationObserver(addLogin).observe(document.body||document.documentElement,{childList:true,subtree:true});
 })();
+
+/* Menu in alto: linea arancione che compare al passaggio del mouse e resta sotto la pagina aperta (come in /accesso-gestionale/). */
+(function(){
+  if(!document.getElementById('artyou-nav-underline')){
+    var st=document.createElement('style');st.id='artyou-nav-underline';
+    st.textContent='@media(min-width:821px){header nav a{position:relative}'+
+      'header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#F09000;transform:scaleX(0);transform-origin:left;transition:transform .25s ease;pointer-events:none}'+
+      'header nav a:hover::after,header nav a:focus-visible::after,header nav a[aria-current="page"]::after{transform:scaleX(1)}'+
+      'header nav a[aria-current="page"]{color:#fff!important;font-weight:700!important}}'+
+      '@media(prefers-reduced-motion:reduce){header nav a::after{transition:none}}';
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function norm(p){p=(p||'/').replace(/index\.html$/,'').replace(/\.html$/,'/');if(p.charAt(p.length-1)!=='/')p+='/';return p;}
+  function mark(){
+    var here=norm(location.pathname);
+    document.querySelectorAll('header nav a[href]').forEach(function(a){
+      var href=a.getAttribute('href')||'';
+      if(href.indexOf('#')>-1||/^https?:/i.test(href)&&a.host!==location.host)return;
+      var path=norm(a.pathname);
+      var current=path!=='/'&&(here===path||here.indexOf(path)===0);
+      if(current&&!a.hasAttribute('aria-current'))a.setAttribute('aria-current','page');
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
+  window.addEventListener('load',mark);
+})();
