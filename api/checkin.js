@@ -23,10 +23,6 @@ module.exports=async function handler(req,res){
   }
 
   const {action,code,event}=body;
-  const appsScriptUrl=process.env.ARTYOU_APPS_SCRIPT_URL;
-  const scannerSecret=process.env.ARTYOU_SCANNER_SECRET;
-  if(!appsScriptUrl||!scannerSecret)return res.status(500).json({ok:false,errore:"scanner_not_configured"});
-
   const allowed=["lookup","checkin","stats"];
   if(!allowed.includes(String(action||"")))return res.status(400).json({ok:false,errore:"azione_non_valida"});
 
@@ -36,14 +32,8 @@ module.exports=async function handler(req,res){
   if(normalizedEvent.length>160)return res.status(400).json({ok:false,errore:"evento_non_valido"});
 
   try{
-    const upstream=await fetch(appsScriptUrl,{
-      method:"POST",headers:{"content-type":"application/json"},signal:AbortSignal.timeout(15000),
-      body:JSON.stringify({action:action==="lookup"?"scanner_lookup":action==="checkin"?"scanner_checkin":"scanner_stats",codice:normalizedCode,evento:normalizedEvent,scannerSecret}),
-      redirect:"follow"
-    });
-    const text=await upstream.text();let data;
-    try{data=JSON.parse(text);}catch(_){return res.status(502).json({ok:false,errore:"risposta_apps_script_non_valida"});}
-    if(upstream.ok&&data&&data.ok&&action==="checkin")await audit({email:auth.identity.email,role:auth.user.role},"checkin",normalizedCode,{evento:normalizedEvent});
-    return res.status(upstream.ok?200:upstream.status).json(data);
-  }catch(_){return res.status(502).json({ok:false,errore:"apps_script_non_raggiungibile"});}
+    const data=await require("../lib/checkin-store").scanner(action,normalizedCode,normalizedEvent);
+    if(data.ok&&action==="checkin")await audit({email:auth.identity.email,role:auth.user.role},"checkin",normalizedCode,{storage:"mysql"});
+    return res.status(200).json(data);
+  }catch(_){return res.status(503).json({ok:false,errore:"mysql_unavailable"});}
 };

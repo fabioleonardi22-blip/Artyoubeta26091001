@@ -123,5 +123,29 @@ throw new Error(base);
 window.dispatchEvent(new CustomEvent("artyou:booking-success",{detail:res}));
 avail();
 }).catch(err=>{var em=(err&&err.message?err.message:"Invio non riuscito.");if(window.ARTYOU_BOOKING_DEBUG)em+=" [Evento: "+(d.Evento||"-")+" · Risorse: "+(d.Risorse||"-")+"]";msg(b,"err",escapeHtml(em)+' <a href="'+WA+'" target="_blank" rel="noopener">Contattaci su WhatsApp</a>.');}).finally(()=>{delete b.dataset.artyouBusy;b.style.opacity="";});},true);
+// Add card checkout beside each PayPal payment selector, including disabled selectors.
+var cardEnabled=false;
+function addCardButtons(){
+ document.querySelectorAll('button').forEach(function(paypal){
+  if(!/paypal/i.test(txt(paypal))||paypal.dataset.artyouCardAdded||paypal.dataset.artyouCard==='1')return;
+  paypal.dataset.artyouCardAdded='1';
+  var card=document.createElement('button');card.type='button';card.textContent='Paga con Carta';
+  card.className=paypal.className;card.style.cssText=paypal.style.cssText;card.style.marginLeft='8px';
+  card.dataset.artyouCard='1';card.setAttribute('data-artyou-no-submit','1');
+  card.disabled=!cardEnabled;card.title=cardEnabled?'Pagamento sicuro con Stripe':'Pagamento con carta in configurazione';
+  card.addEventListener('click',async function(e){
+   e.preventDefault();e.stopPropagation();if(card.dataset.artyouBusy)return;
+   var d=collect(card);d.Pagamento='Stripe (carta)';var error=validate(d);if(error){msg(card,'err',error);return;}
+   card.dataset.artyouBusy='1';card.disabled=true;msg(card,'wait','Preparazione pagamento sicuro…');
+   try{var r=await post(d);if(!r.ok||!r.paymentUrl)throw Error(r.errore==='prezzo_carta_non_configurato'?'Il pagamento con carta non è ancora configurato per questo evento.':r.errore||'Pagamento non disponibile.');
+    var url=new URL(r.paymentUrl);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com')throw Error('Link pagamento non valido.');
+    window.location.assign(url.href);
+   }catch(err){msg(card,'err',escapeHtml(err.message));card.disabled=!cardEnabled;delete card.dataset.artyouBusy;}
+  });paypal.insertAdjacentElement('afterend',card);
+ });
+}
+new MutationObserver(addCardButtons).observe(document.body,{childList:true,subtree:true});
+fetch('/api/card-payments',{cache:'no-store'}).then(function(r){return r.json()}).then(function(r){cardEnabled=!!r.enabled;document.querySelectorAll('[data-artyou-card]').forEach(function(b){b.disabled=!cardEnabled;b.title=cardEnabled?'Pagamento sicuro con Stripe':'Pagamento con carta in configurazione';});addCardButtons();}).catch(function(){});
+addCardButtons();
 avail();
 })();
