@@ -380,6 +380,14 @@ if(!endpoint){
     buttonId:"googleLoginButton",
     statusId:"status",
     roles:["admin","staff"],
+    onInsufficientRole:function(session){
+      var role=String(session.role||"").toLowerCase();
+      if(role==="teacher"||String(session.accessLevel||"").toLowerCase()==="docente"){
+        window.location.replace("/calendario-docenti/");
+        return true;
+      }
+      return false;
+    },
     onAuthorized:function(session){
       $("logoutBtn").style.display="inline-block";
       setStatus("Accesso autorizzato · "+(session.name||session.email||""),"ok");
