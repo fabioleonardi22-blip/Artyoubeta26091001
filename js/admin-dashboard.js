@@ -161,6 +161,14 @@ ArtyouGoogleAuth.init({
   buttonId:"googleLoginButton",
   statusId:"loginStatus",
   roles:["admin","staff"],
+    onInsufficientRole:function(session){
+      var role=String(session.role||"").toLowerCase();
+      if(role==="teacher"||String(session.accessLevel||"").toLowerCase()==="docente"){
+        window.location.replace("/calendario-docenti/");
+        return true;
+      }
+      return false;
+    },
   onAuthorized:function(){
     $("authGate").classList.add("hidden");
     refresh();
