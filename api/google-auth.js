@@ -5,7 +5,7 @@ const { createSession, readSession, destroySession, setSessionCookie, clearSessi
 const { rateLimit, applyRateLimitHeaders, rejectRateLimited, sameOrigin, setSecurityHeaders } = require("../lib/security");
 const { persistentRateLimit } = require("../lib/persistent-rate-limit");
 const { audit } = require("../lib/audit");
-const { normalizeRole } = require("../lib/authorization");
+const { normalizeRole, effectiveRole } = require("../lib/authorization");
 
 const APPS_SCRIPT_URL = String(process.env.ARTYOU_APPS_SCRIPT_URL || "").trim();
 const ALLOW_LEGACY_AUTH = String(process.env.ARTYOU_ALLOW_LEGACY_AUTH || "").toLowerCase() === "true";
@@ -17,6 +17,7 @@ function roleToAccessLevel(role) {
 }
 
 function sessionFromUser(identity, user) {
+  const accessRole = effectiveRole(user);
   let metadata = {};
   try { metadata = typeof user.metadata === "string" ? JSON.parse(user.metadata || "{}") : (user.metadata || {}); } catch (_) {}
   return {
@@ -24,9 +25,9 @@ function sessionFromUser(identity, user) {
     email:identity.email,
     name:user.display_name || identity.name || "",
     picture:identity.picture || "",
-    admin:user.role === "admin",
-    role:user.role,
-    accessLevel:roleToAccessLevel(user.role),
+    admin:accessRole === "admin",
+    role:accessRole,
+    accessLevel:roleToAccessLevel(accessRole),
     person:{
       id:String(user.id),
       name:user.display_name || identity.name || "",
