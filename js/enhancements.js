@@ -1,11 +1,9 @@
-/* Load the original site fonts outside the page renderer's Helmet lifecycle. */
+/* Original typography served locally, independent of Google Fonts. */
 (function(){
-  if(document.getElementById('artyou-original-fonts')) return;
-  var link=document.createElement('link');
-  link.id='artyou-original-fonts';
-  link.rel='stylesheet';
-  link.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap';
-  document.head.appendChild(link);
+  var style=document.createElement('style');
+  style.id='artyou-local-fonts';
+  style.textContent="@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/bricolage-grotesque-600.woff') format('woff')}\n@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/bricolage-grotesque-800.woff') format('woff')}\n@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-sans-400.woff') format('woff')}\n@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/instrument-sans-500.woff') format('woff')}\n@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/instrument-sans-600.woff') format('woff')}\n@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/instrument-sans-700.woff') format('woff')}";
+  document.head.appendChild(style);
 })();
 
 /* Cookie consent is owned by the page component: reopening remains possible. */
