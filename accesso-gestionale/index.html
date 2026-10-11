@@ -10,106 +10,183 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="preload" href="/fonts/bricolage-grotesque-800.woff" as="font" type="font/woff" crossorigin>
 <style>
-:root{--ink:#13181D;--ink-deep:#0D1115;--paper:#F6F3EC;--line:#E4DED2;--text:#3F474E;--muted:#9AA5AE;--gold:#C79A2B;--orange:#F09000;--blue:#2CA8E0;--pink:#E41870;--bordeaux:#7A1631;--eyebrow:#941880;--display:'Bricolage Grotesque',Georgia,sans-serif}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/bricolage-grotesque-600.woff') format('woff')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/bricolage-grotesque-800.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-sans-400.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/instrument-sans-500.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/instrument-sans-600.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/instrument-sans-700.woff') format('woff')}
+
+:root{--ink:#13181D;--ink-deep:#0D1115;--paper:#F6F3EC;--line:#E4DED2;--text:#3F474E;--soft:#C4CCD2;--orange:#F09000;--blue:#2CA8E0;--lime:#A8D11E;--pink:#E41870;--bordeaux:#7A1631;--yellow:#F6B82B;--green:#25D366;--display:'Bricolage Grotesque',Georgia,sans-serif}
 *{box-sizing:border-box}
-html{background:var(--gold)}
-body{margin:0;background:var(--gold);color:var(--ink);font-family:'Instrument Sans','Helvetica Neue',Helvetica,sans-serif;font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:#11181D;scroll-behavior:smooth}
+body{margin:0;background:#11181D;color:var(--ink);font-family:'Instrument Sans','Helvetica Neue',Helvetica,sans-serif;font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a{color:#1A6E99}
 a:focus-visible,label:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
-.page{max-width:1200px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#fff;box-shadow:0 0 36px rgba(44,31,8,.30)}
+.page{max-width:1440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.35)}
 
-/* Intestazione, uguale a quella del sito */
-.site-header{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;background:var(--ink)}
-.site-header .logo{display:flex;align-items:center}
-.site-header .logo img{height:50px;width:auto;display:block}
-.site-nav{display:flex;gap:15px;align-items:center}
-.site-nav a{color:#E6EBEE;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
-.site-nav a:hover{color:#fff}
-.site-nav a[aria-current="page"]{color:#fff;font-weight:700;box-shadow:inset 0 -2px 0 var(--orange);padding-bottom:4px}
+/* ---------- Intestazione (come le altre pagine) ---------- */
+.site-header{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:14px 34px;background:var(--ink);border-bottom:6px solid var(--bordeaux)}
+.site-header .logo{display:flex;align-items:center;flex:0 0 auto}
+.site-header .logo img{height:56px;width:auto;display:block}
+.site-nav{display:flex;gap:24px;align-items:center}
+.site-nav a{position:relative;color:#E6EBEE;text-decoration:none;font-size:17px;font-weight:500;white-space:nowrap;padding:6px 0}
+.site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.site-nav a:hover{color:#fff}.site-nav a:hover::after,.site-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.site-nav a[aria-current="page"]{color:#fff;font-weight:700}
 .header-actions{display:flex;gap:12px;align-items:center}
-.trial-cta{background:#25D366;color:#0B2E1A;border:2px solid #79FF9C;box-shadow:0 0 0 2px rgba(121,255,156,.14),0 6px 18px rgba(37,211,102,.22);padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
-.trial-cta:hover{color:#0B2E1A;filter:brightness(1.05)}
+.trial-cta{background:var(--green);color:#0B2E1A;border:2px solid #79FF9C;box-shadow:0 0 0 2px rgba(121,255,156,.14),0 6px 18px rgba(37,211,102,.22);padding:9px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease}
+.trial-cta:hover{color:#0B2E1A;transform:translateY(-1px);box-shadow:0 0 0 4px rgba(121,255,156,.18),0 10px 24px rgba(37,211,102,.32)}
 .am-short{display:none}
 #menu-toggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .menu-btn{display:none;width:44px;height:44px;flex:0 0 44px;border:1px solid #3A444D;border-radius:999px;align-items:center;justify-content:center;color:var(--paper);cursor:pointer}
 .menu-btn .ic-close{display:none}
 
-/* Apertura */
-.hero{padding:72px 48px 48px;background:var(--paper)}
-.eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--eyebrow)}
-.hero h1{margin:10px 0 18px;font-family:var(--display);font-weight:800;font-size:54px;line-height:1.04;color:var(--ink)}
-.hero p{margin:0;max-width:820px;font-size:19px;line-height:1.6;color:var(--text)}
+/* ---------- Apertura scura ---------- */
+#ag-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);color:var(--paper);padding:64px 120px 72px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:52px;align-items:center}
+.hero-glow{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-glow span{position:absolute;border-radius:50%;filter:blur(80px);opacity:.22;animation:drift 20s ease-in-out infinite alternate}
+.hero-glow span:nth-child(1){width:420px;height:420px;background:var(--orange);top:-180px;left:-120px}
+.hero-glow span:nth-child(2){width:360px;height:360px;background:var(--pink);bottom:-200px;left:34%;animation-duration:24s;animation-delay:-8s}
+.hero-glow span:nth-child(3){width:380px;height:380px;background:var(--blue);top:-120px;right:-140px;animation-duration:28s;animation-delay:-14s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.15)}100%{transform:translate(-40px,-20px) scale(.92)}}
+.kicker{margin:0;font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+#ag-hero h1{margin:16px 0 22px;font-family:var(--display);font-weight:800;font-size:62px;line-height:1;letter-spacing:-1.8px}
+.grad{background:linear-gradient(90deg,var(--orange),var(--pink),var(--blue),var(--lime),var(--orange));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.lead{margin:0;font-size:19px;line-height:1.58;color:var(--soft)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.step{display:flex;align-items:center;gap:14px;font-size:16px}
+.num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 40px;font-weight:800;color:#10161B}
+.n1{background:var(--blue)}.n2{background:var(--orange)}.n3{background:var(--lime)}
+.btn-yellow{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:30px;padding:14px 24px;border-radius:999px;background:var(--yellow);border:2px solid #FFD75F;color:#1C1606;text-decoration:none;font-weight:800;transition:transform .2s ease,box-shadow .2s ease}
+.btn-yellow::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:sheen 4s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+.btn-yellow:hover{color:#1C1606;transform:translateY(-2px);box-shadow:0 12px 26px rgba(246,184,43,.30)}
+.arrow{display:inline-block;transition:transform .2s ease}
+a:hover .arrow{transform:translateX(4px)}
 
-/* Aree */
-.areas-wrap{padding:56px 48px 24px;background:#fff}
-.areas-wrap > h2{margin:0 0 28px;font-family:var(--display);font-size:38px;line-height:1.1}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.area{--accent:var(--orange);position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:30px;border:1px solid var(--line);border-radius:24px;background:#fff;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
-.area::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--accent)}
-.area:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(25,20,15,.10)}
-.area.blue{--accent:var(--blue)}.area.pink{--accent:var(--pink)}.area.bordeaux{--accent:var(--bordeaux)}
-.area-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--paper);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
-.area-tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.area h3{margin:18px 0 10px;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1}
-.area p{flex:1;margin:0 0 24px;font-size:17px;line-height:1.6;color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s ease,transform .15s ease}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#000;color:#fff}
-.btn-dark span{color:var(--accent);transition:transform .15s ease}
-.btn-dark:hover span{transform:translateX(3px)}
-.btn-gold{background:#F0B323;color:#1C1606}
-.btn-gold:hover{background:#F6C344;color:#1C1606}
+/* Scheda bianca a destra */
+.login-card{background:#fff;color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 22px 50px rgba(0,0,0,.24)}
+.login-card h2{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:31px}
+.login-card > p{margin:0 0 20px;color:#555D64;font-size:15px;line-height:1.5}
+.roles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.role{--accent:var(--orange);--tint:#FFF1C9;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #CFC8BA;border-radius:14px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease}
+.role:hover{border-color:var(--accent);background:var(--tint);transform:translateX(4px);box-shadow:0 8px 18px rgba(19,24,29,.08);color:var(--ink)}
+.role .ico{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--tint);color:var(--accent);transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .2s ease,color .2s ease}
+.role:hover .ico{transform:rotate(-10deg) scale(1.1);background:var(--accent);color:#fff}
+.role .ico svg{width:22px;height:22px}
+.role .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.role strong{font-size:16px}
+.role small{font-size:13px;color:#68737D;line-height:1.35}
+.role .arrow{color:var(--accent);font-weight:800;font-size:18px}
+.r-blue{--accent:#0D7FB8;--tint:#DDF3FF}.r-orange{--accent:#C27A00;--tint:#FFF1C9}.r-pink{--accent:#C2125F;--tint:#FFE1EE}.r-bordeaux{--accent:var(--bordeaux);--tint:#F6E3E8}
+.login-card .note{font-size:12px;color:#666;margin:14px 0 0}
 
-/* Registrazione */
-.signup-wrap{padding:24px 48px 72px;background:#fff}
-.signup{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:36px 40px;border-radius:24px;background:var(--ink);color:var(--paper)}
-.signup h2{margin:0 0 8px;font-family:var(--display);font-weight:800;font-size:32px;line-height:1.1}
-.signup p{margin:0;font-size:17px;line-height:1.6;color:#D7DEE3}
-.note{margin:22px 4px 0;font-size:14px;line-height:1.6;color:#68737D}
+/* ---------- Foto ---------- */
+#ag-photo{position:relative;overflow:hidden;background:#090C0F;height:520px}
+#ag-photo img{display:block;width:100%;height:120%;object-fit:cover;object-position:center 40%;transform:translateY(calc(var(--py,0) * 1px)) scale(1.04);will-change:transform}
+#ag-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,24,29,.55),transparent 22%,transparent 78%,rgba(246,243,236,.35))}
 
-/* Piè di pagina, uguale a quello del sito */
-.site-footer{flex-grow:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 24px;padding:32px 48px;background:var(--ink-deep);color:var(--muted);font-size:14px}
-.site-footer a{color:var(--muted)}
-.site-footer a:hover{color:#fff}
+/* ---------- Le aree ---------- */
+#ag-intro{background:var(--paper);padding:74px 120px 24px;text-align:center}
+#ag-intro h2{margin:10px auto 12px;max-width:800px;font-family:var(--display);font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-1.2px;color:var(--ink)}
+#ag-intro > p:last-child{margin:0 auto;max-width:760px;color:#555D64;font-size:17px;line-height:1.55}
+#ag-cards{background:var(--paper);padding:22px 120px 78px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{--accent:#0D7FB8;--tint:#DDF3FF;--mx:50%;--my:0%;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;scroll-margin-top:110px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx) var(--my),var(--tint),transparent 65%);opacity:0;transition:opacity .35s ease}
+.card:hover,.card:focus-within,.card:target{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 22px 44px rgba(25,20,15,.12)}
+.card:hover::after,.card:focus-within::after,.card:target::after{opacity:1}
+.card .icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--accent);margin-bottom:16px;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s ease,color .3s ease}
+.card .icon svg{width:24px;height:24px}
+.card:hover .icon,.card:focus-within .icon{transform:rotate(-10deg) scale(1.12);background:var(--accent);color:#fff}
+.card h3{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:25px;line-height:1.12;color:var(--ink)}
+.card p{margin:0 0 14px;color:var(--text);font-size:15px;line-height:1.58}
+.chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:5px 11px;border-radius:999px;background:var(--paper);font-size:13px;font-weight:600;color:var(--text)}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s ease}
+.card .go:hover{background:#000;color:#fff}
+.card.c-orange{--accent:#C27A00;--tint:#FFF1C9}.card.c-pink{--accent:#C2125F;--tint:#FFE1EE}.card.c-bordeaux{--accent:var(--bordeaux);--tint:#F6E3E8}
+.card.c-blue .go .arrow{color:var(--blue)}.card.c-orange .go .arrow{color:var(--orange)}.card.c-pink .go .arrow{color:#FF5C9E}.card.c-bordeaux .go .arrow{color:#E0708B}
 
-@media (max-width:1199px){html,body{background:#fff}.page{box-shadow:none}}
-@media (max-width:1199px){
-  .site-header{padding:14px 20px}
-  .site-header .logo img{height:44px}
+/* ---------- Chiusura scura ---------- */
+#ag-final{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);color:var(--paper);text-align:center;padding:66px 120px 72px}
+#ag-final::before{content:"";position:absolute;width:520px;height:520px;left:50%;top:50%;z-index:-1;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(240,144,0,.20),transparent 65%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.25);opacity:.7}}
+#ag-final h2{margin:0 auto 14px;max-width:870px;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.08}
+#ag-final h2 strong{color:var(--orange)}
+#ag-final p{margin:0 auto 26px;max-width:760px;color:var(--soft);font-size:17px;line-height:1.6}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.actions .btn-yellow{margin-top:0}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;background:var(--green);color:#0B2E1A;text-decoration:none;font-weight:800;transition:transform .2s ease}
+.btn-wa:hover{color:#0B2E1A;transform:translateY(-2px)}
+
+/* ---------- Piè di pagina (come le altre pagine) ---------- */
+.site-footer{flex-grow:1;background:var(--ink-deep);color:#D5DCE1;padding:80px 120px 48px;display:flex;flex-direction:column;gap:48px;font-size:15px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+.f-col{display:flex;flex-direction:column;gap:10px;line-height:1.4}
+.f-col .t{font-weight:700;color:var(--paper)}
+.f-col a{color:#D5DCE1}.f-col a:hover{color:#fff}
+.f-brand img{height:132px;width:auto;display:block;align-self:flex-start}
+.f-brand span{line-height:1.5}
+.f-bottom{border-top:1px solid #262E35;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-size:14px;color:#9AA5AE}
+.f-bottom a{color:#9AA5AE}
+
+/* ---------- Comparse ---------- */
+.reveal-now{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(28px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i,0)*110ms),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*110ms)}
+.js .reveal.in.settled{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+
+/* ---------- Schermi più stretti ---------- */
+@media (max-width:1300px){.site-nav{gap:16px}.site-nav a{font-size:15px}.site-header{gap:20px;padding:14px 24px}.site-header .logo img{height:48px}}
+@media (max-width:1200px){
   .menu-btn{display:flex}
   .site-nav{display:none}
   #menu-toggle:checked ~ .site-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;z-index:501;background:var(--ink);padding:8px 20px 20px;border-top:1px solid #2A333B;box-shadow:0 18px 30px rgba(0,0,0,.35);max-height:calc(100dvh - 72px);overflow-y:auto}
-  #menu-toggle:checked ~ .site-nav a{display:block;padding:15px 2px;font-size:18px;line-height:1.2;border-bottom:1px solid #2A333B;box-shadow:none;color:var(--paper)}
+  #menu-toggle:checked ~ .site-nav a{display:block;padding:15px 2px;font-size:18px;line-height:1.2;border-bottom:1px solid #2A333B;color:var(--paper)}
+  #menu-toggle:checked ~ .site-nav a::after{display:none}
   #menu-toggle:checked ~ .site-nav a:last-child{border-bottom:0}
   #menu-toggle:checked ~ .site-nav a[aria-current="page"]{color:var(--orange)}
   #menu-toggle:checked ~ .header-actions .ic-open{display:none}
   #menu-toggle:checked ~ .header-actions .ic-close{display:block}
+  #ag-hero,#ag-intro,#ag-cards,#ag-final,.site-footer{padding-left:48px;padding-right:48px}
+  #ag-hero{gap:36px}
+  .f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f-brand{grid-column:1/-1}
 }
 @media (max-width:820px){
-  .hero{padding:48px 20px 36px}
-  .hero h1{font-size:38px}
-  .hero p{font-size:17px}
-  .areas-wrap{padding:40px 20px 16px}
-  .areas-wrap > h2{font-size:28px;margin-bottom:20px}
-  .areas{grid-template-columns:minmax(0,1fr);gap:16px}
-  .area{padding:26px 22px}
-  .area h3{font-size:24px}
-  .btn{width:100%}
-  .signup-wrap{padding:16px 20px 48px}
-  .signup{flex-direction:column;align-items:stretch;padding:28px 22px}
-  .signup h2{font-size:26px}
-  .site-footer{flex-direction:column;padding:28px 20px}
+  .site-header{padding:12px 16px}
+  .site-header .logo img{height:42px}
+  #ag-hero{grid-template-columns:1fr;padding:38px 18px 44px;gap:30px}
+  #ag-hero h1{font-size:43px;letter-spacing:-1px}
+  .lead{font-size:17px}
+  .login-card{padding:22px 18px}
+  .login-card h2{font-size:26px}
+  #ag-photo{height:300px}
+  #ag-intro{padding:48px 18px 18px}
+  #ag-intro h2{font-size:36px}
+  #ag-cards{grid-template-columns:1fr;padding:18px 18px 48px}
+  .card h3{font-size:23px}
+  .card .go{width:100%;justify-content:center}
+  #ag-final{padding:48px 18px}
+  #ag-final h2{font-size:31px}
+  .actions a{width:100%}
+  .site-footer{padding:56px 18px 36px;gap:36px}
+  .f-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .f-brand img{height:104px}
+  .btn-yellow{width:100%}
 }
 @media (max-width:480px){
   .am-long{display:none}.am-short{display:inline}
-  .trial-cta{padding:8px 12px;font-size:13px}
-  .site-header .logo img{height:38px}
+  .trial-cta{padding:8px 11px;font-size:12px}
+  .site-header .logo img{height:36px}
+  .site-header{gap:10px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}#ag-photo img{transform:none}}
 </style>
 </head>
 <body>
@@ -130,7 +207,7 @@ a:focus-visible,label:focus-visible{outline:3px solid var(--blue);outline-offset
     <a href="/accesso-gestionale/" aria-current="page">Login</a>
   </nav>
   <div class="header-actions">
-    <a href="/lezione-gratuita/" class="trial-cta"><span class="am-long">Lezione di Prova Gratuita</span><span class="am-short">Prova Gratuita</span></a>
+    <a href="/lezione-gratuita/" class="trial-cta"><span class="am-long">Lezione di prova gratuita</span><span class="am-short">Prova gratuita</span></a>
     <label for="menu-toggle" class="menu-btn" role="button" aria-label="Apri il menu">
       <svg class="ic-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
       <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
@@ -139,62 +216,137 @@ a:focus-visible,label:focus-visible{outline:3px solid var(--blue);outline-offset
 </header>
 
 <main>
-  <section class="hero">
-    <span class="eyebrow">Area riservata</span>
-    <h1>Il tuo spazio Artyou</h1>
-    <p>Scegli l'area a cui vuoi accedere e usa le credenziali del tuo account.</p>
-  </section>
+<section id="ag-hero">
+  <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div>
+    <p class="kicker reveal-now" style="--d:0">Area riservata</p>
+    <h1 class="reveal-now" style="--d:1">Il tuo spazio<br><span class="grad">Artyou.</span></h1>
+    <p class="lead reveal-now" style="--d:2">Scegli l'area a cui vuoi accedere e usa le credenziali del tuo account. Docenti, segreteria e allievi: ognuno trova i propri strumenti, sempre aggiornati.</p>
+    <ol class="steps">
+      <li class="step reveal-now" style="--d:3"><span class="num n1" aria-hidden="true">1</span><span>Scegli la tua area</span></li>
+      <li class="step reveal-now" style="--d:4"><span class="num n2" aria-hidden="true">2</span><span>Accedi con le credenziali del tuo account</span></li>
+      <li class="step reveal-now" style="--d:5"><span class="num n3" aria-hidden="true">3</span><span>Trovi corsi, calendario e tutto quello che ti serve</span></li>
+    </ol>
+    <a class="btn-yellow reveal-now" style="--d:6" href="https://gestionaleartyou.vercel.app/?registrazione&amp;area=allievi">Non hai un account? Registrati <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
 
-  <section class="areas-wrap" aria-labelledby="aree-titolo">
-    <h2 id="aree-titolo">Scegli la tua area</h2>
-    <div class="areas">
-      <article class="area">
-        <span class="area-tag">Staff</span>
-        <h3>Docenti Piano Operativo</h3>
-        <p>Calendario degli impegni, spettacoli e attività del Piano Operativo.</p>
-        <a class="btn btn-dark" href="/calendario-docenti/">Accedi al Piano Operativo <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="area bordeaux">
-        <span class="area-tag">Segreteria</span>
-        <h3>Amministratore</h3>
-        <p>Gestione di anagrafiche, corsi, iscrizioni e pagamenti.</p>
-        <a class="btn btn-dark" href="https://gestionaleartyou.vercel.app/?area=amministratore">Accedi come Amministratore <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="area blue">
-        <span class="area-tag">Classi</span>
-        <h3>Docenti Classi</h3>
-        <p>I tuoi corsi, gli allievi, il calendario delle lezioni e le presenze.</p>
-        <a class="btn btn-dark" href="https://gestionaleartyou.vercel.app/?area=docenti">Accedi come Docente <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="area pink">
-        <span class="area-tag">Allievi</span>
-        <h3>Allievi</h3>
-        <p>Profilo, corsi, tessera, calendario e situazione dei pagamenti.</p>
-        <a class="btn btn-dark" href="https://gestionaleartyou.vercel.app/?area=allievi">Accedi come Allievo <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </section>
-
-  <section class="signup-wrap" aria-labelledby="registrazione-titolo">
-    <div class="signup">
-      <div>
-        <h2 id="registrazione-titolo">Non hai ancora un account?</h2>
-        <p>Crea il tuo accesso compilando la scheda di registrazione.</p>
-      </div>
-      <a class="btn btn-gold" href="https://gestionaleartyou.vercel.app/?registrazione&amp;area=allievi">Registrati</a>
-    </div>
+  <div class="login-card reveal-now" style="--d:3">
+    <h2>Accedi alla tua area</h2>
+    <p>Scegli il tuo ruolo: ti portiamo direttamente alla pagina di accesso giusta.</p>
+    <ul class="roles">
+      <li><a class="role r-orange" href="/calendario-docenti/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></span><span class="txt"><strong>Docenti Piano Operativo</strong><small>Impegni, spettacoli e attività</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="role r-bordeaux" href="https://gestionaleartyou.vercel.app/?area=amministratore"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="txt"><strong>Amministratore</strong><small>Anagrafiche, corsi, iscrizioni e pagamenti</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="role r-blue" href="https://gestionaleartyou.vercel.app/?area=docenti"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="9" cy="8" r="4"/><path d="M16 3h5v7h-5M18 10v3"/></svg></span><span class="txt"><strong>Docenti Classi</strong><small>Corsi, allievi, lezioni e presenze</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="role r-pink" href="https://gestionaleartyou.vercel.app/?area=allievi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="txt"><strong>Allievi</strong><small>Profilo, tessera, calendario e pagamenti</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+    </ul>
     <p class="note">L'accesso a ogni area viene verificato in base ai permessi assegnati dall'amministrazione.</p>
-  </section>
+  </div>
+</section>
+
+<section id="ag-photo" aria-label="Foto">
+  <img src="/img/corsi-base-3.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Allievi Artyou Roma abbracciati in cerchio durante una lezione">
+</section>
+
+<section id="ag-intro">
+  <p class="kicker reveal">Le aree riservate</p>
+  <h2 class="reveal" style="--i:1">Ogni ruolo ha il suo spazio.</h2>
+  <p class="reveal" style="--i:2">Un solo ingresso per tutta la scuola: ecco cosa trovi in ciascuna area.</p>
+</section>
+
+<section id="ag-cards" aria-label="Aree di accesso">
+  <article class="card c-orange reveal" id="piano-operativo" style="--i:0">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></span>
+    <h3>Docenti Piano Operativo</h3>
+    <p>Calendario degli impegni, spettacoli e attività del Piano Operativo.</p>
+    <ul class="chips"><li>Calendario</li><li>Spettacoli</li><li>Disponibilità</li></ul>
+    <a class="go" href="/calendario-docenti/">Accedi al Piano Operativo <span class="arrow" aria-hidden="true">→</span></a>
+  </article>
+  <article class="card c-bordeaux reveal" id="amministratore" style="--i:1">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+    <h3>Amministratore</h3>
+    <p>Gestione di anagrafiche, corsi, iscrizioni e pagamenti.</p>
+    <ul class="chips"><li>Anagrafiche</li><li>Iscrizioni</li><li>Pagamenti</li></ul>
+    <a class="go" href="https://gestionaleartyou.vercel.app/?area=amministratore">Accedi come Amministratore <span class="arrow" aria-hidden="true">→</span></a>
+  </article>
+  <article class="card c-blue reveal" id="docenti-classi" style="--i:2">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="9" cy="8" r="4"/><path d="M16 3h5v7h-5M18 10v3"/></svg></span>
+    <h3>Docenti Classi</h3>
+    <p>I tuoi corsi, gli allievi, il calendario delle lezioni e le presenze.</p>
+    <ul class="chips"><li>Corsi</li><li>Allievi</li><li>Presenze</li></ul>
+    <a class="go" href="https://gestionaleartyou.vercel.app/?area=docenti">Accedi come Docente <span class="arrow" aria-hidden="true">→</span></a>
+  </article>
+  <article class="card c-pink reveal" id="allievi" style="--i:3">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+    <h3>Allievi</h3>
+    <p>Profilo, corsi, tessera, calendario e situazione dei pagamenti.</p>
+    <ul class="chips"><li>Profilo</li><li>Tessera</li><li>Pagamenti</li></ul>
+    <a class="go" href="https://gestionaleartyou.vercel.app/?area=allievi">Accedi come Allievo <span class="arrow" aria-hidden="true">→</span></a>
+  </article>
+</section>
+
+<section id="ag-final">
+  <h2 class="reveal">Non hai ancora un account?<br><strong>Crealo in un minuto.</strong></h2>
+  <p class="reveal" style="--i:1">Crea il tuo accesso compilando la scheda di registrazione. Se hai bisogno di aiuto, scrivici: ti rispondiamo noi.</p>
+  <div class="actions reveal" style="--i:2">
+    <a class="btn-yellow" href="https://gestionaleartyou.vercel.app/?registrazione&amp;area=allievi">Registrati <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn-wa" href="https://wa.me/393271881956" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
-  <span>© 2026 Artyou Roma · Via La Spezia, 73 – Roma</span>
-  <span>Design &amp; Sviluppo: Fabio Leonardi</span>
-  <a href="mailto:info@artyouroma.it">info@artyouroma.it</a>
-  <a href="/contatti/">Contatti</a>
-  <a href="/privacy-policy/">Privacy Policy</a>
+<footer class="site-footer" id="contatti">
+  <div class="f-grid">
+    <div class="f-col f-brand">
+      <img src="/img/logo-verticale-bianco.png" alt="Artyou Roma" loading="lazy" decoding="async">
+      <span>Associazione di Promozione Sociale. Improvvisazione teatrale, teatro di testo e stand-up comedy a Roma.</span>
+    </div>
+    <div class="f-col">
+      <span class="t">Contatti</span>
+      <span>Via La Spezia, 73 – Roma</span>
+      <span>Sedi: San Giovanni · Eroi · Ionio · Valle Aurelia · Africano · Boccea</span>
+      <a href="https://wa.me/393271881956" target="_blank" rel="noopener">+39 327 188 1956</a>
+      <a href="mailto:info@artyouroma.it">info@artyouroma.it</a>
+    </div>
+    <div class="f-col">
+      <span class="t">Esplora</span>
+      <a href="/spettacoli/">Spettacoli</a>
+      <a href="/improvvisazione-teatrale/">Corsi</a>
+      <a href="/rome-improv-festival/">Festival</a>
+      <a href="https://artyou.infinitymundi.it/" target="_blank" rel="noopener">Diventa socio ↗</a>
+    </div>
+    <div class="f-col">
+      <span class="t">Seguici</span>
+      <a href="https://www.instagram.com/artyouroma/">Instagram</a>
+      <a href="https://www.facebook.com/artyouroma/">Facebook</a>
+    </div>
+    <div class="f-col">
+      <span class="t">Allievi</span>
+      <a href="https://gestionaleartyou.vercel.app/?registrazione&amp;area=allievi" rel="nofollow">Iscriviti</a>
+      <a href="/accesso-gestionale/">Accesso studenti</a>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Artyou Roma · Design &amp; Sviluppo: Fabio Leonardi</span>
+    <a href="/privacy-policy/">Privacy Policy</a>
+  </div>
 </footer>
 </div>
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".site-nav a");if(a){var t=document.getElementById("menu-toggle");if(t)t.checked=false;}});</script>
+
+<script>
+(function(){
+  var d=document.documentElement,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".site-nav a");if(a){var t=document.getElementById("menu-toggle");if(t)t.checked=false;}});
+  if(reduce)return;
+  if("IntersectionObserver" in window){
+    d.classList.add("js");
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add("in");io.unobserve(el);setTimeout(function(){el.classList.add("settled")},1300);}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  }
+  document.querySelectorAll(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");});});
+  var ph=document.getElementById("ag-photo"),img=ph&&ph.querySelector("img"),tick=false;
+  function par(){tick=false;var r=ph.getBoundingClientRect(),vh=window.innerHeight;if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/vh;img.style.setProperty("--py",(-p*90-r.height*.1).toFixed(1));}
+  if(img){window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(par);}},{passive:true});par();}
+})();
+</script>
 </body>
 </html>
