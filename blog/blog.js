@@ -42,7 +42,11 @@ function normalizeImages(list){
     return x;
   });
 }
-function imageFor(a,thumb){return (thumb&&a.imageThumb)||a.image||fallbackFor(a,0,thumb);}
+function proxyImage(src,thumb){
+  var match=/^https:\/\/images\.unsplash\.com\/(photo-[^?\/]+)/.exec(src||"");
+  return match?"/api/blog-image?photo="+encodeURIComponent(match[1])+"&size="+(thumb?"thumb":"cover"):src;
+}
+function imageFor(a,thumb){return proxyImage((thumb&&a.imageThumb)||a.image||fallbackFor(a,0,thumb),thumb);}
 
 /* Recover failed remote photos without leaving an empty cover. */
 function recoverImage(img){
@@ -56,7 +60,7 @@ function recoverImage(img){
   while(attempt<candidates.length&&baseImageUrl(candidates[attempt])===baseImageUrl(img.getAttribute("src")))attempt++;
   if(attempt>=candidates.length){img.dataset.imageRecoveryDone="1";return}
   img.dataset.imageRecoveryAttempt=String(attempt+1);
-  img.src=candidates[attempt];
+  img.src=proxyImage(candidates[attempt],!!img.closest('.card-img'));
   var caption=img.closest("figure");
   if(caption&&caption.querySelector("figcaption"))caption.querySelector("figcaption").textContent="Immagine d’atmosfera.";
 }
@@ -71,7 +75,7 @@ function checkCover(){
 function setFeatureImage(el,src){
   var probe=new Image(),attempt=0;
   probe.onload=function(){el.classList.add("has-img");el.style.setProperty("--feat-img",'url("'+String(probe.src).replace(/["\\\\]/g,"")+'")')};
-  probe.onerror=function(){if(attempt<FALLBACK_POOL.length)probe.src=FALLBACK_POOL[attempt++]};
+  probe.onerror=function(){if(attempt<FALLBACK_POOL.length)probe.src=proxyImage(FALLBACK_POOL[attempt++],false)};
   probe.src=src;
 }
 
