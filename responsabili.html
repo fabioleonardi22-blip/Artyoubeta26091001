@@ -72,6 +72,12 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
   }
 }
 
+
+.admin-exit-btn{position:fixed;left:14px;bottom:18px;z-index:25;width:207px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #B63040;border-radius:10px;background:#B63040;color:#fff;font:800 16px Arial,Helvetica,sans-serif;cursor:pointer;box-shadow:0 3px 12px #0002}.admin-exit-btn:hover{background:#972637}.admin-exit-btn:focus-visible{outline:3px solid #126BDD;outline-offset:3px}.admin-exit-btn:disabled{opacity:.7;cursor:wait}
+#logoutBtn{display:none!important}
+@media(min-width:901px){.navrail{padding-bottom:100px}}
+@media(max-width:900px){.admin-exit-btn{width:150px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}body{padding-bottom:90px}}
+@media print{.admin-exit-btn{display:none!important}}
 </style>
 <style id="admin-unified-ui">html,body{background:#F5F7F9!important}.topbar-admin{height:78px;background:#13181D;color:#fff;display:flex;align-items:center;gap:34px;padding:0 28px 0 34px;border-bottom:4px solid #9B1237;position:sticky;top:0;z-index:30}.brand-admin img{width:150px;height:auto;display:block}.shell{max-width:1500px;padding:26px}.panel{border-radius:8px!important;border-color:#DCE3E8!important;box-shadow:0 7px 22px rgba(18,26,34,.06)!important}.top h1{font-size:34px!important}.btn{border-radius:6px!important;font-size:13px!important}.btn.primary{background:#0B74E5!important;color:#fff!important}.btn.soft{background:#EEF2F5!important;border-color:#DCE3E8!important}.filters{display:grid!important;grid-template-columns:minmax(280px,1fr) 190px 190px!important;gap:10px!important}.filters input,.filters select,input,select,textarea{border-radius:6px!important;border-color:#CCD5DC!important}.card{border-radius:8px!important;border-color:#DCE3E8!important}.modal{border-radius:10px!important}.close{border-radius:6px!important}.status{border-radius:7px!important}@media(max-width:900px){.shell{padding:14px}.filters{grid-template-columns:1fr!important}}@media(max-width:680px){.topbar-admin{height:68px;padding:0 14px}.brand-admin img{width:128px}.shell{padding:10px}.grid,.grid2,.skills{grid-template-columns:1fr!important}.panel{padding:18px!important}.top h1{font-size:28px!important}}</style><style id="responsabili-admin-nav">
 .shell-admin{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 78px)}
@@ -184,15 +190,15 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
 <body>
 <header class="topbar-admin">
   <a class="brand-admin" href="/"><img src="/img/logo-orizzontale-bianco.png" alt="Artyou Roma"></a>
-  <div class="actions"><a href="/calendario-docenti/">Piano Operativo</a><a href="/gestionale.html">Gestionale Eventi</a></div>
+  <div class="actions"><a href="/calendario-docenti/">Piano Operativo</a><a href="/gestionale/?sezione=eventi">Gestionale Eventi</a></div>
 </header>
 <div class="shell-admin">
 <aside class="navrail">
     <div class="nav-title"><span class="nav-icon">▣</span>Gestionale</div>
 
     <div class="nav-group">
-      <a class="nav-link" href="/dashboard-prenotazioni/"><span class="nav-icon">👥</span>Prenotazioni</a>
-      <a class="nav-link" href="/gestionale.html"><span class="nav-icon">▦</span>Eventi</a>
+      <a class="nav-link" href="/gestionale/"><span class="nav-icon">👥</span>Prenotazioni</a>
+      <a class="nav-link" href="/gestionale/?sezione=eventi"><span class="nav-icon">▦</span>Eventi</a>
       <a class="nav-link" href="/calendario-docenti/"><span class="nav-icon">▥</span>Piano Operativo</a>
       <a class="nav-link active" href="/responsabili.html"><span class="nav-icon">◎</span>Anagrafica</a>
     </div>
@@ -347,5 +353,7 @@ ArtyouGoogleAuth.init({buttonId:"googleLoginButton",statusId:"loginStatus",onAut
 }});
 })();
 </script>
+<button type="button" class="admin-exit-btn" id="adminExitBtn"><span aria-hidden="true">↪</span> ESCI</button>
+<script src="/js/admin-logout.js"></script>
 </body>
 </html>
