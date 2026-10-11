@@ -699,3 +699,25 @@
 
 // Un solo ingresso pubblico alle aree riservate.
 (function(){function route(){document.querySelectorAll('header a, footer a').forEach(function(a){if(a.dataset.accessRouted)return;var href=a.getAttribute('href')||'';if(/^(https:\/\/gestionaleartyou\.vercel\.app\/?(?:\?.*)?|\/?gestionale\/?|\/?gestionale\.html)$/.test(href)){a.href='/accesso-gestionale/';a.dataset.accessRouted='true';}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();})();
+
+/* LOGIN dopo Contatti, anche nel menu mobile generato. */
+(function(){
+  function addLogin(){
+    document.querySelectorAll('header nav').forEach(function(nav){
+      var contacts=Array.from(nav.querySelectorAll('a')).find(function(a){return /^contatti$/i.test(a.textContent.trim());});
+      if(!contacts)return;
+      var login=nav.querySelector('a[data-artyou-login]');
+      if(!login){
+        login=contacts.cloneNode(false);
+        login.removeAttribute('id');login.removeAttribute('aria-current');login.removeAttribute('onclick');
+        login.href='/accesso-gestionale/';login.textContent='LOGIN';
+        login.dataset.artyouLogin='true';
+        login.setAttribute('aria-label','LOGIN · Accesso al gestionale');
+      }
+      if(contacts.nextElementSibling!==login)contacts.after(login);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLogin);else addLogin();
+  window.addEventListener('pageshow',addLogin);
+  new MutationObserver(addLogin).observe(document.body||document.documentElement,{childList:true,subtree:true});
+})();
