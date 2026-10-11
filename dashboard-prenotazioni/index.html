@@ -138,8 +138,8 @@ a{text-decoration:none;color:inherit}
     <div class="side-title"><span class="side-icon">▣</span>Gestionale</div>
 
     <div class="side-group">
-      <a class="side-link active" href="/dashboard-prenotazioni/"><span class="side-icon">👥</span>Prenotazioni</a>
-      <a class="side-link" href="/gestionale.html"><span class="side-icon">▦</span>Eventi</a>
+      <a class="side-link active" href="/gestionale/"><span class="side-icon">👥</span>Prenotazioni</a>
+      <a class="side-link" href="/gestionale/?sezione=eventi"><span class="side-icon">▦</span>Eventi</a>
       <a class="side-link" href="/calendario-docenti/"><span class="side-icon">▥</span>Piano Operativo</a>
       <a class="side-link" href="/responsabili.html"><span class="side-icon">◎</span>Anagrafica</a>
     </div>
@@ -208,24 +208,6 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <script src="/js/admin-dashboard.js"></script>
-<script>
-document.getElementById("logoutBtn").addEventListener("click",async function(){
-  var button=this;
-  button.disabled=true;
-  button.textContent="Uscita…";
-  try{
-    var response=await fetch("/api/google-auth",{method:"DELETE",credentials:"same-origin",cache:"no-store"});
-    if(!response.ok)throw new Error("logout_failed");
-    sessionStorage.removeItem("artyouGoogleSession");
-    sessionStorage.removeItem("artyouCalendarEmail");
-    if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();
-    window.location.replace("/");
-  }catch(error){
-    button.disabled=false;
-    button.textContent="ESCI";
-    alert("Non è stato possibile chiudere la sessione. Riprova.");
-  }
-});
-</script>
+<script src="/js/admin-logout.js"></script>
 </body>
 </html>
