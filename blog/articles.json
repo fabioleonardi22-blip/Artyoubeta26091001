@@ -8,9 +8,14 @@
       "date": "2026-10-10",
       "excerpt": "I giochi teatrali di Viola Spolin e il sidecoaching: un modo di imparare attraverso l’esperienza, l’attenzione e il lavoro insieme.",
       "url": "/la-finestra-sul-cortile/viola-spolin-imparare-teatro-giocando/",
-      "image": "/img/home-carousel-06.jpg",
-      "imageThumb": "/img/home-carousel-06.jpg",
-      "imageAlt": "Due interpreti Artyou in scena, tra gesto e ascolto"
+      "image": "https://images.unsplash.com/photo-1773487997562-96a3efdc1b6e?auto=format&fit=crop&w=1600&q=82",
+      "imageThumb": "https://images.unsplash.com/photo-1773487997562-96a3efdc1b6e?auto=format&fit=crop&w=700&q=82",
+      "imageAlt": "Due attori durante una prova teatrale",
+      "imageSourceUrl": "https://unsplash.com/photos/two-actors-rehearsing-a-play-on-stage-QoI8OnIgQzI",
+      "imageCredit": {
+        "name": "Metin Ozer",
+        "url": "https://unsplash.com/@metinozer"
+      }
     },
     {
       "slug": "festival-radar-ottobre",
@@ -20,9 +25,14 @@
       "excerpt": "Un viaggio tra i festival di improvvisazione in arrivo a ottobre 2026: da Wellington a Santiago de Compostela e Walnut Creek.",
       "url": "/la-finestra-sul-cortile/festival-radar-ottobre/",
       "imageQuery": "improv theater stage",
-      "image": "/img/rome-improv-festival.jpg",
-      "imageThumb": "/img/rome-improv-festival.jpg",
-      "imageAlt": "Palco e atmosfera del Roma Improv Festival"
+      "image": "https://images.unsplash.com/photo-1764762167194-bc3e97330121?auto=format&fit=crop&w=1600&q=82",
+      "imageThumb": "https://images.unsplash.com/photo-1764762167194-bc3e97330121?auto=format&fit=crop&w=700&q=82",
+      "imageAlt": "Due attori durante una rappresentazione teatrale",
+      "imageSourceUrl": "https://unsplash.com/photos/two-actors-on-a-dimly-lit-stage-during-a-performance-5FDKbVlHcS0",
+      "imageCredit": {
+        "name": "Hossein Nasr",
+        "url": "https://unsplash.com/@nasrphotos"
+      }
     },
     {
       "slug": "improv-around-the-world-da-chicago-a-londra-e-barcellona",
