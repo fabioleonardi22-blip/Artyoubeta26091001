@@ -49,6 +49,7 @@ async function init(opts){
   function setStatus(msg,kind){if(status){status.textContent=msg;status.className="status "+(kind||"warn")}}
   function accept(session){
     if(!roleAllowed(session,opts.roles)){
+      if(opts.onInsufficientRole&&opts.onInsufficientRole(session)===true)return;
       clear(); throw new Error("permesso_insufficiente");
     }
     if(opts.onAuthorized)opts.onAuthorized(session);
