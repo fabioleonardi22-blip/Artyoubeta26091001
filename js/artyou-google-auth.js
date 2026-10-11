@@ -55,13 +55,16 @@ async function init(opts){
     if(opts.onAuthorized)opts.onAuthorized(session);
   }
   try{
-    try{
-      setStatus("Verifica sessione Google…","warn");
-      var existing=await readServerSession();
-      accept(existing);
-      return;
-    }catch(e){
-      if(String(e.message||"")!=="google_login_required"&&String(e.message||"")!=="autenticazione_non_valida")clear();
+    // forceLogin: mostra sempre il pulsante Google, anche se esiste già una sessione valida.
+    if(!opts.forceLogin){
+      try{
+        setStatus("Verifica sessione Google…","warn");
+        var existing=await readServerSession();
+        accept(existing);
+        return;
+      }catch(e){
+        if(String(e.message||"")!=="google_login_required"&&String(e.message||"")!=="autenticazione_non_valida")clear();
+      }
     }
 
     var cfg=await fetch("/api/google-client-id",{cache:"no-store"}).then(function(r){return r.json()});
