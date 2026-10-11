@@ -70,6 +70,7 @@ function dbDateTime(date, time) {
 function accessLevel(role) {
   if (role === "admin") return "Amministratore";
   if (role === "staff") return "Staff";
+  if (role === "user") return "Utente";
   return "Docente";
 }
 
@@ -84,6 +85,7 @@ function roleFromAccessLevel(level) {
   if(v==="amministratore"||v==="admin")return "admin";
   if(v==="staff")return "staff";
   if(v==="docente"||v==="teacher")return "teacher";
+  if(v==="utente"||v==="allievo"||v==="user")return "user";
   throw new Error("ruolo_non_valido");
 }
 
@@ -180,7 +182,7 @@ async function listPeople() {
     return {
       id:String(u.id),
       name:String(u.display_name || u.email || ""),
-      kind:String(m.kind || (u.role === "teacher" ? "Docente" : "Staff")),
+      kind:String(m.kind || (u.role === "teacher" ? "Docente" : u.role === "user" ? "Allievo" : "Staff")),
       role:String(m.role || ""),
       accessLevel:accessLevel(u.role),
       skills:Array.isArray(m.skills) ? m.skills : [],

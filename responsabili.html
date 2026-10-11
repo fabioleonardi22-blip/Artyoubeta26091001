@@ -230,7 +230,7 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
     </div>
     <div class="filters">
       <input id="search" placeholder="Cerca nome, ruolo, email…">
-      <select id="kindFilter"><option value="">Tutti</option><option>Docente</option><option>Staff</option><option>Collaboratore</option></select>
+      <select id="kindFilter"><option value="">Tutti</option><option>Docente</option><option>Staff</option><option>Collaboratore</option><option>Allievo</option></select>
       <select id="activeFilter"><option value="active">Solo attivi</option><option value="all">Tutti</option><option value="off">Non attivi</option></select>
     </div>
     <div id="status" class="status">Modalità test: finché il backend non viene attivato, le anagrafiche vengono salvate solo in questo browser.</div>
@@ -247,9 +247,9 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
     <input id="personId" type="hidden">
     <div class="grid2">
       <label>Nome e cognome<input id="name" placeholder="Nome e cognome"></label>
-      <label>Tipo<select id="kind"><option>Docente</option><option>Staff</option><option>Collaboratore</option></select></label>
+      <label>Tipo<select id="kind"><option>Docente</option><option>Staff</option><option>Collaboratore</option><option>Allievo</option></select></label>
       <label>Ruolo<input id="role" placeholder="Es. Docente improv, Grafica, Segreteria"></label>
-      <label>Livello di accesso<select id="accessLevel"><option>Amministratore</option><option>Staff</option><option selected>Docente</option></select></label>
+      <label>Livello di accesso<select id="accessLevel"><option>Amministratore</option><option>Staff</option><option selected>Docente</option><option>Utente</option></select></label>
       <label>Email Google autorizzata<input id="email" type="email" placeholder="nome@gmail.com"></label>
       <label>WhatsApp<input id="phone" placeholder="+39 ..."></label>
       <label>Stato<select id="active"><option value="true">Attivo</option><option value="false">Non attivo</option></select></label>

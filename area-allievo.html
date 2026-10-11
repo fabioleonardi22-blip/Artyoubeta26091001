@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area allievo · Artyou Roma</title>
+<meta name="description" content="Area riservata agli allievi e ai soci di Artyou Roma: profilo e prenotazioni.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="/js/artyou-google-auth.js"></script>
+<style>
+:root{--ink:#13181D;--muted:#5D6670;--line:#E2E6EA;--bg:#F5F7F9;--card:#fff;--brand:#9B1237;--ok:#1E7B4E;--okbg:#E8F6EE;--warn:#8A5A00;--warnbg:#FFF5DF;--err:#A3132E;--errbg:#FDECEF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar{height:72px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;border-bottom:4px solid var(--brand)}
+.topbar img{width:140px;height:auto;display:block}
+.topbar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+main{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:20px;margin:0 0 14px}
+.mini{color:var(--muted);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:20px}
+.login{max-width:440px;margin:40px auto;text-align:center}
+.status{padding:10px 12px;border-radius:8px;font-size:14px;margin-top:12px}
+.status.ok{background:var(--okbg);color:var(--ok)}.status.warn{background:var(--warnbg);color:var(--warn)}.status.err{background:var(--errbg);color:var(--err)}
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.profile div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.profile strong{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.bookings{display:grid;gap:12px}
+.booking{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+.booking h3{margin:0;font-size:17px}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.PAGATO{background:var(--okbg);color:var(--ok)}.badge.RISERVATO{background:var(--warnbg);color:var(--warn)}.badge.ANNULLATO{background:var(--errbg);color:var(--err)}
+.code{grid-column:1/-1;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);border-radius:6px;padding:6px 10px;justify-self:start}
+.empty{color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:600px){.topbar{height:64px;padding:0 14px}.topbar img{width:118px}h1{font-size:25px}.panel{padding:16px}.booking{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="/"><img src="/img/logo-orizzontale-bianco.png" alt="Artyou Roma" width="140" height="47"></a>
+  <button id="logout" type="button" class="hidden">Esci</button>
+</header>
+<main>
+  <section id="loginBox" class="panel login">
+    <h1>Area allievo</h1>
+    <p class="mini">Accedi con l'account Google comunicato ad Artyou.</p>
+    <div id="googleLoginButton" style="display:flex;justify-content:center;margin:18px 0"></div>
+    <div id="loginStatus" class="status warn">Verifica accesso…</div>
+  </section>
+
+  <div id="app" class="hidden">
+    <h1 id="welcome">Benvenuto</h1>
+    <p class="mini">La tua area personale Artyou Roma.</p>
+
+    <section class="panel" aria-labelledby="profiloTitle">
+      <h2 id="profiloTitle">Il tuo profilo</h2>
+      <div class="profile">
+        <div><strong>Nome</strong><span id="pName"></span></div>
+        <div><strong>Email</strong><span id="pEmail"></span></div>
+        <div><strong>Telefono</strong><span id="pPhone"></span></div>
+      </div>
+      <p class="mini">Per correggere i tuoi dati scrivi a info@artyouroma.it.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="prenTitle">
+      <h2 id="prenTitle">Le tue prenotazioni</h2>
+      <p class="mini">Spettacoli ed eventi prenotati con il tuo indirizzo email. Mostra il codice all'ingresso.</p>
+      <div id="bookings" class="bookings"><p class="empty">Caricamento…</p></div>
+      <div id="dataStatus" class="status hidden"></div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function when(b){
+  if(b.startsAt){
+    var d=new Date(b.startsAt);
+    if(!isNaN(d))return new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).format(d);
+  }
+  return b.dateLabel||"Data da definire";
+}
+function renderBookings(list){
+  var box=$("bookings");box.replaceChildren();
+  if(!list.length){box.append(el("p","empty","Non risultano prenotazioni con questo indirizzo email."));return}
+  list.forEach(function(b){
+    var card=el("article","booking");
+    var left=el("div");
+    left.append(el("h3",null,b.event||"Evento"));
+    left.append(el("div","mini",when(b)));
+    if(b.venue)left.append(el("div","mini",b.venue+(b.address?" · "+b.address:"")));
+    left.append(el("div","mini",b.seats+(b.seats===1?" posto":" posti")+(b.checkedIn?" · ingresso registrato":"")));
+    card.append(left,el("span","badge "+b.status,b.statusLabel));
+    if(b.checkinCode)card.append(el("div","code","Codice ingresso: "+b.checkinCode));
+    box.append(card);
+  });
+}
+function loadData(){
+  fetch("/api/area-allievo",{credentials:"same-origin",cache:"no-store"})
+    .then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw new Error(d.errore||"errore");return d})})
+    .then(function(d){
+      $("pName").textContent=d.profile.name||"—";
+      $("pEmail").textContent=d.profile.email||"—";
+      $("pPhone").textContent=d.profile.phone||"Non inserito";
+      $("welcome").textContent="Benvenuto"+(d.profile.name?", "+d.profile.name.split(" ")[0]:"");
+      renderBookings(d.bookings||[]);
+    })
+    .catch(function(){
+      $("bookings").replaceChildren();
+      var s=$("dataStatus");s.textContent="Non riesco a caricare i tuoi dati in questo momento. Riprova tra poco.";s.className="status err";
+    });
+}
+$("logout").onclick=function(){ArtyouGoogleAuth.clear();location.reload()};
+ArtyouGoogleAuth.init({
+  buttonId:"googleLoginButton",statusId:"loginStatus",
+  roles:["user","admin","staff","teacher"],
+  onAuthorized:function(){
+    $("loginBox").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
+    loadData();
+  }
+});
+</script>
+</body>
+</html>

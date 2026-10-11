@@ -13,6 +13,7 @@ const ALLOW_LEGACY_AUTH = String(process.env.ARTYOU_ALLOW_LEGACY_AUTH || "").toL
 function roleToAccessLevel(role) {
   if (role === "admin") return "Amministratore";
   if (role === "staff") return "Staff";
+  if (role === "user") return "Utente";
   return "Docente";
 }
 
@@ -32,7 +33,7 @@ function sessionFromUser(identity, user) {
       name:user.display_name || identity.name || "",
       email:identity.email,
       role:metadata.role || "",
-      kind:metadata.kind || (user.role === "teacher" ? "Docente" : "Staff"),
+      kind:metadata.kind || (user.role === "teacher" ? "Docente" : user.role === "user" ? "Allievo" : "Staff"),
       skills:Array.isArray(metadata.skills) ? metadata.skills : [],
       phone:metadata.phone || "",
       active:!!user.active

@@ -32,15 +32,22 @@ async function authorizeCredential(credential){
   return data;
 }
 
-function roleAllowed(session,roles){
-  if(!Array.isArray(roles)||!roles.length)return true;
+function sessionRole(session){
   var role=String((session&&session.role)||(session&&session.admin?"admin":"")||"").toLowerCase();
   if(!role){
     var level=String((session&&session.accessLevel)||"").toLowerCase();
-    role=level==="amministratore"?"admin":level==="staff"?"staff":"teacher";
+    role=level==="amministratore"?"admin":level==="staff"?"staff":level==="utente"?"user":"teacher";
   }
-  return roles.indexOf(role)!==-1;
+  return role;
 }
+
+function roleAllowed(session,roles){
+  if(!Array.isArray(roles)||!roles.length)return true;
+  return roles.indexOf(sessionRole(session))!==-1;
+}
+
+// Gli allievi (ruolo "user") hanno solo la loro area: ogni altra pagina riservata li rimanda lì.
+var STUDENT_AREA="/area-allievo.html";
 
 async function init(opts){
   opts=opts||{};
@@ -48,6 +55,12 @@ async function init(opts){
   var status=document.getElementById(opts.statusId||"loginStatus");
   function setStatus(msg,kind){if(status){status.textContent=msg;status.className="status "+(kind||"warn")}}
   function accept(session){
+    var studentPage=Array.isArray(opts.roles)&&opts.roles.indexOf("user")!==-1;
+    if(sessionRole(session)==="user"&&!studentPage){
+      setStatus("Apertura della tua area allievo…","ok");
+      w.location.replace(STUDENT_AREA);
+      return;
+    }
     if(!roleAllowed(session,opts.roles)){
       clear(); throw new Error("permesso_insufficiente");
     }
@@ -107,5 +120,5 @@ async function init(opts){
 
 function authHeaders(extra){return Object.assign({},extra||{})}
 
-w.ArtyouGoogleAuth={init:init,getToken:getToken,getSession:getSession,clear:clear,authHeaders:authHeaders,readServerSession:readServerSession};
+w.ArtyouGoogleAuth={init:init,sessionRole:sessionRole,getToken:getToken,getSession:getSession,clear:clear,authHeaders:authHeaders,readServerSession:readServerSession};
 })(window);

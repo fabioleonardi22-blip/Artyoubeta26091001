@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS users (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   email VARCHAR(254) NOT NULL,
   display_name VARCHAR(255) NULL,
-  role ENUM('admin','staff','teacher') NOT NULL DEFAULT 'teacher',
+  role ENUM('admin','staff','teacher','user') NOT NULL DEFAULT 'teacher',
   active TINYINT(1) NOT NULL DEFAULT 1,
   metadata JSON NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
