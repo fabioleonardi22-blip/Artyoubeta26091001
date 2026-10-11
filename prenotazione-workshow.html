@@ -884,6 +884,13 @@ a{color:#1A6E99}a:hover{color:#12506F}
         window.ARTYOU_EVENT_INFO=window.ARTYOU_EVENT_INFO||{};
         window.ARTYOU_EVENT_INFO[id]=Object.assign({},window.ARTYOU_EVENT_INFO[id]||{},res.evento);
         detailState[id]="done";
+        // Aggiorna anche il box disponibilità (titolo · data) con i dettagli appena letti.
+        window.dispatchEvent(new CustomEvent("artyou:capacity-updated",{detail:{
+          disponibilita:window.ARTYOU_CAP||{},
+          eventi:window.ARTYOU_EVENT_INFO,
+          evento:id,
+          source:"mysql-details"
+        }}));
       })
       .catch(function(){detailState[id]="failed";})
       .then(refresh);
