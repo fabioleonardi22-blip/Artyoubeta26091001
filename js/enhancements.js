@@ -696,3 +696,6 @@
   else align();
   new MutationObserver(align).observe(document.body||document.documentElement,{childList:true,subtree:true});
 })();
+
+// Un solo ingresso pubblico alle aree riservate.
+(function(){function route(){document.querySelectorAll('header a, footer a').forEach(function(a){if(a.dataset.accessRouted)return;var href=a.getAttribute('href')||'';if(/^(https:\/\/gestionaleartyou\.vercel\.app\/?(?:\?.*)?|\/?gestionale\/?|\/?gestionale\.html)$/.test(href)){a.href='/accesso-gestionale/';a.dataset.accessRouted='true';}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();})();
