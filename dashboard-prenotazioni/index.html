@@ -117,6 +117,10 @@ a{text-decoration:none;color:inherit}
  .booking-print th{background:#eee}.booking-print th:nth-child(3){width:22%}.booking-print th:nth-child(5){width:6%}
  .booking-print thead{display:table-header-group}.booking-print tr{break-inside:avoid;page-break-inside:avoid}
 }
+.logout-btn{position:fixed;left:14px;bottom:18px;z-index:25;width:207px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #B63040;border-radius:10px;background:#B63040;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 12px #0002}.logout-btn:hover{background:#972637}.logout-btn:focus-visible{outline:3px solid #126BDD;outline-offset:3px}.logout-btn:disabled{opacity:.7;cursor:wait}
+@media(min-width:901px){.sidebar{padding-bottom:100px}}
+@media(max-width:900px){.logout-btn{width:150px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.main{padding-bottom:90px}}
+@media print{.logout-btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -155,6 +159,7 @@ a{text-decoration:none;color:inherit}
       <a class="side-link" href="/un-vortice-di-emozioni/"><span class="side-icon">◉</span>Vortice</a>
       <a class="side-link" href="/insegnanti/"><span class="side-icon">●</span>Docenti</a>
     </div>
+    <button type="button" class="logout-btn" id="logoutBtn"><span aria-hidden="true">↪</span> ESCI</button>
   </aside>
 
   <main class="main">
@@ -203,5 +208,24 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <script src="/js/admin-dashboard.js"></script>
+<script>
+document.getElementById("logoutBtn").addEventListener("click",async function(){
+  var button=this;
+  button.disabled=true;
+  button.textContent="Uscita…";
+  try{
+    var response=await fetch("/api/google-auth",{method:"DELETE",credentials:"same-origin",cache:"no-store"});
+    if(!response.ok)throw new Error("logout_failed");
+    sessionStorage.removeItem("artyouGoogleSession");
+    sessionStorage.removeItem("artyouCalendarEmail");
+    if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();
+    window.location.replace("/");
+  }catch(error){
+    button.disabled=false;
+    button.textContent="ESCI";
+    alert("Non è stato possibile chiudere la sessione. Riprova.");
+  }
+});
+</script>
 </body>
 </html>
