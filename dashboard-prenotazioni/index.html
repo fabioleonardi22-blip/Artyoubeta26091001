@@ -121,6 +121,8 @@ a{text-decoration:none;color:inherit}
 @media(min-width:901px){.sidebar{padding-bottom:100px}}
 @media(max-width:900px){.logout-btn{width:150px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.main{padding-bottom:90px}}
 @media print{.logout-btn{display:none!important}}
+.gestionale-switch{text-decoration:none;border-radius:8px;cursor:pointer}.gestionale-switch:hover{background:#E9F3FF;color:#0B74E5}.gestionale-switch:focus-visible{outline:3px solid #0B74E5;outline-offset:2px}
+@media(max-width:900px){.side-title.gestionale-switch{display:flex!important;flex:0 0 auto;white-space:nowrap;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -135,7 +137,7 @@ a{text-decoration:none;color:inherit}
 
 <div class="shell">
   <aside class="sidebar">
-    <div class="side-title"><span class="side-icon">▣</span>Gestionale</div>
+    <a class="side-title gestionale-switch" href="/accesso-gestionale/" aria-label="Gestionale: scegli il login della tua area" title="Passa al login del Gestionale"><span class="side-icon" aria-hidden="true">▣</span>Gestionale <span aria-hidden="true">⇄</span></a>
 
     <div class="side-group">
       <a class="side-link active" href="/gestionale/"><span class="side-icon">👥</span>Prenotazioni</a>
