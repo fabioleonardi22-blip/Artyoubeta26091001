@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Negozio · Magazzino e ordini | Artyou Roma</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script src="/js/artyou-booking-config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="/js/artyou-google-auth.js"></script>
+<style>
+:root{
+  --ink:#13181D;--ink2:#1D252D;--paper:#F5F7F9;--white:#fff;--line:#DCE3E8;--line2:#E8EDF1;
+  --blue:#0B74E5;--blue2:#E8F3FF;--green:#0FAF62;--green2:#E7F8EF;--red:#E34456;--red2:#FDECEF;
+  --amber:#F0A116;--amber2:#FFF4D8;--muted:#6B7580;--shadow:0 8px 24px rgba(16,24,32,.07)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select{font:inherit}
+a{text-decoration:none;color:inherit}
+.topbar{height:78px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:34px;padding:0 28px 0 34px;border-bottom:4px solid #9B1237;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;min-width:170px}.brand img{width:150px;height:auto;display:block}
+.topnav{display:flex;align-items:center;gap:24px;white-space:nowrap;flex:1}.topnav a{font-weight:700;font-size:14px}
+.top-actions{display:flex;align-items:center;gap:10px}.site-btn{background:#25D366;color:#071B11;border-radius:999px;padding:10px 20px;font-weight:900;font-size:13px}.lang{border:1px solid #4B5661;border-radius:999px;padding:8px 11px;font-size:13px}
+.shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 78px)}
+.sidebar{background:#F8FAFB;border-right:1px solid var(--line);padding:18px 10px 28px;position:sticky;top:78px;height:calc(100vh - 78px);overflow:auto}
+.side-title{display:flex;align-items:center;gap:10px;padding:12px 16px 16px;font-weight:800;color:#29333C}
+.side-group{display:flex;flex-direction:column;gap:5px}.side-link{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:8px;color:#26313A;font-size:15px}.side-link:hover{background:#EEF3F6}.side-link.active{background:linear-gradient(90deg,#0F7BDC,#1696E4);color:#fff;font-weight:800}.side-icon{width:20px;text-align:center;font-size:18px}
+.side-sep{height:1px;background:var(--line);margin:14px 6px}.side-section-label{padding:2px 16px 8px;color:#7A8791;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.main{padding:30px 28px 40px;min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:22px}
+.heading h1{font-size:38px;line-height:1;margin:0 0 8px}.heading p{margin:0;color:var(--muted);font-size:16px}
+.export-actions{display:flex;gap:14px;flex-wrap:wrap}.big-action{min-width:200px;border:0;border-radius:5px;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;justify-content:center;cursor:pointer;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.08)}.big-action small{display:block;font-size:11px;font-weight:600;opacity:.92;margin-top:2px}.big-action .ico{font-size:26px}.excel{background:#0A8C4A}.print{background:#1168D5}
+.filters-panel{background:#fff;border:1px solid var(--line);border-radius:5px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(25,35,45,.03)}
+.filter-grid{display:grid;grid-template-columns:1.25fr 1fr 1.25fr 1.15fr .9fr .9fr;gap:16px}
+.flabel{font-size:12px;font-weight:800;margin:0 0 7px;display:block}.control{width:100%;height:38px;border:1px solid #CCD5DC;border-radius:5px;background:#fff;padding:0 11px;color:#2E3942}
+.search-row{display:flex;align-items:center;gap:12px;margin-top:14px}.search-wrap{position:relative;flex:0 1 455px}.search-wrap span{position:absolute;left:13px;top:9px;color:#65727C}.search{padding-left:38px}.push{flex:1}.btn{height:38px;border:0;border-radius:5px;padding:0 18px;font-weight:800;cursor:pointer}.btn-soft{background:#EDF1F4;color:#59636B}.btn-primary{background:#126BDD;color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 2px 8px rgba(25,35,45,.03)}
+.tablewrap{overflow:auto}.bookings{width:100%;border-collapse:collapse;min-width:1040px}.bookings th{background:#DFF0FF;color:#17242E;text-align:left;font-size:12px;padding:12px 11px;border-right:1px solid #fff}.bookings td{font-size:12px;padding:11px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap}.bookings tbody tr:hover{background:#FBFDFF}.center{text-align:center}.muted{color:var(--muted)}
+.badge{display:inline-block;border-radius:7px;padding:6px 12px;font-size:11px;font-weight:900}.ok{background:#14BD64;color:#fff}.warn{background:#F5AA26;color:#33230A}.info{background:#1C9BE3;color:#fff}.full{background:#E54859;color:#fff}
+.action-set{display:flex;gap:7px}.icon-btn{width:32px;height:32px;border:1px solid #D9E0E5;background:#F8FAFB;border-radius:6px;cursor:pointer}.icon-btn.edit{background:#E5F3FF;border-color:#C4E3FF}.icon-btn.del{background:#FFF0F1;border-color:#FFD1D6}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:800}.stat b{font-size:24px;display:block;margin-top:4px}
+.empty,.error{padding:30px;text-align:center;color:var(--muted)}.error{color:#9B2139}
+.mobile-cards{display:none}
+@media(max-width:1180px){.topnav{gap:14px}.topnav a{font-size:12px}.filter-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.topnav{display:none}.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;display:flex;gap:6px;overflow:auto;padding:10px}.side-title,.side-sep{display:none}.side-group{display:flex;flex-direction:row;min-width:max-content}.side-link{padding:10px 12px}.main{padding:18px 12px}.heading{flex-direction:column}.filter-grid{grid-template-columns:1fr 1fr}.export-actions{width:100%}.big-action{flex:1;min-width:0}}
+@media(max-width:680px){.topbar{padding:0 14px;height:68px}.brand img{width:128px}.top-actions .site-btn{display:none}.shell{min-height:calc(100vh - 68px)}.sidebar{top:68px}.main{padding:14px 10px}.heading h1{font-size:30px}.filter-grid{grid-template-columns:1fr}.search-row{flex-wrap:wrap}.search-wrap{flex-basis:100%}.push{display:none}.tablewrap{display:none}.mobile-cards{display:block;padding:10px}.mcard{border:1px solid var(--line);border-radius:10px;padding:13px;margin-bottom:10px}.mhead{display:flex;justify-content:space-between;gap:12px}.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.mini{background:#F6F8FA;border-radius:8px;padding:8px;text-align:center}.mini b{display:block;font-size:18px}.mini span{font-size:10px;color:var(--muted)}.summary{grid-template-columns:1fr 1fr}}
+@media print{
+  .topbar,.sidebar,.heading,.filters-panel,.summary{display:none!important}
+  body,.main,.panel{background:#fff!important;box-shadow:none!important;border:0!important}.shell{display:block}.main{padding:0}.tablewrap{display:block!important;overflow:visible}.bookings{min-width:0;font-size:9px}.bookings th,.bookings td{padding:6px 5px;font-size:9px}.no-print{display:none!important}
+  body:before{content:"Artyou Roma · Elenco Prenotazioni";display:block;font-size:20px;font-weight:900;margin:0 0 14px}
+}
+
+/* Admin mobile horizontal nav 2026-10-05 */
+@media(max-width:900px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .top-actions .lang{display:none!important}
+  .sidebar{
+    position:sticky!important;
+    top:68px!important;
+    z-index:19!important;
+    width:100%!important;
+    max-width:100vw!important;
+    height:auto!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:6px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:none!important;
+    padding:8px 10px!important;
+    border-right:0!important;
+    border-bottom:1px solid var(--line)!important;
+    background:#F8FAFB!important;
+  }
+  .sidebar::-webkit-scrollbar{display:none!important}
+  .side-title,.side-sep,.side-section-label{display:none!important}
+  .sidebar>.side-group:first-of-type,
+  .sidebar>.side-group:nth-of-type(2){
+    display:flex!important;
+    flex-direction:row!important;
+    flex:0 0 auto!important;
+    min-width:max-content!important;
+    gap:6px!important;
+  }
+  .sidebar>.side-group:nth-of-type(n+3){display:none!important}
+  .side-link{
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+    padding:10px 12px!important;
+    min-height:42px!important;
+  }
+}
+
+.auth-gate{position:fixed;inset:0;z-index:100;background:#F6F3EC;display:flex;align-items:center;justify-content:center;padding:20px}.auth-card{width:min(420px,100%);background:#fff;border:1px solid #DCE3E8;border-radius:14px;padding:26px;box-shadow:0 18px 50px rgba(25,35,45,.12);text-align:center}.auth-card h2{margin:0 0 8px}.auth-card p{color:#68737D;line-height:1.45}.auth-status{margin-top:12px;font-size:13px;color:#68737D}.auth-gate.hidden{display:none}
+
+.booking-detail{width:min(1440px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:85vh;border:1px solid #DCE3E8;border-radius:16px;padding:20px;background:#fff;color:#26343B;box-shadow:0 20px 60px #0003}
+.booking-detail::backdrop{background:#182b3a99}
+.booking-detail-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.booking-detail-head h2{margin:0;font-size:23px}
+#bookingDetailStatus{color:#52616B;line-height:1.5;min-height:24px}
+.booking-detail-scroll{overflow:auto;max-height:55vh;border:1px solid #DCE3E8;border-radius:10px}
+.booking-detail-table{width:100%;min-width:1220px;border-collapse:collapse;font-size:16px}.booking-detail-table th{background:#E5F1EA;text-align:left;position:sticky;top:0}.booking-detail-table th,.booking-detail-table td{padding:14px 16px;border-bottom:1px solid #E5EBEF;vertical-align:middle}.booking-detail-table td{overflow-wrap:anywhere;min-width:90px}.booking-detail-table td:nth-child(3){min-width:230px}.booking-detail-table td:nth-child(3),.booking-detail-table td:nth-child(4),.booking-detail-table td:nth-child(7){white-space:nowrap;overflow-wrap:normal}.booking-detail-table td:nth-child(4){min-width:145px}.booking-detail-table td:nth-child(7){min-width:185px}
+.booking-cancel{background:#FBE6E6;color:#922C35;height:auto;min-height:42px;white-space:nowrap;border:1px solid #EAC2C6}.booking-detail button:disabled{opacity:.55;cursor:wait}.booking-open{margin-top:12px;width:100%}#bookingDetailMore{margin-top:14px}
+@media(max-width:680px){.booking-detail{padding:14px}.booking-detail-head{align-items:flex-start}.booking-detail-head h2{font-size:20px}.booking-detail-table{font-size:16px}.booking-detail-scroll{max-height:60vh}}
+
+.booking-detail-actions{display:flex;gap:10px;flex-wrap:wrap}.booking-print{display:none}
+@media(max-width:680px){.booking-detail-head{flex-wrap:wrap}.booking-detail-actions{width:100%}.booking-detail-actions .btn{flex:1}}
+@media print{
+ body.printing-booking-list>*{display:none!important}
+ body.printing-booking-list:before{content:none!important}
+ body.printing-booking-list>.booking-print{display:block!important;color:#000}
+ .booking-print h1{font-size:18pt;line-height:1.2;margin:0 0 10px}.booking-print p{font-size:10pt;margin:0 0 14px}
+ .booking-print table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}
+ .booking-print th,.booking-print td{border:1px solid #888;padding:6px 4px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+ .booking-print th{background:#eee}.booking-print th:nth-child(3){width:22%}.booking-print th:nth-child(5){width:6%}
+ .booking-print thead{display:table-header-group}.booking-print tr{break-inside:avoid;page-break-inside:avoid}
+}
+.logout-btn{position:fixed;left:14px;bottom:18px;z-index:25;width:207px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #B63040;border-radius:10px;background:#B63040;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 12px #0002}.logout-btn:hover{background:#972637}.logout-btn:focus-visible{outline:3px solid #126BDD;outline-offset:3px}.logout-btn:disabled{opacity:.7;cursor:wait}
+@media(min-width:901px){.sidebar{padding-bottom:100px}}
+@media(max-width:900px){.logout-btn{width:150px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.main{padding-bottom:90px}}
+@media print{.logout-btn{display:none!important}}
+.gestionale-switch{text-decoration:none;border-radius:8px;cursor:pointer}.gestionale-switch:hover{background:#E9F3FF;color:#0B74E5}.gestionale-switch:focus-visible{outline:3px solid #0B74E5;outline-offset:2px}
+@media(max-width:900px){.side-title.gestionale-switch{display:flex!important;flex:0 0 auto;white-space:nowrap;padding:10px 12px}}
+.shop-tabs{display:flex;gap:10px;margin-bottom:20px}.shop-card{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0}.shop-card h2{font-size:20px;margin:0 0 12px}.shop-table{width:100%;border-collapse:collapse}.shop-table td,.shop-table th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.shop-table input[type=number]{width:100px;min-height:42px;border:1px solid #CCD5DC;border-radius:6px;padding:8px;font-size:16px}.shop-table input[type=checkbox]{width:20px;height:20px}.shop-scroll{overflow:auto}.shop-cancel{background:#FDECEF;color:#9B2139;border:1px solid #E8BBC4}.shop-meta{line-height:1.6;overflow-wrap:anywhere}.shop-message.err{color:#9B2139}.shop-message.ok{color:#12634E}.shop-card button:disabled{opacity:.6;cursor:wait}.shop-note{font-size:14px;color:#68737D}
+@media(max-width:680px){.shop-card{padding:12px}.shop-table{min-width:600px}.shop-table td{padding:8px}}
+</style>
+</head>
+<body>
+<div id="authGate" class="auth-gate"><div class="auth-card"><h2>Area riservata Artyou</h2><p>Accedi con un account amministratore per gestire magazzino e ordini.</p><div id="googleLoginButton" style="display:flex;justify-content:center;margin-top:16px"></div><div id="loginStatus" class="auth-status">Verifica accesso Google…</div></div></div>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/img/logo-orizzontale-bianco.png" alt="Artyou Roma"></a>
+  <nav class="topnav">
+    <a href="/chi-siamo/">Chi Siamo</a><a href="/improvvisazione-teatrale/">Corsi</a><a href="/spettacoli/">Spettacoli</a><a href="/workshow/">WorkshoW</a><a href="/rome-improv-festival/">Festival</a><a href="/formazione-aziende/">Aziende</a><a href="/la-finestra-sul-cortile/">Blog</a><a href="/merchandising/">Merchandising</a><a href="/#contatti">Contatti</a><a href="/accesso-gestionale/">Login</a>
+  </nav>
+  <div class="top-actions"><a class="site-btn" href="/lezione-gratuita/">PROVA GRATUITA</a></div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="side-title gestionale-switch" href="/accesso-gestionale/" aria-label="Gestionale: scegli il login della tua area" title="Passa al login del Gestionale"><span class="side-icon" aria-hidden="true">▣</span>Gestionale <span aria-hidden="true">⇄</span></a>
+
+    <div class="side-group">
+      <a class="side-link" href="/gestionale/"><span class="side-icon">👥</span>Prenotazioni</a>
+      <a class="side-link" href="/gestionale/?sezione=eventi"><span class="side-icon">▦</span>Eventi</a>
+      <a class="side-link" href="/calendario-docenti/"><span class="side-icon">▥</span>Piano Operativo</a>
+      <a class="side-link" href="/responsabili.html"><span class="side-icon">◎</span>Anagrafica</a>
+    </div>
+
+    <div class="side-sep"></div>
+    <div class="side-group">
+      <a class="side-link" href="/scanner.html"><span class="side-icon">⌗</span>Scanner QR</a>
+<a class="side-link active" href="/negozio.html"><span class="side-icon" aria-hidden="true">🛍</span>Negozio</a>
+    </div>
+
+    <div class="side-sep"></div>
+    <div class="side-section-label">Link al sito</div>
+    <div class="side-group">
+      <a class="side-link" href="/spettacoli/"><span class="side-icon">🎭</span>Spettacoli</a>
+      <a class="side-link" href="/workshow/"><span class="side-icon">✎</span>WorkshoW</a>
+      <a class="side-link" href="/rome-improv-festival/"><span class="side-icon">✹</span>RIF</a>
+      <a class="side-link" href="/yep/"><span class="side-icon">▧</span>YEP</a>
+      <a class="side-link" href="/un-vortice-di-emozioni/"><span class="side-icon">◉</span>Vortice</a>
+      <a class="side-link" href="/insegnanti/"><span class="side-icon">●</span>Docenti</a>
+    </div>
+    <button type="button" class="logout-btn" id="logoutBtn"><span aria-hidden="true">↪</span> ESCI</button>
+  </aside>
+
+  <main class="main">
+<div class="heading"><div><h1>Negozio</h1><p>Magazzino e ordini del merchandising Artyou.</p></div><button type="button" class="btn btn-primary" id="shopRefresh">Aggiorna</button></div>
+<div class="shop-tabs"><button class="btn btn-primary" data-section="stock" type="button">Magazzino</button><button class="btn btn-soft" data-section="orders" type="button">Ordini</button></div>
+<label class="flabel" for="shopSearch">Cerca prodotto, cliente o codice ordine</label><input class="control" id="shopSearch" type="search" placeholder="Cerca…">
+<p id="shopStatus" role="status" aria-live="polite">Verifica accesso…</p>
+<div id="shopContent"></div>
+</main>
+</div>
+
+<script src="/js/negozio-admin.js"></script>
+<script src="/js/admin-logout.js"></script>
+</body>
+</html>
