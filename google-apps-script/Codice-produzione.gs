@@ -700,6 +700,8 @@ function doPost(e) {
     // EMAIL ARTYOU
     // ========================================================
 
+    var emailAdmin = {ok: true};
+    var emailUtente = {ok: true};
     try {
 
       inviaEmailArtyou(
@@ -713,6 +715,7 @@ function doPost(e) {
       );
 
     } catch (mailErr1) {
+      emailAdmin = {ok: false};
 
       console.error(
         'Errore email Artyou: ' +
@@ -738,6 +741,7 @@ function doPost(e) {
       );
 
     } catch (mailErr2) {
+      emailUtente = {ok: false};
 
       console.error(
         'Errore email cliente: ' +
@@ -751,6 +755,8 @@ function doPost(e) {
     return risposta({
 
       ok: true,
+      emailAdmin: emailAdmin,
+      emailUtente: emailUtente,
 
       codice:
         codicePrenotazione ||
@@ -5295,6 +5301,7 @@ function inviaEmailConferma(
   var titolo =
     String(
       dati.Titolo ||
+      dati.Corso ||
       dati.Evento ||
       modulo ||
       ''
@@ -5551,7 +5558,7 @@ function inviaEmailConferma(
     'color:#F09000;' +
     '">' +
 
-    'PRENOTAZIONE CONFERMATA' +
+    (codice ? 'PRENOTAZIONE RICEVUTA' : 'RICHIESTA DI ISCRIZIONE RICEVUTA') +
 
     '</div>' +
 
@@ -5573,7 +5580,7 @@ function inviaEmailConferma(
     'line-height:1.5;' +
     '">' +
 
-    'La tua prenotazione è confermata. ' +
+    (codice ? 'Abbiamo ricevuto la tua prenotazione. ' : 'Abbiamo ricevuto la tua richiesta di iscrizione. La segreteria ti contatterà per confermare posto, sede e quota. ') +
     'Qui sotto trovi tutti i dettagli.' +
 
     '</p>' +
@@ -5699,12 +5706,10 @@ function inviaEmailConferma(
       dati.Email,
 
     subject:
-      'Artyou Roma – prenotazione ' +
-      codice,
+      (codice ? 'Artyou Roma – prenotazione ' + codice : 'Artyou Roma – richiesta di iscrizione ' + String(dati.Corso || modulo)),
 
     body:
-      'Prenotazione confermata. Codice: ' +
-      codice,
+      (codice ? 'Prenotazione ricevuta. Codice: ' + codice : 'Richiesta di iscrizione ricevuta: ' + String(dati.Corso || modulo) + '. La segreteria ti contatterà per confermare posto, sede e quota.'),
 
     htmlBody:
       html,
@@ -6803,4 +6808,9 @@ function aggiungiPostiSenzaControllo_(
     riga
   );
 
+}
+
+// Diagnostica senza inviare email né modificare dati.
+function ARTYOU_verificaQuotaEmail() {
+ console.log('ARTYOU_EMAIL_QUOTA_RESIDUA', MailApp.getRemainingDailyQuota());
 }
