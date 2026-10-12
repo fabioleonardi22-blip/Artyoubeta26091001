@@ -137,7 +137,7 @@ class Component extends DCLogic {
       pagaOnlineSelected: payOnline && !payAtVenue ? "true" : "false",
       paypalBg: !payAtVenue ? "#FFF3CF" : "#FFFFFF", paypalBorder: !payAtVenue ? "#F09000" : "#CFC8BA",
       localeBg: payAtVenue ? "#E9F8EE" : "#FFFFFF", localeBorder: payAtVenue ? "#25A95A" : "#CFC8BA",
-      payPaypal: function () { self.setState({ paymentMode: "locale" }); },
+      payPaypal: function () { if (payOnline) self.setState({ paymentMode: "paypal" }); },
       payLocale: function () { self.setState({ paymentMode: "locale" }); },
       ctaLabel: cur.tbd ? "Avvisami" : (payOnline ? (payAtVenue ? "Prenota e paga al Locale · " + seatsLabel : "Paga con PayPal · " + seatsLabel) : "Conferma prenotazione · " + seatsLabel),
       wa: "https://wa.me/393271881956?text=" + encodeURIComponent("Ciao! Vorrei prenotare per " + what + "."),
