@@ -562,7 +562,23 @@ class Component extends DCLogic {
             messaggio(b, "wait", "Prenotazione registrata! Ti abbiamo aperto <b>PayPal</b> in una nuova scheda per pagare <b>" + d.Importo.replace(".", ",") + " €</b>. Se non si apre, <a href=\"" + ppUrl + "\" target=\"_blank\" rel=\"noopener\">clicca qui</a>.");
             return;
           }
-          messaggio(b, "", ""); b.setAttribute("data-artyou-ok", "1"); b.click(); return;
+          messaggio(b, "", "");
+          window.ARTYOU_ENROLLMENT_RESULT = res;
+          b.setAttribute("data-artyou-ok", "1"); b.click();
+          setTimeout(function(){
+            var title = Array.from(document.querySelectorAll("h2")).find(function(el){return /Iscrizione inviata/.test(el.textContent);});
+            if(!title)return;
+            title.textContent="Iscrizione ricevuta!";
+            var status=document.createElement("p");
+            status.className="artyou-form-msg wait";status.setAttribute("role","status");
+            var userEmail=res.emailUtente&&res.emailUtente.ok===true;
+            var adminEmail=res.emailAdmin&&res.emailAdmin.ok===true;
+            status.textContent=(res.id?"Codice richiesta: "+String(res.id)+". ":"")+
+              (userEmail?"Email di conferma inviata: controlla anche Spam e Promozioni.":"La richiesta è stata registrata, ma l’invio dell’email di conferma non è stato confermato. Non inviare una seconda iscrizione: contatta info@artyouroma.it indicando il codice richiesta.")+
+              (res.emailAdmin&& !adminEmail?" La notifica email alla segreteria non è stata inviata.":"");
+            title.insertAdjacentElement("afterend",status);
+          },80);
+          return;
         }
         if (res && res.errore === "esaurito") {
           if (ppWin) { try { ppWin.close(); } catch (e) {} }
