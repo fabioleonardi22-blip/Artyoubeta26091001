@@ -17,28 +17,11 @@ function fallbackFor(a,index,thumb){
   return src;
 }
 function normalizeImages(list){
-  var used={};
-  return (list||[]).map(function(a,index){
+  // Preserve each article's editorial image: never swap it for a random photo.
+  return (list||[]).map(function(a){
     var x=Object.assign({},a);
-    var main=x.image||"";
-    var key=baseImageUrl(main);
-    if(!/^https:\/\/images\.unsplash\.com\//.test(main)||used[key]){
-      main=fallbackFor(x,index,false);
-      key=baseImageUrl(main);
-      var guard=0;
-      while(used[key]&&guard<FALLBACK_POOL.length){
-        main=FALLBACK_POOL[(index+guard+1)%FALLBACK_POOL.length];
-        key=baseImageUrl(main);guard++;
-      }
-      x.image=main;
-      x.imageThumb="";
-    }
-    used[key]=true;
-    if(!x.imageThumb){
-      x.imageThumb=/^https:\/\/images\.unsplash\.com\//.test(x.image)
-        ? x.image.replace(/w=1600/,"w=700").replace(/q=82/,"q=78")
-        : x.image;
-    }
+    if(!x.image)x.image="/img/blog/theatre-fallback.svg";
+    if(!x.imageThumb)x.imageThumb=x.image;
     return x;
   });
 }
@@ -46,23 +29,26 @@ function proxyImage(src,thumb){
   var match=/^https:\/\/images\.unsplash\.com\/(photo-[^?\/]+)/.exec(src||"");
   return match?"/api/blog-image?photo="+encodeURIComponent(match[1])+"&size="+(thumb?"thumb":"cover"):src;
 }
-function imageFor(a,thumb){return proxyImage((thumb&&a.imageThumb)||a.image||fallbackFor(a,0,thumb),thumb);}
+function imageFor(a,thumb){return proxyImage((thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg",thumb);}
 
 /* Recover failed remote photos without leaving an empty cover. */
 function recoverImage(img){
-  if(img.dataset.imageRecoveryDone)return;
   var attempt=Number(img.dataset.imageRecoveryAttempt||0);
+  var original=img.dataset.originalImage||img.getAttribute("src")||"";
+  if(!img.dataset.originalImage)img.dataset.originalImage=original;
+  // First bypass the optional proxy; then use a guaranteed local illustration.
+  var remote=/^\/api\/blog-image\?/.test(original);
+  var photo=remote?(new URL(original,location.origin)).searchParams.get("photo"):"";
   var candidates=[];
-  var cardLink=img.closest("a.card-link");
-  var slug=cardLink?cardLink.getAttribute("href"):((document.getElementById("more")||{}).dataset||{}).current;
-  var start=0;String(slug||"").split("").forEach(function(ch){start=(start+ch.charCodeAt(0))%FALLBACK_POOL.length});
-  for(var i=0;i<FALLBACK_POOL.length;i++)candidates.push(FALLBACK_POOL[(start+i)%FALLBACK_POOL.length]);
-  while(attempt<candidates.length&&baseImageUrl(candidates[attempt])===baseImageUrl(img.getAttribute("src")))attempt++;
-  if(attempt>=candidates.length){img.dataset.imageRecoveryDone="1";return}
+  if(photo&&/^photo-[a-zA-Z0-9-]+$/.test(photo))candidates.push("https://images.unsplash.com/"+photo+"?auto=format&fit=crop&w=700&q=78");
+  candidates.push("/img/blog/theatre-fallback.svg");
+  if(attempt>=candidates.length)return;
   img.dataset.imageRecoveryAttempt=String(attempt+1);
-  img.src=proxyImage(candidates[attempt],!!img.closest('.card-img'));
-  var caption=img.closest("figure");
-  if(caption&&caption.querySelector("figcaption"))caption.querySelector("figcaption").textContent="Immagine d’atmosfera.";
+  img.src=candidates[attempt];
+  if(candidates[attempt].indexOf("/img/blog/")===0){
+    var caption=img.closest("figure");
+    if(caption&&caption.querySelector("figcaption"))caption.querySelector("figcaption").textContent="Illustrazione teatrale.";
+  }
 }
 document.addEventListener("error",function(e){
   var img=e.target;
@@ -75,7 +61,7 @@ function checkCover(){
 function setFeatureImage(el,src){
   var probe=new Image(),attempt=0;
   probe.onload=function(){el.classList.add("has-img");el.style.setProperty("--feat-img",'url("'+String(probe.src).replace(/["\\\\]/g,"")+'")')};
-  probe.onerror=function(){if(attempt<FALLBACK_POOL.length)probe.src=proxyImage(FALLBACK_POOL[attempt++],false)};
+  probe.onerror=function(){if(attempt++===0&&/^\/api\/blog-image/.test(src)){var photo=(new URL(src,location.origin)).searchParams.get("photo");probe.src="https://images.unsplash.com/"+encodeURIComponent(photo)+"?auto=format&fit=crop&w=1600&q=82";}else if(attempt<=2)probe.src="/img/blog/theatre-fallback.svg";};
   probe.src=src;
 }
 
@@ -85,7 +71,7 @@ function data(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?Numbe
 function cc(c){return "cat-"+(CAT[c]||"world")}
 function card(a){
   return '<article class="card has-img"><a class="card-link" href="'+esc(a.url)+'">'+
-    '<span class="card-img"><img src="'+esc(imageFor(a,true))+'" alt="" loading="eager" decoding="async"></span>'+
+    '<span class="card-img"><img src="'+esc(imageFor(a,true))+'" alt="'+esc(a.imageAlt||a.title)+'" loading="lazy" decoding="async"></span>'+
     '<div class="card-top"><span class="chip '+cc(a.category)+'">'+esc(a.category)+'</span><span class="date">'+data(a.date)+'</span></div>'+
     '<h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><span class="read">Leggi l’articolo <span aria-hidden="true">→</span></span></a></article>';
 }
