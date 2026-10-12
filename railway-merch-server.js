@@ -124,7 +124,7 @@ async function sendOrderEmails(o){
     "<ul>"+itemsHtml+"</ul>"+
     "<p><b>Totale: "+euro(o.totale)+"</b> · Pagamento: "+escHtml(o.pagamento)+"</p>"+
     (o.note?"<p>Note: "+escHtml(o.note)+"</p>":"");
-  await deliver("emailAdmin",{
+  const adminDelivery=deliver("emailAdmin",{
     to:MERCH_ADMIN_EMAIL,
     bcc:MERCH_BACKUP_EMAIL||undefined,
     replyTo:o.email,
@@ -143,13 +143,14 @@ async function sendOrderEmails(o){
     "<p><b>Totale: "+euro(o.totale)+"</b><br>Ritiro: sede <b>"+escHtml(o.sede)+"</b></p>"+
     pay+
     "<p>Ti avvisiamo quando è pronto. Per qualsiasi domanda scrivici a "+escHtml(MERCH_ADMIN_EMAIL)+".</p>";
-  await deliver("emailUtente",{
+  const userDelivery=deliver("emailUtente",{
     to:o.email,
     replyTo:MERCH_ADMIN_EMAIL,
     subject:"Il tuo ordine Artyou "+o.id,
     html:customerHtml,
     text:"Grazie! Ordine "+o.id+"\n"+o.righe.join("\n")+"\nTotale: "+euro(o.totale)+"\nRitiro: sede "+o.sede
   });
+  await Promise.all([adminDelivery,userDelivery]);
   return results;
 }
 
