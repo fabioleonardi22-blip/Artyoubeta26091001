@@ -187,7 +187,19 @@ a:hover .arrow{transform:translateX(4px)}
   .site-header{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}#ag-photo img{transform:none}}
+
+#po-login{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-top:6px solid var(--orange);border-radius:24px;padding:32px;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px #0006}
+#po-login::backdrop{background:rgba(13,17,21,.78)}
+#po-login h2{margin:16px 0;font-family:var(--display);font-size:28px;line-height:1.15}
+#po-login p{line-height:1.5}
+#po-login .close{display:block;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:inherit;cursor:pointer}
+#googleLoginButton{display:flex;justify-content:center;min-height:44px;margin:24px 0;max-width:100%;overflow:hidden}
+#po-login .status{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+#po-login .status.err{background:#FDECEF;color:#8A1233;border-color:#F3C2CE}
+#po-login button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:480px){#po-login{padding:22px 16px}}
 </style>
+<script src="/js/artyou-google-auth.js?v=20261012-accesso"></script>
 </head>
 <body>
 <div class="page">
@@ -232,7 +244,7 @@ a:hover .arrow{transform:translateX(4px)}
 
   <div class="login-card reveal-now" style="--d:3">
     <h2>Accedi alla tua area</h2>
-    <p>Scegli il tuo ruolo: ti portiamo direttamente alla pagina di accesso giusta.</p>
+    <p>Scegli il tuo ruolo. Per il Piano Operativo accedi qui con il tuo account Google.</p>
     <ul class="roles">
       <li><a class="role r-orange" href="/calendario-docenti/accesso/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></span><span class="txt"><strong>Docenti Piano Operativo</strong><small>Impegni, spettacoli e attività</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
       <li><a class="role r-bordeaux" href="https://gestionaleartyou.vercel.app/?area=amministratore"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="txt"><strong>Amministratore</strong><small>Anagrafiche, corsi, iscrizioni e pagamenti</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -351,5 +363,28 @@ a:hover .arrow{transform:translateX(4px)}
   if(img){window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(par);}},{passive:true});par();}
 })();
 </script>
+<dialog id="po-login" aria-labelledby="po-login-title" aria-describedby="po-login-description">
+<form method="dialog"><button class="close" aria-label="Chiudi la finestra di accesso">Chiudi ×</button></form>
+<h2 id="po-login-title">Accedi al Piano Operativo</h2>
+<p id="po-login-description">Usa il tuo account Google autorizzato da Artyou. Dopo la verifica si aprirà il calendario docenti.</p>
+<div id="googleLoginButton"></div>
+<p id="loginStatus" class="status" role="status" aria-live="polite">Verifica accesso…</p>
+<p>Problemi di accesso? <a href="mailto:info@artyouroma.it">info@artyouroma.it</a></p>
+</dialog>
+<script>(function(){
+"use strict";
+var dialog=document.getElementById("po-login"), opener=null, started=false;
+document.querySelectorAll('a[href="/calendario-docenti/accesso/"]').forEach(function(link){
+link.addEventListener("click",function(e){
+if(!dialog.showModal||!window.ArtyouGoogleAuth)return;
+e.preventDefault();opener=link;dialog.showModal();
+if(started)return;started=true;
+var gis=document.createElement("script");gis.src="https://accounts.google.com/gsi/client";gis.async=true;document.head.appendChild(gis);
+ArtyouGoogleAuth.init({buttonId:"googleLoginButton",statusId:"loginStatus",onAuthorized:function(){if(dialog.open)location.assign("/calendario-docenti/");}});
+});
+});
+dialog.addEventListener("close",function(){if(opener)opener.focus();});
+dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+})();</script>
 </body>
 </html>
