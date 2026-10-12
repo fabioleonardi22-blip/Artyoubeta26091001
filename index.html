@@ -1972,13 +1972,29 @@ class Component extends DCLogic {
     var match=/^https:\/\/images\.unsplash\.com\/(photo-[^?\/]+)/.exec(src);
     return match?"/api/blog-image?photo="+encodeURIComponent(match[1])+"&size=thumb":src;
   }
+  // Recover failed image-proxy requests before falling back to a local asset.
+  document.addEventListener("error",function(e){
+    var img=e.target;
+    if(!img||img.tagName!=="IMG"||!img.closest("#homeBlogGrid"))return;
+    var original=img.dataset.originalImage||img.getAttribute("src")||"";
+    if(!img.dataset.originalImage)img.dataset.originalImage=original;
+    if(!img.dataset.retryImage&&/^\/api\/blog-image\?/.test(original)){
+      img.dataset.retryImage="1";
+      var photo=(new URL(original,location.origin)).searchParams.get("photo");
+      if(photo&&/^photo-[a-zA-Z0-9-]+$/.test(photo)){
+        img.src="https://images.unsplash.com/"+photo+"?auto=format&fit=crop&w=700&q=78";
+        return;
+      }
+    }
+    if(!img.dataset.localFallback){img.dataset.localFallback="1";img.src="/img/blog/theatre-fallback.svg";}
+  },true);
   var html=null;
   function apply(){var g=document.getElementById("homeBlogGrid");if(!g||html===null)return;if(g.getAttribute("data-hb")==="1"&&g.querySelector(".hb-card,.hb-done"))return;g.innerHTML=html;g.setAttribute("data-hb","1")}
   fetch("/blog/articles.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     var list=(d.articles||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).slice(0,3);
     html=list.length?list.map(function(a){var c=CAT[a.category]||["world",a.category];
       return '<a class="hb-card cat-'+c[0]+'" href="'+esc(a.url)+'"><div class="hb-img">'+
-        '<img src="'+esc(homeBlogImage(a))+'" alt="" loading="eager" decoding="async">'+
+        '<img src="'+esc(homeBlogImage(a)||"/img/blog/theatre-fallback.svg")+'" alt="'+esc(a.imageAlt||a.title)+'" loading="lazy" decoding="async">'+
         '</div><div class="hb-body"><span class="hb-chip">'+esc(c[1])+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p></div></a>'}).join("")+(list.length<3?'<a class="hb-card hb-next" href="/la-finestra-sul-cortile/"><div class="hb-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></div><div class="hb-body"><span class="hb-chip">In arrivo</span><h3>Ogni settimana una nuova finestra</h3><p>Il prossimo articolo è già in preparazione.</p></div></a>':""):'<div class="hb-empty hb-done">Il primo articolo sta per uscire.</div>';
     apply();
   }).catch(function(){html='<div class="hb-empty hb-done">Scopri gli articoli nella <a href="/la-finestra-sul-cortile/" style="color:#F09000">pagina del blog</a>.</div>';apply()});
