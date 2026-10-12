@@ -113,15 +113,15 @@
       header a#artyou-trial-header-cta .am-short{display:none!important;}
       @media(max-width:820px){
         header a#artyou-trial-header-cta{
-          width:112px!important;height:34px!important;min-height:34px!important;max-height:34px!important;
-          padding:0 11px!important;font-size:15px!important;
+          width:auto!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+          padding:0 12px!important;font-size:12px!important;
         }
         header a#artyou-trial-header-cta .am-long{display:none!important;}
         header a#artyou-trial-header-cta .am-short{display:inline!important;}
       }
       @media(max-width:380px){
         header a#artyou-trial-header-cta{
-          width:104px!important;height:32px!important;min-height:32px!important;max-height:32px!important;
+          width:auto!important;height:32px!important;min-height:32px!important;max-height:32px!important;
           padding:0 9px!important;font-size:11px!important;
         }
       }
