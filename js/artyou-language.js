@@ -1,5 +1,8 @@
 (function(){
 'use strict';
+// Prevent duplicate selectors if the script is loaded by both the page and enhancements.
+if(window.__artyouLanguageInitialized)return;
+window.__artyouLanguageInitialized=true;
 var KEY='artyou_language_v1', SOURCE='it';
 var L={
 'it':['Italiano','IT'],'en':['English','EN'],'es':['Español','ES'],'fr':['Français','FR'],
