@@ -5240,7 +5240,7 @@ function inviaEmailArtyou(
 
   var oggetto =
     '[Sito] ' +
-    modulo +
+    String(dati.Corso || dati.Titolo || modulo).replace(/[\r\n]+/g, ' ').trim() +
     ' – ' +
     dati.Nome +
     ' ' +
