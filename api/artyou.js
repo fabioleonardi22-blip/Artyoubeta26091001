@@ -69,7 +69,7 @@ async function enrollmentEmailFallback(dati, data) {
   };
   if (!need.admin && !need.utente) return data;
   const secret = String(process.env.ARTYOU_MERCH_PROXY_SECRET || "").trim();
-  if (!secret) { console.error("ISCRIZIONE_EMAIL_FALLBACK_NON_CONFIGURATO"); return data; }
+  if (!secret) { console.error("ISCRIZIONE_EMAIL_FALLBACK_NON_CONFIGURATO"); return { ...data, ...(need.admin ? {emailAdmin:{ok:false}} : {}), ...(need.utente ? {emailUtente:{ok:false}} : {}) }; }
   try {
     const r = await fetch(MAIL_FALLBACK_URL, {
       method: "POST",
@@ -79,13 +79,13 @@ async function enrollmentEmailFallback(dati, data) {
     });
     const out = await r.json().catch(() => ({}));
     const merged = { ...data, emailFallback: "resend" };
-    if (need.admin && out.emailAdmin) merged.emailAdmin = { ok: out.emailAdmin.ok === true };
-    if (need.utente && out.emailUtente) merged.emailUtente = { ok: out.emailUtente.ok === true };
+    if (need.admin) merged.emailAdmin = { ok: r.ok && !!out.emailAdmin && out.emailAdmin.ok === true };
+    if (need.utente) merged.emailUtente = { ok: r.ok && !!out.emailUtente && out.emailUtente.ok === true };
     console.log("ISCRIZIONE_EMAIL_FALLBACK", "admin=" + (need.admin ? (merged.emailAdmin && merged.emailAdmin.ok ? "ok" : "ko") : "script"), "utente=" + (need.utente ? (merged.emailUtente && merged.emailUtente.ok ? "ok" : "ko") : "script"));
     return merged;
   } catch (err) {
     console.error("ISCRIZIONE_EMAIL_FALLBACK_ERROR", String(err && err.name || err));
-    return data;
+    return { ...data, ...(need.admin ? {emailAdmin:{ok:false}} : {}), ...(need.utente ? {emailUtente:{ok:false}} : {}) };
   }
 }
 
@@ -278,7 +278,7 @@ module.exports = async function handler(req, res) {
       }
 
       if (String(parsed._hp || "").trim()) {
-        return res.status(200).json({ ok:true });
+        return reject(res, 400, "controllo_antispam");
       }
 
       // "prenota" = posti per un evento; "richiesta" = iscrizione a un corso o altra richiesta senza evento.
