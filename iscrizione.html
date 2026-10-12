@@ -571,11 +571,14 @@ class Component extends DCLogic {
             title.textContent="Iscrizione ricevuta!";
             var status=document.createElement("p");
             status.className="artyou-form-msg wait";status.setAttribute("role","status");
-            var userEmail=res.emailUtente&&res.emailUtente.ok===true;
-            var adminEmail=res.emailAdmin&&res.emailAdmin.ok===true;
-            status.textContent=(res.id?"Codice richiesta: "+String(res.id)+". ":"")+
-              (userEmail?"Email di conferma inviata: controlla anche Spam e Promozioni.":"La richiesta è stata registrata, ma l’invio dell’email di conferma non è stato confermato. Non inviare una seconda iscrizione: contatta info@artyouroma.it indicando il codice richiesta.")+
-              (res.emailAdmin&& !adminEmail?" La notifica email alla segreteria non è stata inviata.":"");
+            var userEmail=res.emailUtente ? res.emailUtente.ok : res.emailCliente;
+            var adminEmail=res.emailAdmin ? res.emailAdmin.ok : res.emailArtyou;
+            var requestCode=res.id||res.codice;
+            status.textContent=(requestCode?"Codice richiesta: "+String(requestCode)+". ":"")+
+              (userEmail===true ? "Email di conferma inviata: controlla anche Spam e Promozioni." :
+               userEmail===false ? "La richiesta è stata registrata, ma non siamo riusciti a inviare l’email di conferma. Non occorre ripetere l’iscrizione. Per assistenza scrivi a info@artyouroma.it." :
+               "La richiesta è stata registrata. Controlla la tua email, anche nelle cartelle Spam e Promozioni. Non occorre ripetere l’iscrizione.")+
+              (adminEmail===false?" La notifica email alla segreteria non è stata inviata.":"");
             title.insertAdjacentElement("afterend",status);
           },80);
           return;
