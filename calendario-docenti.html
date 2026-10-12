@@ -439,6 +439,8 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
 @media(min-width:901px){.navrail{padding-bottom:100px}}
 @media(max-width:900px){.admin-exit-btn{width:150px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}body{padding-bottom:90px}}
 @media print{.admin-exit-btn{display:none!important}}
+.gestionale-switch{border-radius:8px;cursor:pointer}.gestionale-switch:hover{background:#E9F3FF;color:#0B74E5}.gestionale-switch:focus-visible{outline:3px solid #0B74E5;outline-offset:2px}
+@media(max-width:900px){.navrail .gestionale-switch{display:flex;flex:0 0 auto;white-space:nowrap;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -451,7 +453,7 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
 </header>
 <div class="shell-admin">
   <aside class="navrail">
-    <div class="nav-title"><span class="nav-icon">▣</span>Gestionale</div>
+    <a class="nav-title gestionale-switch" href="/accesso-gestionale/" aria-label="Gestionale: scegli il login della tua area" title="Passa al login del Gestionale"><span class="nav-icon" aria-hidden="true">▣</span>Gestionale <span aria-hidden="true">⇄</span></a>
 
     <div class="nav-group">
       <a class="nav-link" href="/gestionale/"><span class="nav-icon">👥</span>Prenotazioni</a>
