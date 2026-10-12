@@ -706,7 +706,8 @@
     document.querySelectorAll('header nav').forEach(function(nav){
       var contacts=Array.from(nav.querySelectorAll('a')).find(function(a){return /^contatti$/i.test(a.textContent.trim());});
       if(!contacts)return;
-      var login=nav.querySelector('a[data-artyou-login]');
+      var login=nav.querySelector('a[data-artyou-login]') || Array.from(nav.querySelectorAll('a[href]')).find(function(a){return /^login$/i.test(a.textContent.trim()) && /\/accesso-gestionale\/?/.test(a.getAttribute('href')||'');});
+      if(login) login.dataset.artyouLogin='true';
       if(!login){
         login=contacts.cloneNode(false);
         login.removeAttribute('id');login.removeAttribute('aria-current');login.removeAttribute('onclick');
