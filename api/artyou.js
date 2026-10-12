@@ -287,8 +287,11 @@ module.exports = async function handler(req, res) {
       }
 
       if(!privacyAccepted(parsed))return reject(res,400,"privacy_obbligatoria");
-      // The old PayPal URL trusted a client amount and had no verified callback.
-      if(/^PayPal/i.test(String(parsed.Pagamento||"")))return reject(res,503,"pagamento_online_non_disponibile");
+      if(/^PayPal/i.test(String(parsed.Pagamento||""))){
+        if(isGenericRequest)return reject(res,400,"evento_non_trovato");
+        try{return res.status(200).json(await require("../lib/paypal-payments").checkout(sanitizeBooking(parsed)));}
+        catch(_){return reject(res,503,"pagamento_online_non_disponibile");}
+      }
       if(!isGenericRequest&&!(await findEventId(parsed.Evento)))return reject(res,400,"evento_non_trovato");
       if (/^Stripe/i.test(String(parsed.Pagamento||""))) {
         if(isGenericRequest)return reject(res,400,"evento_non_trovato");
