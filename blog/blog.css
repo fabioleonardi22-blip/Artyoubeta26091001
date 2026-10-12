@@ -258,20 +258,20 @@ footer a{color:var(--grey)}footer strong{color:#E6EBEE}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .hero-text .kicker{color:var(--orange)}
 
-/* Header blog: stessa barra compatta del sito, senza sovrapposizioni su desktop. */
+/* Header blog: desktop coerente con WorkshoW, senza miniaturizzare il menu. */
 @media(min-width:1281px){
-  .site>header{padding:14px clamp(18px,2vw,32px);gap:12px;min-width:0}
+  .site>header{padding:20px clamp(20px,2.5vw,36px)!important;gap:16px!important;min-width:0;min-height:84px}
   .site>header>a{flex:0 0 auto}
-  .site>header>a img{height:46px;width:auto;max-width:155px}
-  .site>header nav{display:flex;flex:1 1 auto;min-width:0;gap:clamp(7px,.7vw,11px);justify-content:center}
-  .site>header nav a{font-size:clamp(11px,.82vw,13px);flex:0 0 auto}
-  .site>header .head-actions{flex:0 0 auto;gap:7px;white-space:nowrap}
-  .site>header .head-actions .btn-wa{height:32px;min-height:32px;padding:0 10px;font-size:11px;border-width:1px}
+  .site>header>a img{height:56px!important;width:auto!important;max-width:175px!important}
+  .site>header nav{display:flex!important;flex:1 1 auto!important;min-width:0!important;gap:clamp(10px,1vw,17px)!important;justify-content:center!important}
+  .site>header nav a{font-size:clamp(13px,1vw,15px)!important;flex:0 0 auto}
+  .site>header .head-actions{flex:0 0 auto!important;gap:8px!important;white-space:nowrap}
+  .site>header .head-actions .btn-wa{height:34px!important;min-height:34px!important;padding:0 11px!important;font-size:12px!important;border-width:1px}
   .site>header .head-actions .long{display:none}
   .site>header .head-actions .short{display:inline}
 }
 @media(min-width:1281px) and (max-width:1360px){
-  .site>header{gap:8px;padding-left:14px;padding-right:14px}
-  .site>header nav{gap:7px}
-  .site>header nav a{font-size:11px}
+  .site>header{padding-left:18px!important;padding-right:18px!important;gap:10px!important}
+  .site>header nav{gap:9px!important}
+  .site>header nav a{font-size:13px!important}
 }
