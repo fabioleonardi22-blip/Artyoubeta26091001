@@ -71,22 +71,52 @@ function escHtml(s){
 }
 const euro=n=>"€ "+Number(n||0).toFixed(2).replace(".",",");
 
-async function sendMail({to,subject,html,text,replyTo,bcc}){
-  if(!RESEND_API_KEY) return {ok:false,skipped:true};
+async function processOrderMail(o,previous={}){
+  // The order and its pending mail payload are committed together. A restart
+  // cannot lose the notification; Resend deduplicates retries for this order.
+  const result=await sendOrderEmails({...o,previous});
+  const state={payload:o,attempts:Number(previous.attempts||0)+1,...result};
+  state.pending=!(result.emailAdmin.ok&&result.emailUtente.ok)&&state.attempts<6;
+  await pool.execute("UPDATE merch_orders SET metadata=JSON_SET(COALESCE(metadata,JSON_OBJECT()),'$.emailDelivery',CAST(? AS JSON)) WHERE order_code=?",[JSON.stringify(state),o.id]);
+  console.log(state.pending?"MERCH_EMAIL_PENDING":result.emailAdmin.ok&&result.emailUtente.ok?"MERCH_EMAIL_SUCCESS":"MERCH_EMAIL_FAILURE",o.id);
+  return result;
+}
+let mailSweepRunning=false;
+async function retryOrderEmails(){
+  if(mailSweepRunning)return;mailSweepRunning=true;
+  try{
+    // Limit retries to the provider's 24 hour idempotency window.
+    const [rows]=await pool.execute("SELECT metadata FROM merch_orders WHERE ordered_at>DATE_SUB(NOW(),INTERVAL 23 HOUR) AND JSON_EXTRACT(metadata,'$.emailDelivery.pending')=true ORDER BY id LIMIT 10");
+    for(const row of rows){
+      const metadata=typeof row.metadata==='string'?JSON.parse(row.metadata):row.metadata;
+      const state=metadata.emailDelivery;
+      try{await processOrderMail(state.payload,state);}catch(_){console.error("MERCH_EMAIL_RETRY_ERROR");}
+    }
+  }catch(_){console.error("MERCH_EMAIL_QUEUE_ERROR");}finally{mailSweepRunning=false;}
+}
+
+async function sendMail({to,subject,html,text,replyTo,bcc,idempotencyKey}){
+  if(!RESEND_API_KEY) return {ok:false,errore:"mail_non_configurata"};
   const payload={from:MERCH_FROM_EMAIL,to:Array.isArray(to)?to:[to],subject,html,text};
   if(replyTo) payload.reply_to=replyTo;
   if(bcc) payload.bcc=Array.isArray(bcc)?bcc:[bcc];
   const r=await fetch("https://api.resend.com/emails",{
     method:"POST",
-    headers:{"Authorization":"Bearer "+RESEND_API_KEY,"Content-Type":"application/json"},
-    body:JSON.stringify(payload)
+    headers:{"Authorization":"Bearer "+RESEND_API_KEY,"Content-Type":"application/json",...(idempotencyKey?{"Idempotency-Key":idempotencyKey}:{})},
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(8000)
   });
-  if(!r.ok) throw new Error("mail_provider_error");
-  return {ok:true};
+  const result=await r.json().catch(()=>({}));
+  if(!r.ok||!result.id) return {ok:false,errore:"mail_provider_error",status:r.status};
+  return {ok:true,id:result.id};
 }
 
 async function sendOrderEmails(o){
-  if(!RESEND_API_KEY) return;
+  const results={};
+  async function deliver(kind,payload){
+    if(o.previous&&o.previous[kind]&&o.previous[kind].ok){results[kind]=o.previous[kind];return;}
+    try{results[kind]=await sendMail({...payload,idempotencyKey:"artyou-order/"+o.id+"/"+kind});}
+    catch(_){results[kind]={ok:false,errore:"mail_temporaneamente_non_disponibile"};}
+  }
   const itemsHtml=o.righe.map(r=>"<li>"+escHtml(r)+"</li>").join("");
   const adminHtml=
     "<h2>Nuovo ordine merchandising "+escHtml(o.id)+"</h2>"+
@@ -94,7 +124,7 @@ async function sendOrderEmails(o){
     "<ul>"+itemsHtml+"</ul>"+
     "<p><b>Totale: "+euro(o.totale)+"</b> · Pagamento: "+escHtml(o.pagamento)+"</p>"+
     (o.note?"<p>Note: "+escHtml(o.note)+"</p>":"");
-  await sendMail({
+  await deliver("emailAdmin",{
     to:MERCH_ADMIN_EMAIL,
     bcc:MERCH_BACKUP_EMAIL||undefined,
     replyTo:o.email,
@@ -113,13 +143,14 @@ async function sendOrderEmails(o){
     "<p><b>Totale: "+euro(o.totale)+"</b><br>Ritiro: sede <b>"+escHtml(o.sede)+"</b></p>"+
     pay+
     "<p>Ti avvisiamo quando è pronto. Per qualsiasi domanda scrivici a "+escHtml(MERCH_ADMIN_EMAIL)+".</p>";
-  await sendMail({
+  await deliver("emailUtente",{
     to:o.email,
     replyTo:MERCH_ADMIN_EMAIL,
     subject:"Il tuo ordine Artyou "+o.id,
     html:customerHtml,
     text:"Grazie! Ordine "+o.id+"\n"+o.righe.join("\n")+"\nTotale: "+euro(o.totale)+"\nRitiro: sede "+o.sede
   });
+  return results;
 }
 
 async function createOrder(data){
@@ -163,7 +194,8 @@ async function createOrder(data){
     for(const it of locked){const p=Number(it.variant.price)||0;totale+=p*it.qty;righe.push(it.qty+"× "+it.variant.name+" – "+it.colore+", "+it.taglia)}
     const id=orderCode(),stato=pagamento==="PayPal"?"In attesa PayPal":"Riservato";
     const reservedUntil=pagamento==="PayPal"&&PAYPAL_HOLD_HOURS>0?new Date(Date.now()+PAYPAL_HOLD_HOURS*3600*1000).toISOString():null;
-    const metadata=JSON.stringify({source:"web",backend:"mysql",...(reservedUntil?{reservedUntil}:{})});
+    const mail={id,nome,telefono,email,sede,note,totale:Number(totale.toFixed(2)),righe,pagamento,paypal:pagamento==="PayPal"?paypalUrl(id,totale):""};
+    const metadata=JSON.stringify({source:"web",backend:"mysql",...(reservedUntil?{reservedUntil}:{}),emailDelivery:{pending:true,attempts:0,payload:mail}});
     const [ins]=await conn.execute(`INSERT INTO merch_orders
       (order_number,customer_id,total_amount,status,order_code,ordered_at,customer_name,phone,email,venue,pieces,total,notes,returned_pieces,payment_method,metadata)
       VALUES (?,NULL,?,?,?,NOW(),?,?,?,?,?,?,?,0,?,?)`,
@@ -280,8 +312,8 @@ const server=http.createServer(async(req,res)=>{
       if(String(data._hp||"").trim())return send(res,200,{ok:true});
       const out=await createOrder(data);
       if(out.status===200&&out.mail){
-        try{await sendOrderEmails(out.mail);console.log("MERCH_EMAIL_SUCCESS")}
-        catch(_){console.log("MERCH_EMAIL_FAILURE")}
+        try{Object.assign(out.body,await processOrderMail(out.mail));}
+        catch(_){out.body.emailAdmin={ok:false};out.body.emailUtente={ok:false};console.error("MERCH_EMAIL_PENDING");}
       }
       return send(res,out.status,out.body);
     }
@@ -294,9 +326,12 @@ const server=http.createServer(async(req,res)=>{
 });
 if(require.main===module){
   server.listen(PORT,"0.0.0.0",()=>console.log("ARTYOU_MERCH_API_READY"));
+  setTimeout(retryOrderEmails,10000).unref();
+  setInterval(retryOrderEmails,5*60*1000).unref();
   if(PAYPAL_HOLD_HOURS>0){
     const sweep=()=>releaseExpiredPaypalOrders(pool,PAYPAL_HOLD_HOURS).catch(e=>console.error("MERCH_RELEASE_ERROR",String(e&&e.message||e)));
     setTimeout(sweep,60*1000);setInterval(sweep,15*60*1000).unref();
   }
 }
-module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant};
+module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail};
+
