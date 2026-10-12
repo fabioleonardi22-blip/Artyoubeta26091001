@@ -798,6 +798,50 @@ a.home-course-whatsapp:focus-visible{outline:3px solid #082b16;outline-offset:3p
   #festival article { min-width: 0; max-width: 100%; box-sizing: border-box; }
 }
 </style>
+
+<style id="artyou-home-content-width-fix-20261012">
+/* Real responsive containment: nested sections live inside other sections. */
+@media (max-width: 1199px) {
+  body > x-dc, x-dc > div.am-wfull {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  x-dc > div.am-wfull > section,
+  x-dc section.am-px, x-dc section.am-py {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  x-dc section.am-px {
+    padding-left: clamp(20px, 4vw, 48px) !important;
+    padding-right: clamp(20px, 4vw, 48px) !important;
+  }
+  x-dc section.am-px > * {
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  x-dc section.am-px h2, x-dc section.am-px p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  x-dc section.am-px a[href="/formazione-aziende/"] {
+    max-width: 100% !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word;
+    text-align: center;
+  }
+}
+@media (max-width: 820px) {
+  x-dc section.am-px { padding-left: 20px !important; padding-right: 20px !important; }
+  x-dc section.am-px h2 { font-size: clamp(28px, 8vw, 36px) !important; line-height: 1.13 !important; }
+  x-dc section.am-px a[href="/formazione-aziende/"] { display: inline-flex !important; align-items: center; justify-content: center; }
+}
+</style>
 </head>
 <body>
 <x-dc>
