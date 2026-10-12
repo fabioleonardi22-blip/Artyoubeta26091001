@@ -4,6 +4,16 @@
   ],
   "redirects": [
     {
+      "source": "/insegnanti/federica-forbicioni/",
+      "destination": "/insegnanti/federica-forb/",
+      "permanent": true
+    },
+    {
+      "source": "/insegnanti/federica-forbicioni",
+      "destination": "/insegnanti/federica-forb/",
+      "permanent": true
+    },
+    {
       "source": "/gestionale",
       "destination": "/gestionale/",
       "permanent": true
