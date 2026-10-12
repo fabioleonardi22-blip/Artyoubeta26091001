@@ -288,6 +288,51 @@ async function adminCancelOrder(data,db=pool){
  }catch(e){await conn.rollback();throw e}finally{conn.release()}
 }
 
+// Iscrizioni ai corsi (Amatori ecc.): invio di riserva via Resend quando le email
+// dello Script Google (MailApp) non partono. Invia solo i destinatari richiesti.
+const ENROLL_FIELDS=["Corso","Modulo","Scelte","Nome","Cognome","Email","Telefono","Data di nascita","Codice fiscale","Sede","Giorno","Orario","Pagamento","Importo","Note"];
+async function sendEnrollmentEmails(data){
+  const dati=data&&typeof data.dati==="object"&&data.dati||{};
+  const need=data&&typeof data.need==="object"&&data.need||{};
+  const email=clean(dati.Email,180).toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))throw Object.assign(new Error("email_non_valida"),{status:400});
+  const nome=clean(dati.Nome,100),cognome=clean(dati.Cognome,100);
+  if(!nome||!cognome)throw Object.assign(new Error("campi_mancanti"),{status:400});
+  const corso=clean(dati.Corso||dati.Modulo||"corso",180);
+  const ref=clean(data.id,80)||crypto.createHash("sha256").update(JSON.stringify(dati)).digest("hex").slice(0,24);
+  const righe=[];
+  for(const k of ENROLL_FIELDS)if(clean(dati[k],1000))righe.push([k,clean(dati[k],1000)]);
+  for(const k of Object.keys(dati)){
+    if(righe.length>=40)break;
+    if(ENROLL_FIELDS.includes(k)||/^(_hp|action|Privacy|privacy|Consenso)/.test(k))continue;
+    const v=clean(typeof dati[k]==="object"?JSON.stringify(dati[k]):dati[k],1000);if(v)righe.push([clean(k,40),v]);
+  }
+  const tabella="<table cellpadding=\"6\" style=\"border-collapse:collapse\">"+righe.map(([k,v])=>"<tr><td style=\"border:1px solid #ddd\"><b>"+escHtml(k)+"</b></td><td style=\"border:1px solid #ddd\">"+escHtml(v)+"</td></tr>").join("")+"</table>";
+  const results={};
+  async function deliver(kind,payload){
+    try{results[kind]=await sendMail({...payload,idempotencyKey:"artyou-iscrizione/"+ref+"/"+kind});}
+    catch(_){results[kind]={ok:false,errore:"mail_temporaneamente_non_disponibile"};}
+  }
+  const jobs=[];
+  if(need.admin)jobs.push(deliver("emailAdmin",{
+    to:MERCH_ADMIN_EMAIL,bcc:MERCH_BACKUP_EMAIL||undefined,replyTo:email,
+    subject:"[Sito] "+corso+" – "+nome+" "+cognome,
+    html:"<h2>Nuova richiesta di iscrizione</h2>"+(data.id?"<p>Codice richiesta: <b>"+escHtml(data.id)+"</b></p>":"")+tabella,
+    text:"Nuova richiesta di iscrizione dal sito: "+corso+"\n"+righe.map(([k,v])=>k+": "+v).join("\n")
+  }));
+  if(need.utente)jobs.push(deliver("emailUtente",{
+    to:email,replyTo:MERCH_ADMIN_EMAIL,
+    subject:"Artyou Roma – richiesta di iscrizione "+corso,
+    html:"<p>Ciao "+escHtml(nome)+",</p><p>abbiamo ricevuto la tua richiesta di iscrizione a <b>"+escHtml(corso)+"</b>"+(data.id?" (codice "+escHtml(data.id)+")":"")+".</p>"+
+      "<p>La segreteria ti contatterà per confermare posto, sede e quota.</p>"+tabella+
+      "<p>Per qualsiasi domanda rispondi a questa email o scrivici a "+escHtml(MERCH_ADMIN_EMAIL)+".</p><p>A presto,<br>Artyou Roma</p>",
+    text:"Ciao "+nome+",\nabbiamo ricevuto la tua richiesta di iscrizione a "+corso+(data.id?" (codice "+data.id+")":"")+". La segreteria ti contatterà per confermare posto, sede e quota.\n\n"+righe.map(([k,v])=>k+": "+v).join("\n")+"\n\nArtyou Roma – "+MERCH_ADMIN_EMAIL
+  }));
+  await Promise.all(jobs);
+  console.log("ISCRIZIONE_EMAIL",Object.keys(results).map(k=>k+"="+(results[k].ok?"ok":"ko")).join(" "));
+  return results;
+}
+
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url||"/","http://localhost");
@@ -300,6 +345,12 @@ const server=http.createServer(async(req,res)=>{
       if(data.action==="update_variant")return send(res,200,await adminUpdateVariant(data));
       if(data.action==="cancel_order")return send(res,200,await adminCancelOrder(data));
       return send(res,400,{ok:false,errore:"azione_sconosciuta"});
+    }
+    if(url.pathname==="/iscrizione-email"){
+      if(!PROXY_SECRET||!sameSecret(req.headers["x-artyou-proxy-secret"],PROXY_SECRET))return send(res,403,{ok:false,errore:"forbidden"});
+      if(req.method!=="POST")return send(res,405,{ok:false,errore:"metodo_non_consentito"});
+      if(!allowRequest(req,30,60*1000))return send(res,429,{ok:false,errore:"troppi_tentativi"});
+      return send(res,200,{ok:true,...await sendEnrollmentEmails(await readBody(req))});
     }
     if(req.method==="GET"&&url.pathname==="/health")return send(res,200,{ok:true,service:"artyou-merch"});
     if(req.method==="GET"&&url.pathname==="/merch"&&url.searchParams.get("stock")==="1"){
@@ -334,5 +385,5 @@ if(require.main===module){
     setTimeout(sweep,60*1000);setInterval(sweep,15*60*1000).unref();
   }
 }
-module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail};
+module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail,sendEnrollmentEmails};
 
