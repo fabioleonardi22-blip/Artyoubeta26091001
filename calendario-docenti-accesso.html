@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accesso Piano Operativo | Artyou Roma</title>
+<meta name="description" content="Accesso riservato ai docenti e collaboratori Artyou Roma al Piano Operativo, tramite account Google autorizzato.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://artyoubeta2691001.vercel.app/calendario-docenti/accesso/">
+<meta name="theme-color" content="#13181D">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bricolage-grotesque-800.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/bricolage-grotesque-800.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-sans-400.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/instrument-sans-600.woff') format('woff')}
+:root{--ink:#13181D;--paper:#F6F3EC;--line:#E4DED2;--text:#3F474E;--soft:#C4CCD2;--orange:#F09000;--orange-soft:#FFF1D6;--blue:#2CA8E0;--pink:#E41870;--bordeaux:#7A1631;--display:'Bricolage Grotesque',Georgia,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px;background:var(--ink);color:var(--ink);font-family:'Instrument Sans','Helvetica Neue',Helvetica,sans-serif;font-size:16px;position:relative;overflow-x:hidden;isolation:isolate}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.glow span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2}
+.glow span:nth-child(1){width:420px;height:420px;background:var(--orange);top:-160px;left:-140px}
+.glow span:nth-child(2){width:380px;height:380px;background:var(--blue);bottom:-180px;right:-140px}
+.logo{display:block}
+.logo img{display:block;height:52px;width:auto}
+main{width:100%;max-width:440px}
+.card{background:var(--paper);border-radius:20px;padding:36px 32px 30px;box-shadow:0 24px 60px rgba(0,0,0,.4);text-align:center;border-top:6px solid var(--orange)}
+.ico{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center}
+.ico svg{width:28px;height:28px}
+.kicker{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#A35F00}
+h1{margin:0 0 12px;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.6px}
+.lead{margin:0;color:var(--text);line-height:1.55;font-size:15px}
+#googleLoginButton{display:flex;justify-content:center;min-height:44px;margin:26px 0 14px;max-width:100%;overflow:hidden}
+#googleLoginButton>div{max-width:100%}
+.status{margin:0;font-size:14px;line-height:1.45;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--text)}
+.status.warn{background:#fff;border-color:var(--line)}
+.status.ok{background:#E9F7EC;border-color:#BFE3C7;color:#1C5B2C}
+.status.err{background:#FDECEF;border-color:#F3C2CE;color:#8A1233}
+.note{margin:18px 0 0;font-size:13px;color:#69727A;line-height:1.5}
+.back{color:var(--soft);text-decoration:none;font-size:15px;font-weight:600}
+.back:hover{color:#fff}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+@media (max-width:420px){.card{padding:30px 20px 24px}h1{font-size:26px}}
+</style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="/js/artyou-google-auth.js?v=20261012-accesso"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span></div>
+<a href="/" class="logo" aria-label="Artyou Roma – Home"><img src="/img/logo-orizzontale-bianco.png" width="154" height="52" alt="Artyou Roma"></a>
+<main>
+  <section class="card" aria-labelledby="titolo">
+    <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></div>
+    <p class="kicker">Docenti Piano Operativo</p>
+    <h1 id="titolo">Accedi al Piano Operativo</h1>
+    <p class="lead">Usa il tuo account Google: entri solo se la tua email è tra i docenti o collaboratori autorizzati da Artyou.</p>
+    <div id="googleLoginButton"></div>
+    <p id="loginStatus" class="status warn" role="status" aria-live="polite">Verifica accesso…</p>
+    <p class="note">Problemi di accesso? Scrivi a <a href="mailto:info@artyouroma.it">info@artyouroma.it</a></p>
+  </section>
+</main>
+<a class="back" href="/accesso-gestionale/">← Torna alla scelta del ruolo</a>
+<script src="/js/calendario-docenti-accesso.js?v=20261012-accesso"></script>
+</body>
+</html>

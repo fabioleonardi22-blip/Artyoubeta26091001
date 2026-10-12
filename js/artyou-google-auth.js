@@ -64,6 +64,8 @@ async function init(opts){
         return;
       }catch(e){
         if(String(e.message||"")!=="google_login_required"&&String(e.message||"")!=="autenticazione_non_valida")clear();
+        // loginUrl: nessuna sessione valida → si passa alla pagina dedicata al login Google.
+        if(opts.loginUrl){setStatus("Reindirizzamento alla pagina di accesso…","warn");w.location.replace(opts.loginUrl);return}
       }
     }
 
