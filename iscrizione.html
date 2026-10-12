@@ -527,7 +527,7 @@ class Component extends DCLogic {
   function trappola(){
     var n = q("nome"); if (!n) return;
     var c = n.parentElement; if (!c || c.querySelector("input[name=_hp]")) return;
-    var i = document.createElement("input"); i.name = "_hp"; i.tabIndex = -1; i.autocomplete = "off"; i.setAttribute("aria-hidden", "true");
+    var i = document.createElement("input"); i.type = "url"; i.name = "_hp"; i.tabIndex = -1; i.autocomplete = "off"; i.setAttribute("aria-hidden", "true"); i.setAttribute("aria-label", "Lascia vuoto questo campo"); i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", "true");
     i.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0;";
     c.appendChild(i);
   }
