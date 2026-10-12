@@ -213,9 +213,61 @@ async function releaseExpiredPaypalOrders(db,hours,now){
   return {released};
 }
 
+
+async function adminCatalog(){
+ const [rows]=await pool.execute("SELECT p.id AS product_id,p.product_code,p.name,p.active AS product_active,pv.id,pv.color,pv.size,pv.stock_qty,pv.price,pv.active FROM products p JOIN product_variants pv ON pv.product_id=p.id ORDER BY p.name,pv.color,pv.size");
+ return {ok:true,varianti:rows};
+}
+async function adminOrders(){
+ const [orders]=await pool.execute("SELECT id,order_code,ordered_at,customer_name,phone,email,venue,pieces,total,status,payment_method,notes FROM merch_orders ORDER BY id DESC LIMIT 300");
+ const [items]=await pool.execute("SELECT oi.order_id,oi.description,oi.quantity,oi.unit_price FROM merch_order_items oi JOIN (SELECT id FROM merch_orders ORDER BY id DESC LIMIT 300) o ON o.id=oi.order_id ORDER BY oi.id");
+ return {ok:true,ordini:orders.map(o=>({...o,items:items.filter(i=>Number(i.order_id)===Number(o.id))}))};
+}
+async function adminUpdateVariant(data){
+ const id=Number(data.id),qty=Number(data.qty),price=Number(data.price);
+ if(!Number.isSafeInteger(id)||id<1||!Number.isSafeInteger(qty)||qty<0||qty>100000||!Number.isFinite(price)||price<0||price>100000||typeof data.active!=="boolean")throw Object.assign(new Error("dati_non_validi"),{status:400});
+ const conn=await pool.getConnection();
+ try{
+  await conn.beginTransaction();
+  const [[row]]=await conn.execute("SELECT id,stock_qty FROM product_variants WHERE id=? FOR UPDATE",[id]);
+  if(!row)throw Object.assign(new Error("variante_non_trovata"),{status:404});
+  await conn.execute("UPDATE product_variants SET stock_qty=?,price=?,active=? WHERE id=?",[qty,price,data.active?1:0,id]);
+  try{await conn.execute("INSERT INTO inventory_movements (product_variant_id,movement_type,quantity_delta,note) VALUES (?,'ADJUST',?,?)",[id,qty-Number(row.stock_qty),"Rettifica magazzino da Negozio"]);}catch(e){console.warn("MERCH_MOVEMENT_SKIPPED",e&&e.code)}
+  await conn.commit();return {ok:true};
+ }catch(e){await conn.rollback();throw e}finally{conn.release()}
+}
+async function adminCancelOrder(data,db=pool){
+ const id=Number(data.id);if(!Number.isSafeInteger(id)||id<1)throw Object.assign(new Error("dati_non_validi"),{status:400});
+ const conn=await db.getConnection();
+ try{
+  await conn.beginTransaction();
+  const [[row]]=await conn.execute("SELECT id,status FROM merch_orders WHERE id=? FOR UPDATE",[id]);
+  if(!row)throw Object.assign(new Error("ordine_non_trovato"),{status:404});
+  if(/annullato|scaduto/i.test(row.status)){await conn.rollback();return {ok:true,gia_annullato:true}}
+  if(/pagato|paid|consegnato|completed|ritirato|rimborsato|reso/i.test(row.status))throw Object.assign(new Error("ordine_non_annullabile"),{status:409});
+  const [items]=await conn.execute("SELECT product_variant_id,quantity FROM merch_order_items WHERE order_id=? AND product_variant_id IS NOT NULL ORDER BY product_variant_id",[id]);
+  for(const it of items){
+   await conn.execute("UPDATE product_variants SET stock_qty=stock_qty+? WHERE id=?",[it.quantity,it.product_variant_id]);
+   try{await conn.execute("INSERT INTO inventory_movements (product_variant_id,order_id,movement_type,quantity_delta,note) VALUES (?,?,'RELEASE',?,?)",[it.product_variant_id,id,it.quantity,"Annullamento ordine da Negozio"]);}catch(e){console.warn("MERCH_MOVEMENT_SKIPPED",e&&e.code)}
+  }
+  await conn.execute("UPDATE merch_orders SET status='Annullato',returned_pieces=pieces WHERE id=?",[id]);
+  await conn.commit();return {ok:true};
+ }catch(e){await conn.rollback();throw e}finally{conn.release()}
+}
+
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url||"/","http://localhost");
+    if(url.pathname==="/admin-merch"){
+      if(!PROXY_SECRET||!sameSecret(req.headers["x-artyou-proxy-secret"],PROXY_SECRET))return send(res,403,{ok:false,errore:"forbidden"});
+      if(!allowRequest(req,120,60*1000))return send(res,429,{ok:false,errore:"troppi_tentativi"});
+      if(req.method==="GET")return send(res,200,url.searchParams.get("section")==="orders"?await adminOrders():await adminCatalog());
+      if(req.method!=="POST")return send(res,405,{ok:false,errore:"metodo_non_consentito"});
+      const data=await readBody(req);
+      if(data.action==="update_variant")return send(res,200,await adminUpdateVariant(data));
+      if(data.action==="cancel_order")return send(res,200,await adminCancelOrder(data));
+      return send(res,400,{ok:false,errore:"azione_sconosciuta"});
+    }
     if(req.method==="GET"&&url.pathname==="/health")return send(res,200,{ok:true,service:"artyou-merch"});
     if(req.method==="GET"&&url.pathname==="/merch"&&url.searchParams.get("stock")==="1"){
       if(!allowRequest(req,180,60*1000))return send(res,429,{ok:false,errore:"troppi_tentativi"});
@@ -236,7 +288,7 @@ const server=http.createServer(async(req,res)=>{
     return send(res,404,{ok:false,errore:"not_found"});
   }catch(e){
     const msg=e&&e.message||"server_error";
-    const known=["azione_sconosciuta","campi_mancanti","telefono_non_valido","email_non_valida","sede_non_valida","carrello_vuoto","quantita_eccessiva","bad_json","too_large"];
+    const known=["dati_non_validi","ordine_non_trovato","variante_non_trovata","ordine_non_annullabile","azione_sconosciuta","campi_mancanti","telefono_non_valido","email_non_valida","sede_non_valida","carrello_vuoto","quantita_eccessiva","bad_json","too_large"];
     return send(res,e&&e.status||500,{ok:false,errore:known.includes(msg)?msg:"server_error"});
   }
 });
@@ -247,4 +299,4 @@ if(require.main===module){
     setTimeout(sweep,60*1000);setInterval(sweep,15*60*1000).unref();
   }
 }
-module.exports={releaseExpiredPaypalOrders,createOrder};
+module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant};
