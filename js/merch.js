@@ -169,6 +169,33 @@ function openOverlay(el){lastFocus=document.activeElement;el.classList.add("open
 function closeOverlay(el){el.classList.remove("open");el.setAttribute("aria-hidden","true");if(!document.querySelector(".overlay.open"))document.body.classList.remove("locked");lastFocus&&lastFocus.focus&&lastFocus.focus()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.querySelector(".overlay.open");o&&closeOverlay(o)}});
 
+
+/* Carrello sempre raggiungibile sotto l'intestazione, anche nelle schede prodotto. */
+const cartStyle=document.createElement("style");
+cartStyle.textContent=`
+#merch-floating-cart{position:fixed;top:100px;right:20px;z-index:900;display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 18px;border:2px solid #FFBC54;border-radius:999px;background:#FF9F16;color:#17130B;font:700 15px 'Instrument Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px #0003}
+#merch-floating-cart:hover{background:#F09000}
+#merch-floating-cart:focus-visible{outline:3px solid #0B74E5;outline-offset:3px}
+#merch-floating-cart svg{width:22px;height:22px;flex-shrink:0}
+#merch-floating-cart [data-cart-count]{min-width:23px;padding:3px 6px;border-radius:999px;background:#13181D;color:#fff;font-size:12px}
+#merch-floating-cart [hidden]{display:none!important}
+body.locked #merch-floating-cart{visibility:hidden}
+@media(max-width:600px){#merch-floating-cart{min-height:44px;padding:10px 12px;font-size:13px;gap:6px}}
+@media print{#merch-floating-cart{display:none!important}}
+`;
+document.head.appendChild(cartStyle);
+document.body.insertAdjacentHTML("beforeend",'<button id="merch-floating-cart" type="button" data-cart-open aria-label="Apri il carrello" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Carrello</span><span data-cart-count hidden></span></button>');
+const cartHeader=document.querySelector("header"),floatingCart=document.getElementById("merch-floating-cart");
+function positionCart(){
+  const r=cartHeader&&cartHeader.getBoundingClientRect();
+  floatingCart.style.top=Math.max(12,(r?r.bottom:72)+12)+"px";
+  floatingCart.style.right=Math.max(12,r?innerWidth-r.right+16:20)+"px";
+}
+positionCart();
+addEventListener("resize",positionCart,{passive:true});
+addEventListener("scroll",positionCart,{passive:true});
+if(cartHeader&&window.ResizeObserver)new ResizeObserver(positionCart).observe(cartHeader);
+
 /* ===== Carrello (pannello laterale, uguale su tutte le pagine merch) ===== */
 document.body.insertAdjacentHTML("beforeend",`
 <div class="overlay" id="drawer" aria-hidden="true">
