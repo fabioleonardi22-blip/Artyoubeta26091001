@@ -583,6 +583,10 @@ class Component extends DCLogic {
           },80);
           return;
         }
+        if (res && res.errore === "controllo_antispam") {
+          messaggio(b, "err", "La richiesta non è stata inviata: il controllo antispam ha bloccato il modulo. Ricarica la pagina e compila nuovamente i campi senza la compilazione automatica.");
+          return;
+        }
         if (res && res.errore === "esaurito") {
           if (ppWin) { try { ppWin.close(); } catch (e) {} }
           if (d.Evento && typeof res.liberi === "number") { window.ARTYOU_CAP = window.ARTYOU_CAP || {}; window.ARTYOU_CAP[d.Evento] = res.liberi; window.dispatchEvent(new Event("hashchange")); }
