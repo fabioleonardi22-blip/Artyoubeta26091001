@@ -1,6 +1,15 @@
 {
-  "updated": "2026-10-10",
+  "updated": "2026-10-12",
   "articles": [
+    {
+      "slug": "bats-improv-san-francisco-scuola-della-baia",
+      "title": "BATS Improv a San Francisco: la scuola della baia",
+      "category": "Improv around the world",
+      "date": "2026-10-12",
+      "excerpt": "Fondata nel 1986 al Fort Mason Center di San Francisco, BATS Improv porta avanti la tradizione dell'improvvisazione teatrale nella Bay Area con un percorso in sei livelli.",
+      "url": "/la-finestra-sul-cortile/bats-improv-san-francisco-scuola-della-baia/",
+      "imageQuery": "san francisco theatre stage"
+    },
     {
       "slug": "viola-spolin-imparare-teatro-giocando",
       "title": "Viola Spolin: imparare il teatro giocando",
@@ -61,15 +70,6 @@
   ],
   "radar": [
     {
-      "name": "New Zealand Improv Festival",
-      "place": "Wellington, New Zealand",
-      "date": "2–11 ottobre 2026",
-      "start": "2026-10-02",
-      "end": "2026-10-11",
-      "url": "https://improvfest.nz/",
-      "verified": true
-    },
-    {
       "name": "Imperdible. Festival Internacional de Impro de Galicia",
       "place": "Santiago de Compostela, Spain",
       "date": "8–18 ottobre 2026",
@@ -77,15 +77,6 @@
       "end": "2026-10-18",
       "url": "https://imperdible.gal/",
       "verified": true
-    },
-    {
-      "name": "Secret City Improv Comedy Festival",
-      "place": "Oak Ridge, USA",
-      "date": "8–10 ottobre 2026",
-      "start": "2026-10-08",
-      "end": "2026-10-10",
-      "url": "https://improvfestivals.org/",
-      "verified": false
     },
     {
       "name": "IF Cincy",
