@@ -34,9 +34,9 @@ class Component extends DCLogic {
     var fallbackShows = [
       { cat: "Improvvisazione", day: "04", month: "ott", when: "Domenica 4 ottobre · dalle 19:30", slug: "shortyou", title: "ShortYou · show & aperitivo", where: "The Spot Improv · Via G. Bonaccorsi, 28", img: "img/shortyou-4-ottobre.jpg" },
       { cat: "Improvvisazione", day: "29", month: "nov", when: "Domenica 29 novembre · dalle 19:30", slug: "shortyou-29-novembre", title: "ShortYou · show & aperitivo", where: "The Spot Improv · Via G. Bonaccorsi, 28", img: (window.SHORTYOU_29_NOV_POSTER || "") },
-      { cat: "Stand-up", day: "25", month: "ott", when: "Dal 25 ottobre al 13 dicembre · 7 giornate", title: "Corso di Stand-up Comedy · 8ª edizione", where: "Docenti: Antonio Micali · Sandro Canori · Velia Lalli", img: "img/standup-locandina-8-edizione.jpg", href: "stand-up.html", ctaLabel: "Scopri il corso", waText: "Ciao volevo informazioni sul corso di Stand up!" },
+      { cat: "Stand-up", day: "25", month: "ott", when: "Dal 25 ottobre al 13 dicembre · 7 giornate", title: "Corso di Stand-up Comedy · 8ª edizione", where: "Docenti: Antonio Micali · Sandro Canori · Velia Lalli", img: "img/standup-locandina-8-edizione.webp", href: "stand-up.html", ctaLabel: "Scopri il corso", waText: "Ciao volevo informazioni sul corso di Stand up!" },
       { cat: "Teatro", day: "24", month: "ott", when: "Sabato 24 ottobre · 20:45", slug: "spettacolo-24-ottobre" },
-      { cat: "Stand-up", day: "?", month: "presto", when: "Data da definire", title: "Stand-up comedy · lo spettacolo del corso", ctaLabel:"Chiedi informazioni", href:"https://wa.me/393271881956?text=Informazioni%20spettacolo%20Stand-up%20Bistrot68", where: "Bistrot68 Centocelle", img: "/img/standup-locandina-8-edizione.jpg", slug: "standup-bistrot68" },
+      { cat: "Stand-up", day: "?", month: "presto", when: "Data da definire", title: "Stand-up comedy · lo spettacolo del corso", ctaLabel:"Chiedi informazioni", href:"https://wa.me/393271881956?text=Informazioni%20spettacolo%20Stand-up%20Bistrot68", where: "Bistrot68 Centocelle", img: "/img/standup-locandina-8-edizione.webp", slug: "standup-bistrot68" },
       { cat: "Improvvisazione", day: "30", month: "ott", when: "Venerdì 30 ottobre · 21:00" },
       { cat: "Improvvisazione", day: "07", month: "nov", when: "Sabato 7 novembre · 21:00" },
       { cat: "Stand-up", day: "13", month: "nov", when: "Venerdì 13 novembre · 21:30" },
@@ -75,7 +75,7 @@ class Component extends DCLogic {
         ctaLabel: e.informational ? "Chiedi informazioni" : "Prenota",
         title: e.title,
         where: [e.venue,e.addr].filter(Boolean).join(" · "),
-        img: e.poster || (e.slug === "standup-bistrot68" ? "/img/standup-locandina-8-edizione.jpg" : ""),
+        img: e.poster || (e.slug === "standup-bistrot68" ? "/img/standup-locandina-8-edizione.webp" : ""),
         tbd: !!e.tbd,
         dates: Array.isArray(e.dates) ? e.dates : []
       };
@@ -162,9 +162,16 @@ class Component extends DCLogic {
     var hIdx = (st.heroIdx || 0) % heroData.length;
     var heroMode = this.props.heroMode ?? "Foto a rotazione";
     var isVideo = heroMode === "Video";
+    // Performance: carica solo la slide visibile e la successiva (le gia' viste restano in cache),
+    // in WebP ridimensionato: 1080px su mobile, 1600px su desktop.
+    var heroSize = (typeof document !== "undefined" && document.documentElement.classList.contains("am-mobile")) ? "1080" : "1600";
+    var heroLoaded = this.__heroLoaded || (this.__heroLoaded = {});
+    heroLoaded[hIdx] = true;
+    heroLoaded[(hIdx + 1) % heroData.length] = true;
     var heroSlides = heroData.map(function (h, i) {
       var on = i === hIdx;
-      return { n: i + 1, img: h.img, pos: h.pos, alt: h.alt, op: on ? 1 : 0, scale: on ? 1.06 : 1 };
+      var src = h.img.replace(/\.jpg$/, "-" + heroSize + ".webp");
+      return { n: i + 1, img: src, bg: heroLoaded[i] ? "url(" + src + ")" : "none", pos: h.pos, alt: h.alt, op: on ? 1 : 0, scale: on ? 1.06 : 1 };
     });
     var heroDots = heroData.map(function (h, i) {
       var on = i === hIdx;
@@ -206,7 +213,7 @@ class Component extends DCLogic {
     var photos = [
       { cat: "Spettacoli", caption: "Artyou in scena", meta: "Foto di scena", img: "img/hero-1.jpg", bpos: "50% 60%", alt: "Allievi di Artyou in una scena di gruppo" },
       { cat: "Spettacoli", caption: "In scena con i teli colorati", meta: "Foto: Alessandra Albertini", img: "img/hero-5.jpg", bpos: "50% 60%", alt: "Allievi in scena con grandi teli colorati" },
-      { cat: "Festival", caption: "Roma Improv Festival", meta: "12-13-14 marzo 2027", img: "img/rome-improv-festival.jpg", bpos: "50% 40%", alt: "Improvvisatori applaudono sul palco" },
+      { cat: "Festival", caption: "Roma Improv Festival", meta: "12-13-14 marzo 2027", img: "img/rome-improv-festival.webp", bpos: "50% 40%", alt: "Improvvisatori applaudono sul palco" },
       { cat: "Spettacoli", caption: "Il saluto finale", meta: "Foto di scena", img: "img/hero-3.jpg", bpos: "50% 60%", alt: "La compagnia saluta il pubblico" },
       { cat: "YEP", caption: "YEP, il raduno estivo", meta: "3-4-5 settembre 2027", img: "img/yep-foto.jpg", bpos: "50% 55%", alt: "Il gruppo di YEP sul prato" },
       { cat: "Spettacoli", caption: "Tre in scena", meta: "Foto di scena", img: "img/hero-2.jpg", bpos: "50% 55%", alt: "Tre improvvisatori in scena" },
