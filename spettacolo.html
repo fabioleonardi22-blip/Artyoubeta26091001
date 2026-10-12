@@ -538,6 +538,7 @@ class Component extends DCLogic {
       if (!live.addr) merged.addr = fallback.addr;
       if (!live.maps) merged.maps = fallback.maps;
       if (!live.cat) merged.cat = fallback.cat;
+      if (live.price == null || live.price === "") { merged.price = fallback.price; merged.pagaOnline = fallback.pagaOnline; }
       if (!Array.isArray(live.dates) || !live.dates.length || !live.dates.some(function(d){return d && (d.label || d.start || d.date);})) merged.dates = fallback.dates;
       return merged;
     }).concat(liveShows.filter(function(x){
