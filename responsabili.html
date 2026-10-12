@@ -78,6 +78,8 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
 @media(min-width:901px){.navrail{padding-bottom:100px}}
 @media(max-width:900px){.admin-exit-btn{width:150px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}body{padding-bottom:90px}}
 @media print{.admin-exit-btn{display:none!important}}
+.gestionale-switch{text-decoration:none;border-radius:8px;cursor:pointer}.gestionale-switch:hover{background:#E9F3FF;color:#0B74E5}.gestionale-switch:focus-visible{outline:3px solid #0B74E5;outline-offset:2px}
+@media(max-width:900px){.nav-title.gestionale-switch{display:flex!important;flex:0 0 auto;white-space:nowrap;padding:10px 12px}}
 </style>
 <style id="admin-unified-ui">html,body{background:#F5F7F9!important}.topbar-admin{height:78px;background:#13181D;color:#fff;display:flex;align-items:center;gap:34px;padding:0 28px 0 34px;border-bottom:4px solid #9B1237;position:sticky;top:0;z-index:30}.brand-admin img{width:150px;height:auto;display:block}.shell{max-width:1500px;padding:26px}.panel{border-radius:8px!important;border-color:#DCE3E8!important;box-shadow:0 7px 22px rgba(18,26,34,.06)!important}.top h1{font-size:34px!important}.btn{border-radius:6px!important;font-size:13px!important}.btn.primary{background:#0B74E5!important;color:#fff!important}.btn.soft{background:#EEF2F5!important;border-color:#DCE3E8!important}.filters{display:grid!important;grid-template-columns:minmax(280px,1fr) 190px 190px!important;gap:10px!important}.filters input,.filters select,input,select,textarea{border-radius:6px!important;border-color:#CCD5DC!important}.card{border-radius:8px!important;border-color:#DCE3E8!important}.modal{border-radius:10px!important}.close{border-radius:6px!important}.status{border-radius:7px!important}@media(max-width:900px){.shell{padding:14px}.filters{grid-template-columns:1fr!important}}@media(max-width:680px){.topbar-admin{height:68px;padding:0 14px}.brand-admin img{width:128px}.shell{padding:10px}.grid,.grid2,.skills{grid-template-columns:1fr!important}.panel{padding:18px!important}.top h1{font-size:28px!important}}</style><style id="responsabili-admin-nav">
 .shell-admin{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 78px)}
@@ -194,7 +196,7 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
 </header>
 <div class="shell-admin">
 <aside class="navrail">
-    <div class="nav-title"><span class="nav-icon">▣</span>Gestionale</div>
+    <a class="nav-title gestionale-switch" href="/accesso-gestionale/" aria-label="Gestionale: scegli il login della tua area" title="Passa al login del Gestionale"><span class="nav-icon" aria-hidden="true">▣</span>Gestionale <span aria-hidden="true">⇄</span></a>
 
     <div class="nav-group">
       <a class="nav-link" href="/gestionale/"><span class="nav-icon">👥</span>Prenotazioni</a>
