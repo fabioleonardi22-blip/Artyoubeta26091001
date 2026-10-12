@@ -59,6 +59,36 @@ const SERVER_FIELDS = new Set(["ID", "id", "Timestamp", "Stato", "stato", "Scade
 const MAX_FIELDS = 40;
 const MAX_FIELD_LENGTH = 4000;
 
+// Iscrizioni ai corsi: se lo Script Google non conferma l'invio delle email (quota MailApp,
+// autorizzazioni, errori), le invia il server Railway con Resend. Solo i destinatari mancanti.
+const MAIL_FALLBACK_URL = (process.env.ARTYOU_MERCH_API_URL || "https://artyou-merch-api-production.up.railway.app").replace(/\/$/, "") + "/iscrizione-email";
+async function enrollmentEmailFallback(dati, data) {
+  const need = {
+    admin: !(data.emailAdmin && data.emailAdmin.ok === true),
+    utente: !(data.emailUtente && data.emailUtente.ok === true)
+  };
+  if (!need.admin && !need.utente) return data;
+  const secret = String(process.env.ARTYOU_MERCH_PROXY_SECRET || "").trim();
+  if (!secret) { console.error("ISCRIZIONE_EMAIL_FALLBACK_NON_CONFIGURATO"); return data; }
+  try {
+    const r = await fetch(MAIL_FALLBACK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8", "X-Artyou-Proxy-Secret": secret },
+      body: JSON.stringify({ id: data.id || data.codice || "", dati, need }),
+      signal: AbortSignal.timeout(12000)
+    });
+    const out = await r.json().catch(() => ({}));
+    const merged = { ...data, emailFallback: "resend" };
+    if (need.admin && out.emailAdmin) merged.emailAdmin = { ok: out.emailAdmin.ok === true };
+    if (need.utente && out.emailUtente) merged.emailUtente = { ok: out.emailUtente.ok === true };
+    console.log("ISCRIZIONE_EMAIL_FALLBACK", "admin=" + (need.admin ? (merged.emailAdmin && merged.emailAdmin.ok ? "ok" : "ko") : "script"), "utente=" + (need.utente ? (merged.emailUtente && merged.emailUtente.ok ? "ok" : "ko") : "script"));
+    return merged;
+  } catch (err) {
+    console.error("ISCRIZIONE_EMAIL_FALLBACK_ERROR", String(err && err.name || err));
+    return data;
+  }
+}
+
 function reject(res, status, errore) {
   setSecurityHeaders(res);
   return res.status(status).json({ ok: false, errore });
@@ -310,7 +340,7 @@ module.exports = async function handler(req, res) {
     if (method === "POST" && upstream.ok) {
       let data;try{data=JSON.parse(body);}catch(_){return reject(res,502,"booking_response_invalid");}
       // Le richieste generiche (iscrizioni ai corsi) non sono prenotazioni di posti: niente copia in MySQL.
-      if(data&&data.ok&&isGenericRequest)return res.status(200).json(data);
+      if(data&&data.ok&&isGenericRequest)return res.status(200).json(await enrollmentEmailFallback(JSON.parse(options.body||"{}"),data));
       if(data&&data.ok){
         let persisted;try{persisted=await mirrorBookingToMysql(JSON.parse(options.body||"{}"),data);}catch(err){console.error("ARTYOU_MYSQL_MIRROR_ERROR",String(err&&err.message||err));persisted={ok:false};}
         if(persisted&&persisted.skipped)console.warn("ARTYOU_MYSQL_MIRROR_SKIPPED",persisted.reason);
