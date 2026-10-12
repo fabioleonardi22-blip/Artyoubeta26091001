@@ -257,3 +257,21 @@ footer a{color:var(--grey)}footer strong{color:#E6EBEE}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .hero-text .kicker{color:var(--orange)}
+
+/* Header blog: stessa barra compatta del sito, senza sovrapposizioni su desktop. */
+@media(min-width:1281px){
+  .site>header{padding:14px clamp(18px,2vw,32px);gap:12px;min-width:0}
+  .site>header>a{flex:0 0 auto}
+  .site>header>a img{height:46px;width:auto;max-width:155px}
+  .site>header nav{display:flex;flex:1 1 auto;min-width:0;gap:clamp(7px,.7vw,11px);justify-content:center}
+  .site>header nav a{font-size:clamp(11px,.82vw,13px);flex:0 0 auto}
+  .site>header .head-actions{flex:0 0 auto;gap:7px;white-space:nowrap}
+  .site>header .head-actions .btn-wa{height:32px;min-height:32px;padding:0 10px;font-size:11px;border-width:1px}
+  .site>header .head-actions .long{display:none}
+  .site>header .head-actions .short{display:inline}
+}
+@media(min-width:1281px) and (max-width:1360px){
+  .site>header{gap:8px;padding-left:14px;padding-right:14px}
+  .site>header nav{gap:7px}
+  .site>header nav a{font-size:11px}
+}
