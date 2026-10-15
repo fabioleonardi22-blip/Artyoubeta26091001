@@ -1,6 +1,15 @@
 {
-  "updated": "2026-10-12",
+  "updated": "2026-10-15",
   "articles": [
+    {
+      "slug": "paul-sills-regia-second-city",
+      "title": "Paul Sills: la regia e la nascita di The Second City",
+      "category": "Impro People",
+      "date": "2026-10-15",
+      "excerpt": "Regista fondatore di The Second City a Chicago e di Story Theater, Paul Sills ha curato la storica terza edizione del manuale Improvisation for the Theater.",
+      "url": "/la-finestra-sul-cortile/paul-sills-regia-second-city/",
+      "imageQuery": "theater rehearsal stage"
+    },
     {
       "slug": "bats-improv-san-francisco-scuola-della-baia",
       "title": "BATS Improv a San Francisco: la scuola della baia",
