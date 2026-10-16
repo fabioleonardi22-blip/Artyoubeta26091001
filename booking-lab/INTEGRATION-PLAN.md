@@ -2,11 +2,14 @@
 
 This branch is isolated from the Artyou public site and the operational dashboard.
 
-## Verified infrastructure
-- Railway service: `artyou-booking-lab-mysql` in project `talented-radiance`.
-- Schema: `artyou_booking_lab`.
-- Existing tables: `lab_events`, `lab_bookings`, `lab_webhooks`, `lab_refunds`, `lab_payment_intents`.
-- The production MySQL service and the existing dashboard must remain unchanged.
+## Infrastructure status (checked 2026-10-16)
+- The **former** `talented-radiance` lab MySQL/migrator deployments were removed; prior migration success there is historical only and **not** evidence of current E2E readiness.
+- The currently accessible Railway project `genuine-liberation` in `fabioleonardi22-blip's Projects` has a distinct `artyou-booking-lab-mysql` service (MySQL 8.4, latest deployment SUCCESS) and a separate `gestionaleartyou-beta` service (branch `beta-operativa`).
+- No lab migrator or verified schema/smoke-test deployment was found in that project. Presence of the lab tables and successful real MySQL booking/concurrency tests are **unverified**.
+- The old lab schema expected `lab_events`, `lab_bookings`, `lab_webhooks`, `lab_refunds`, `lab_payment_intents`; **do not assume** these exist in the new lab database.
+- GitHub HEAD `b20edd6e16c5dd36ba03cdb6e6dedae05b8f6b19` passed Booking Lab isolated tests, Security checks and CodeQL; these are offline CI checks, **not** provider or database E2E verification.
+- PayPal Sandbox end-to-end tests and Stripe **Test** credentials/integration are not verified. The connected Stripe account is Live: never use it for testing.
+- The production MySQL service and existing dashboard must remain unchanged.
 
 ## Integration order
 1. Diagnose `mysql_unavailable` on the existing dashboard using the **existing** production connection; never replace its database URL with the lab database.
