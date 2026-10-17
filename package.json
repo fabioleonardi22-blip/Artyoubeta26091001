@@ -7,7 +7,7 @@
     "@vercel/blob": "2.8.1",
     "@vercel/functions": "3.9.11",
     "mysql2": "3.24.5",
-    "stripe": "22.6.0"
+    "stripe": "23.0.0"
   },
   "scripts": {
     "start:merch": "node railway-merch-server.js",
