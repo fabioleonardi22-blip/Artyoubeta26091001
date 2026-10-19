@@ -1,6 +1,15 @@
 {
-  "updated": "2026-10-15",
+  "updated": "2026-10-19",
   "articles": [
+    {
+      "slug": "io-theater-chicago-longform-harold",
+      "title": "iO Theater a Chicago: la casa della longform e dell'Harold",
+      "category": "Improv around the world",
+      "date": "2026-10-19",
+      "excerpt": "Dalle origini nel 1981 alla codifica dell'Harold: come l'iO Theater di Chicago ha trasformato i giochi teatrali in un metodo strutturato di improvvisazione longform.",
+      "url": "/la-finestra-sul-cortile/io-theater-chicago-longform-harold/",
+      "imageQuery": "chicago theater stage"
+    },
     {
       "slug": "paul-sills-regia-second-city",
       "title": "Paul Sills: la regia e la nascita di The Second City",
@@ -78,60 +87,6 @@
     }
   ],
   "radar": [
-    {
-      "name": "Imperdible. Festival Internacional de Impro de Galicia",
-      "place": "Santiago de Compostela, Spain",
-      "date": "8–18 ottobre 2026",
-      "start": "2026-10-08",
-      "end": "2026-10-18",
-      "url": "https://imperdible.gal/",
-      "verified": true
-    },
-    {
-      "name": "IF Cincy",
-      "place": "Cincinnati, USA",
-      "date": "15–17 ottobre 2026",
-      "start": "2026-10-15",
-      "end": "2026-10-17",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Scary Strangers Comedy Festival",
-      "place": "Wentworth Falls, Australia",
-      "date": "15–18 ottobre 2026",
-      "start": "2026-10-15",
-      "end": "2026-10-18",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Diablo Improv Festival",
-      "place": "Walnut Creek, USA",
-      "date": "16–18 ottobre 2026",
-      "start": "2026-10-16",
-      "end": "2026-10-18",
-      "url": "https://diabloimprovfestival.org/",
-      "verified": true
-    },
-    {
-      "name": "Floodwater Comedy Festival",
-      "place": "Iowa City, USA",
-      "date": "16–17 ottobre 2026",
-      "start": "2026-10-16",
-      "end": "2026-10-17",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Rivertowns Improv Fall Festival",
-      "place": "Croton-on-Hudson, USA",
-      "date": "16–17 ottobre 2026",
-      "start": "2026-10-16",
-      "end": "2026-10-17",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
     {
       "name": "Oslo Impro Festival",
       "place": "Oslo, Norway",
