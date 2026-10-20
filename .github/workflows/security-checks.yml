@@ -1,8 +1,10 @@
 name: Security checks
 
 # Evita di lanciare un nuovo controllo ad ogni piccolo commit su main.
-# I controlli partono sui PR, ogni notte e manualmente quando serve.
+# Sulla branch isolata, esegui i controlli ad ogni push per validare il laboratorio.
 on:
+  push:
+    branches: [booking-lab-isolated-20261008]
   pull_request:
     branches: [main]
   schedule:
