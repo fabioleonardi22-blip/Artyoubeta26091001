@@ -3,6 +3,8 @@ name: CodeQL
 # CodeQL è più pesante: niente esecuzione ad ogni push.
 # Viene eseguito sui PR, settimanalmente e a richiesta.
 on:
+  push:
+    branches: [booking-lab-isolated-20261008]
   pull_request:
     branches: [main]
   schedule:
