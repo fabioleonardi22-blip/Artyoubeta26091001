@@ -96,11 +96,11 @@ function loadFestivalRadar(){
 /* Archivio */
 var grid=document.getElementById("grid");
 if(grid){
-  var all=[],filter="all";
+  var all=[],filter="all",loadFailed=false;
   var render=function(){
-    var list=filter==="all"?all.slice(1):all.filter(function(a){return a.category===filter});
-    if(filter==="all"&&!all.length)list=[];
-    document.getElementById("count").textContent=(filter==="all"?all.length:list.length)+(((filter==="all"?all.length:list.length)===1)?" articolo":" articoli");
+    var list=all.filter(function(a,i){return i>0&&(filter==="all"||a.category===filter)});
+    if(loadFailed){document.getElementById("count").textContent="";grid.innerHTML='<div class="empty">Archivio momentaneamente non disponibile. Riprova tra poco.</div>';return;}
+    document.getElementById("count").textContent=list.length+(list.length===1?" articolo":" articoli");
     grid.innerHTML=list.length?list.map(card).join(""):'<div class="empty">'+(filter==="all"&&all.length?"Gli altri articoli arriveranno presto: ne pubblichiamo due ogni settimana, il lunedì e il giovedì.":"Nessun articolo in questa rubrica, per ora.")+'</div>';
   };
   load().then(function(d){
@@ -111,7 +111,13 @@ if(grid){
     else document.getElementById("feature").innerHTML='<p class="kicker">In arrivo</p><h2>Il primo articolo sta per uscire.</h2>';
     loadFestivalRadar();
     render();
-  }).catch(function(){grid.innerHTML='<div class="empty">Archivio momentaneamente non disponibile.</div>'});
+  }).catch(function(){
+    loadFailed=true;
+    var fe=document.getElementById("feature");
+    if(fe)fe.innerHTML='<p class="kicker">Archivio</p><h2>Le notizie non sono momentaneamente disponibili.</h2><p>Riprova tra poco.</p>';
+    loadFestivalRadar();
+    render();
+  });
   document.querySelector(".tabs").addEventListener("click",function(e){
     var b=e.target.closest(".tab");if(!b)return;filter=b.dataset.filter;
     document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",String(t===b))});
