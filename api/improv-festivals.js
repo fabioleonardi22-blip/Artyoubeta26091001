@@ -1,12 +1,6 @@
 const SOURCE = "https://improvfestivals.org/";
 
-const FALLBACK = [
-  {name:"Improv Fest Ireland", date:"30 SET – 3 OTT", place:"Dublin, Irlanda", url:"https://improvfestivals.org/festivals/improv-fest-ireland/"},
-  {name:"New Zealand Improv Festival", date:"2–11 OTT", place:"Wellington, Nuova Zelanda", url:"https://improvfestivals.org/festivals/new-zealand-improv-festival/"},
-  {name:"Imperdible. Festival Internacional de Impro de Galicia", date:"8–18 OTT", place:"Santiago de Compostela, Spagna", url:"https://improvfestivals.org/festivals/imperdible-festival-internacional-de-impro-de-galicia/"},
-  {name:"Secret City Improv Comedy Festival", date:"8–10 OTT", place:"Oak Ridge, USA", url:"https://improvfestivals.org/"},
-  {name:"IF Cincy", date:"15–17 OTT", place:"Cincinnati, USA", url:"https://improvfestivals.org/"}
-];
+const FALLBACK = []; // Never publish stale festival dates when the upstream calendar is unavailable.
 
 function clean(s){
   return String(s||"")
@@ -47,7 +41,7 @@ module.exports = async function handler(req,res){
     const r=await fetch(SOURCE,{headers:{"user-agent":"ArtyouRoma-FestivalRadar/1.0"},signal:AbortSignal.timeout(10000)});
     if(!r.ok) throw new Error("source "+r.status);
     const items=parse(await r.text());
-    res.status(200).json({ok:true,source:SOURCE,items:items.length>=3?items:FALLBACK});
+    res.status(200).json({ok:true,source:SOURCE,fallback:items.length===0,items:items.length?items:FALLBACK});
   }catch(e){
     res.status(200).json({ok:true,source:SOURCE,fallback:true,items:FALLBACK});
   }
