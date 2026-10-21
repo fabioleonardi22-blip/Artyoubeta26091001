@@ -51,3 +51,10 @@ test("Festival Radar does not ship hard-coded expired fallback events", () => {
   assert.match(radar, /fallback:true,items:FALLBACK/);
   assert.doesNotMatch(radar, /New Zealand Improv Festival|Improv Fest Ireland/);
 });
+
+test("article images do not depend on the optional image proxy and have a local fallback", () => {
+  assert.match(client, /if\(!x\.image\)x\.image=fallbackFor\(x,index,false\)/);
+  assert.match(client, /function imageFor\(a,thumb\)\{return \(thumb&&a\.imageThumb\)\|\|a\.image\|\|"\/img\/blog\/theatre-fallback\.svg";\}/);
+  assert.match(client, /candidates\.push\("\/img\/blog\/theatre-fallback\.svg"\)/);
+  assert.doesNotMatch(client, /return match\?"\/api\/blog-image/);
+});
