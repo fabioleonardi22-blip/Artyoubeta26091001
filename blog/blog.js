@@ -17,19 +17,18 @@ function fallbackFor(a,index,thumb){
   return src;
 }
 function normalizeImages(list){
-  // Preserve each article's editorial image: never swap it for a random photo.
-  return (list||[]).map(function(a){
+  // Give every article an image candidate. If an editorial photo is missing,
+  // use a stable Unsplash candidate; image errors fall back to the local SVG.
+  return (list||[]).map(function(a,index){
     var x=Object.assign({},a);
-    if(!x.image)x.image="/img/blog/theatre-fallback.svg";
-    if(!x.imageThumb)x.imageThumb=x.image;
+    if(!x.image)x.image=fallbackFor(x,index,false);
+    if(!x.imageThumb)x.imageThumb=fallbackFor(x,index,true);
     return x;
   });
 }
-function proxyImage(src,thumb){
-  var match=/^https:\/\/images\.unsplash\.com\/(photo-[^?\/]+)/.exec(src||"");
-  return match?"/api/blog-image?photo="+encodeURIComponent(match[1])+"&size="+(thumb?"thumb":"cover"):src;
-}
-function imageFor(a,thumb){return proxyImage((thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg",thumb);}
+// Load public images directly: the optional serverless proxy must not be a
+// single point of failure for the news feed.
+function imageFor(a,thumb){return (thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";}
 
 /* Recover failed remote photos without leaving an empty cover. */
 function recoverImage(img){
