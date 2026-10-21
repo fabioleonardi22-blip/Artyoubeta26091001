@@ -28,9 +28,9 @@ test("every article has valid metadata and a published page", () => {
   for (const article of data.articles) {
     assert.ok(article.title && article.excerpt, `missing text: ${article.slug}`);
     assert.ok(categories.has(article.category), `unknown category: ${article.slug}`);
-    assert.match(article.date, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.match(article.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(article.url.startsWith("/la-finestra-sul-cortile/"), `unexpected URL: ${article.slug}`);
-    const page = path.join(root, article.url.replace(/^\\/+|\\/+$/g, ""), "index.html");
+    const page = path.join(root, article.url.replace(/^\/+|\/+$/g, ""), "index.html");
     assert.ok(fs.existsSync(page), `article page missing: ${article.slug}`);
   }
 });
