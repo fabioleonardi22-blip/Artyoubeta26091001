@@ -529,5 +529,47 @@ window.addEventListener("artyou-events-loaded",load);
 setTimeout(load,250);
 })();
 </script>
+<style id="artyou-spettacoli-mobile-layout-override">
+/* Mobile fix: force the hero text column to use the full viewport width. */
+@media screen and (max-width: 820px) {
+  section.hero {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 36px 20px 32px !important;
+    overflow: visible !important;
+  }
+  section.hero > div:first-child,
+  section.hero > div:first-child > p,
+  section.hero > div:first-child > h1 {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    transform: none !important;
+  }
+  section.hero > div:first-child > h1 {
+    font-size: clamp(36px, 9.5vw, 44px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -1.2px !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+  section.hero > div:first-child > h1 br { display: block !important; }
+  section.hero > div:last-child {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-top: 24px !important;
+  }
+}
+</style>
 </body>
 </html>
