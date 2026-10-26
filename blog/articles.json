@@ -1,6 +1,15 @@
 {
-  "updated": "2026-10-22",
+  "updated": "2026-10-26",
   "articles": [
+    {
+      "slug": "festival-radar-novembre-austin-sydney",
+      "title": "Festival Radar: gli appuntamenti internazionali di novembre tra Austin e Sydney",
+      "category": "Festival Radar",
+      "date": "2026-10-26",
+      "excerpt": "Scopriamo i festival internazionali di improvvisazione in arrivo a novembre 2026: Out of Bounds Comedy Festival ad Austin e ITS Comedy Festival a Sydney.",
+      "url": "/la-finestra-sul-cortile/festival-radar-novembre-austin-sydney/",
+      "imageQuery": "improv comedy stage festival"
+    },
     {
       "slug": "the-free-association-londra-southwark",
       "title": "The Free Association a Londra: dieci anni di improvvisazione a Southwark",
@@ -97,48 +106,21 @@
   ],
   "radar": [
     {
-      "name": "AIN 2026 Global Conference",
-      "place": "Rimini, Italy",
-      "date": "22–25 ottobre 2026",
-      "start": "2026-10-22",
-      "end": "2026-10-25",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Bay Area Musical Improv Festival",
-      "place": "Oakland, USA",
-      "date": "22–25 ottobre 2026",
-      "start": "2026-10-22",
-      "end": "2026-10-25",
-      "url": "https://improv-festivals.radical-elements.com/",
-      "verified": false
-    },
-    {
-      "name": "Würzburger Improtheaterfestival",
-      "place": "Würzburg, Germany",
-      "date": "22–25 ottobre 2026",
-      "start": "2026-10-22",
-      "end": "2026-10-25",
-      "url": "http://www.improtheaterfestival.de/",
-      "verified": true
-    },
-    {
-      "name": "Make Em Laugh, OK",
-      "place": "Tulsa, USA",
-      "date": "23–25 ottobre 2026",
-      "start": "2026-10-23",
-      "end": "2026-10-25",
-      "url": "https://improvfestivals.org/",
+      "name": "One Month Improv Intensive",
+      "place": "Tavira, Portugal",
+      "date": "19 ottobre – 14 novembre 2026",
+      "start": "2026-10-19",
+      "end": "2026-11-14",
+      "url": "https://www.improfestivals.com/",
       "verified": false
     },
     {
       "name": "Birmingham Improv Festival",
-      "place": "Birmingham, UK",
+      "place": "Birmingham, United Kingdom",
       "date": "4–8 novembre 2026",
       "start": "2026-11-04",
       "end": "2026-11-08",
-      "url": "https://improv-festivals.radical-elements.com/",
+      "url": "https://improvfestivals.org/",
       "verified": false
     },
     {
@@ -151,21 +133,12 @@
       "verified": false
     },
     {
-      "name": "Bellingham Improv Festival",
-      "place": "Bellingham, USA",
-      "date": "5–8 novembre 2026",
-      "start": "2026-11-05",
-      "end": "2026-11-08",
-      "url": "https://improv-festivals.radical-elements.com/",
-      "verified": false
-    },
-    {
       "name": "IFO Impro Fest",
       "place": "Bielefeld, Germany",
       "date": "5–8 novembre 2026",
       "start": "2026-11-05",
       "end": "2026-11-08",
-      "url": "https://improv-festivals.radical-elements.com/",
+      "url": "https://improvfestivals.org/",
       "verified": false
     },
     {
@@ -178,12 +151,21 @@
       "verified": true
     },
     {
-      "name": "Applied ImproHotel November 2026 in der Lichtung / Pegnitz (all inclusive)",
-      "place": "Nürnberg, Deutschland",
-      "date": "6–8 novembre 2026",
-      "start": "2026-11-06",
+      "name": "Bellingham Improv Festival",
+      "place": "Bellingham, USA",
+      "date": "5–8 novembre 2026",
+      "start": "2026-11-05",
       "end": "2026-11-08",
-      "url": "https://www.improfestivals.com/",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Kalamazoo Improv Festival",
+      "place": "Kalamazoo, United States",
+      "date": "5–7 novembre 2026",
+      "start": "2026-11-05",
+      "end": "2026-11-07",
+      "url": "https://improvfestivals.org/",
       "verified": false
     },
     {
@@ -196,19 +178,48 @@
       "verified": false
     },
     {
+      "name": "Applied ImproHotel November 2026 in der Lichtung / Pegnitz (all inclusive)",
+      "place": "Nürnberg, Deutschland",
+      "date": "6–8 novembre 2026",
+      "start": "2026-11-06",
+      "end": "2026-11-08",
+      "url": "https://www.improfestivals.com/",
+      "verified": false
+    },
+    {
       "name": "Queer and Funny Improv Festival",
-      "place": "Minneapolis, United States",
+      "place": "Minneapolis, USA",
       "date": "7–8 novembre 2026",
       "start": "2026-11-07",
       "end": "2026-11-08",
       "url": "https://improvfestivals.org/",
       "verified": false
+    },
+    {
+      "name": "ITS (Improv Theatre Sydney) Comedy Festival",
+      "place": "Sydney, Australia",
+      "date": "9–15 novembre 2026",
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "url": "https://improvtheatresydney.com.au/",
+      "verified": true
+    },
+    {
+      "name": "ImproFest - Międzynarodowy Festiwal Improwizacji Scenicznej",
+      "place": "Krakow, Poland",
+      "date": "10–14 novembre 2026",
+      "start": "2026-11-10",
+      "end": "2026-11-14",
+      "url": "https://improvfestivals.org/",
+      "verified": false
     }
   ],
   "festivalsCovered": [
+    "Out of Bounds Comedy Festival",
+    "ITS (Improv Theatre Sydney) Comedy Festival",
     "New Zealand Improv Festival",
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-10-22"
+  "radarUpdated": "2026-10-26"
 }
