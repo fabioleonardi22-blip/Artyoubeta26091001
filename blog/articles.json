@@ -1,6 +1,15 @@
 {
-  "updated": "2026-10-29",
+  "updated": "2026-11-02",
   "articles": [
+    {
+      "slug": "festival-radar-appuntamenti-internazionali-novembre",
+      "title": "Festival Radar: i festival internazionali di improvvisazione di novembre",
+      "category": "Festival Radar",
+      "date": "2026-11-02",
+      "excerpt": "Scopriamo i festival internazionali di improvvisazione in arrivo a novembre 2026 tra Birmingham, Bellingham e Bielefeld.",
+      "url": "/la-finestra-sul-cortile/festival-radar-appuntamenti-internazionali-novembre/",
+      "imageQuery": "improv comedy stage"
+    },
     {
       "slug": "neva-boyd-e-le-radici-dei-giochi-teatrali",
       "title": "Neva Boyd e le radici dei giochi teatrali a Chicago",
@@ -124,15 +133,6 @@
       "verified": false
     },
     {
-      "name": "Third Coast Improv Fest",
-      "place": "Nashville, United States",
-      "date": "4–8 novembre 2026",
-      "start": "2026-11-04",
-      "end": "2026-11-08",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
       "name": "Bellingham Improv Festival",
       "place": "Bellingham, USA",
       "date": "5–8 novembre 2026",
@@ -169,6 +169,15 @@
       "verified": true
     },
     {
+      "name": "Applied ImproHotel November 2026 in der Lichtung / Pegnitz (all inclusive)",
+      "place": "Nürnberg, Deutschland",
+      "date": "6–8 novembre 2026",
+      "start": "2026-11-06",
+      "end": "2026-11-08",
+      "url": "https://www.improfestivals.com/",
+      "verified": false
+    },
+    {
       "name": "Tucson Comedy Arts Festival",
       "place": "Tucson, United States",
       "date": "6–14 novembre 2026",
@@ -179,7 +188,7 @@
     },
     {
       "name": "Queer and Funny Improv Festival",
-      "place": "Minneapolis, USA",
+      "place": "Minneapolis, United States",
       "date": "7–8 novembre 2026",
       "start": "2026-11-07",
       "end": "2026-11-08",
@@ -187,8 +196,17 @@
       "verified": false
     },
     {
-      "name": "ImproFest Kraków",
-      "place": "Kraków, Poland",
+      "name": "ITS (Improv Theatre Sydney) Comedy Festival",
+      "place": "Sydney, Australia",
+      "date": "9–15 novembre 2026",
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "url": "https://improvtheatresydney.com.au/",
+      "verified": true
+    },
+    {
+      "name": "ImproFest",
+      "place": "Krakow, Poland",
       "date": "10–14 novembre 2026",
       "start": "2026-11-10",
       "end": "2026-11-14",
@@ -212,23 +230,17 @@
       "end": "2026-11-15",
       "url": "https://improvfestivals.org/",
       "verified": false
-    },
-    {
-      "name": "Montclair Comedy Festival",
-      "place": "Montclair, USA",
-      "date": "14–21 novembre 2026",
-      "start": "2026-11-14",
-      "end": "2026-11-21",
-      "url": "https://improvfestivals.org/",
-      "verified": false
     }
   ],
   "festivalsCovered": [
+    "Birmingham Improv Festival",
+    "Bellingham Improv Festival",
+    "IFO Impro Fest Bielefeld",
     "Out of Bounds Comedy Festival",
     "ITS (Improv Theatre Sydney) Comedy Festival",
     "New Zealand Improv Festival",
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-10-29"
+  "radarUpdated": "2026-11-02"
 }
