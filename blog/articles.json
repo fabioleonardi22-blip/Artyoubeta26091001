@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-02",
+  "updated": "2026-11-03",
   "articles": [
+    {
+      "slug": "glossario-sidecoaching-parole-azione-spontaneita",
+      "title": "Il glossario del sidecoaching: parole d'azione per sbloccare la spontaneità",
+      "category": "Dentro l'improv",
+      "date": "2026-11-03",
+      "excerpt": "Scopriamo come i termini tecnici del sidecoaching nel metodo Spolin aiutano gli attori a uscire dalla testa e agire nel presente.",
+      "url": "/la-finestra-sul-cortile/glossario-sidecoaching-parole-azione-spontaneita/",
+      "imageQuery": "theater rehearsal workshop"
+    },
     {
       "slug": "festival-radar-appuntamenti-internazionali-novembre",
       "title": "Festival Radar: i festival internazionali di improvvisazione di novembre",
