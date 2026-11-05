@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-11-05",
   "articles": [
+    {
+      "slug": "barcelona-improv-group-undici-anni-teatro-non-scritto",
+      "title": "Barcelona Improv Group: undici anni di teatro non scritto nella capitale catalana",
+      "category": "Improv around the world",
+      "date": "2026-11-05",
+      "excerpt": "Dal 2011 porta spettacoli, corsi e formazione aziendale a Barcellona: una realtà che unisce comicità, crescita personale e team building.",
+      "url": "/la-finestra-sul-cortile/barcelona-improv-group-undici-anni-teatro-non-scritto/",
+      "imageQuery": "Barcelona theater improv comedy"
+    },
     {
       "slug": "glossario-sidecoaching-parole-azione-spontaneita",
       "title": "Il glossario del sidecoaching: parole d'azione per sbloccare la spontaneità",
@@ -133,15 +142,6 @@
   ],
   "radar": [
     {
-      "name": "Birmingham Improv Festival",
-      "place": "Birmingham, United Kingdom",
-      "date": "4–8 novembre 2026",
-      "start": "2026-11-04",
-      "end": "2026-11-08",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
       "name": "Bellingham Improv Festival",
       "place": "Bellingham, USA",
       "date": "5–8 novembre 2026",
@@ -178,8 +178,8 @@
       "verified": true
     },
     {
-      "name": "Applied ImproHotel November 2026 in der Lichtung / Pegnitz (all inclusive)",
-      "place": "Nürnberg, Deutschland",
+      "name": "Applied ImproHotel",
+      "place": "Nürnberg, Germany",
       "date": "6–8 novembre 2026",
       "start": "2026-11-06",
       "end": "2026-11-08",
@@ -188,7 +188,7 @@
     },
     {
       "name": "Tucson Comedy Arts Festival",
-      "place": "Tucson, United States",
+      "place": "Tucson, USA",
       "date": "6–14 novembre 2026",
       "start": "2026-11-06",
       "end": "2026-11-14",
@@ -197,7 +197,7 @@
     },
     {
       "name": "Queer and Funny Improv Festival",
-      "place": "Minneapolis, United States",
+      "place": "Minneapolis, USA",
       "date": "7–8 novembre 2026",
       "start": "2026-11-07",
       "end": "2026-11-08",
@@ -214,8 +214,8 @@
       "verified": true
     },
     {
-      "name": "ImproFest",
-      "place": "Krakow, Poland",
+      "name": "ImproFest Kraków",
+      "place": "Kraków, Poland",
       "date": "10–14 novembre 2026",
       "start": "2026-11-10",
       "end": "2026-11-14",
@@ -239,6 +239,15 @@
       "end": "2026-11-15",
       "url": "https://improvfestivals.org/",
       "verified": false
+    },
+    {
+      "name": "Impro & Wellness",
+      "place": "Hövelhof, Germany",
+      "date": "12–15 novembre 2026",
+      "start": "2026-11-12",
+      "end": "2026-11-15",
+      "url": "https://www.improfestivals.com/",
+      "verified": false
     }
   ],
   "festivalsCovered": [
@@ -251,5 +260,5 @@
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-11-02"
+  "radarUpdated": "2026-11-05"
 }
