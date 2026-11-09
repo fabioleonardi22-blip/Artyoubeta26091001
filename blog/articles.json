@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-05",
+  "updated": "2026-11-09",
   "articles": [
+    {
+      "slug": "festival-radar-cracovia-st-louis-greenville",
+      "title": "Festival Radar: Cracovia, St. Louis e Greenville nel calendario di novembre",
+      "category": "Festival Radar",
+      "date": "2026-11-09",
+      "excerpt": "Scopriamo tre appuntamenti internazionali dell'improvvisazione in programma a novembre 2026 tra Polonia e Stati Uniti.",
+      "url": "/la-finestra-sul-cortile/festival-radar-cracovia-st-louis-greenville/",
+      "imageQuery": "comedy festival stage"
+    },
     {
       "slug": "barcelona-improv-group-undici-anni-teatro-non-scritto",
       "title": "Barcelona Improv Group: undici anni di teatro non scritto nella capitale catalana",
@@ -142,78 +151,6 @@
   ],
   "radar": [
     {
-      "name": "Bellingham Improv Festival",
-      "place": "Bellingham, USA",
-      "date": "5–8 novembre 2026",
-      "start": "2026-11-05",
-      "end": "2026-11-08",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "IFO Impro Fest Bielefeld",
-      "place": "Bielefeld, Germany",
-      "date": "5–8 novembre 2026",
-      "start": "2026-11-05",
-      "end": "2026-11-08",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Kalamazoo Improv Festival",
-      "place": "Kalamazoo, United States",
-      "date": "5–7 novembre 2026",
-      "start": "2026-11-05",
-      "end": "2026-11-07",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Out of Bounds Comedy Festival",
-      "place": "Austin, USA",
-      "date": "5–8 novembre 2026",
-      "start": "2026-11-05",
-      "end": "2026-11-08",
-      "url": "https://oobfest.com/",
-      "verified": true
-    },
-    {
-      "name": "Applied ImproHotel",
-      "place": "Nürnberg, Germany",
-      "date": "6–8 novembre 2026",
-      "start": "2026-11-06",
-      "end": "2026-11-08",
-      "url": "https://www.improfestivals.com/",
-      "verified": false
-    },
-    {
-      "name": "Tucson Comedy Arts Festival",
-      "place": "Tucson, USA",
-      "date": "6–14 novembre 2026",
-      "start": "2026-11-06",
-      "end": "2026-11-14",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Queer and Funny Improv Festival",
-      "place": "Minneapolis, USA",
-      "date": "7–8 novembre 2026",
-      "start": "2026-11-07",
-      "end": "2026-11-08",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "ITS (Improv Theatre Sydney) Comedy Festival",
-      "place": "Sydney, Australia",
-      "date": "9–15 novembre 2026",
-      "start": "2026-11-09",
-      "end": "2026-11-15",
-      "url": "https://improvtheatresydney.com.au/",
-      "verified": true
-    },
-    {
       "name": "ImproFest Kraków",
       "place": "Kraków, Poland",
       "date": "10–14 novembre 2026",
@@ -242,15 +179,90 @@
     },
     {
       "name": "Impro & Wellness",
-      "place": "Hövelhof, Germany",
+      "place": "Bielefeld, Deutschland",
       "date": "12–15 novembre 2026",
       "start": "2026-11-12",
       "end": "2026-11-15",
       "url": "https://www.improfestivals.com/",
       "verified": false
+    },
+    {
+      "name": "Montclair Comedy Festival",
+      "place": "Montclair, USA",
+      "date": "14–21 novembre 2026",
+      "start": "2026-11-14",
+      "end": "2026-11-21",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Impulsez!",
+      "place": "Toulouse, France",
+      "date": "20–28 novembre 2026",
+      "start": "2026-11-20",
+      "end": "2026-11-28",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "PHIT PHEST",
+      "place": "Philadelphia, USA",
+      "date": "20–21 novembre 2026",
+      "start": "2026-11-20",
+      "end": "2026-11-21",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Impro INvention 2026",
+      "place": "Canberra, Australia",
+      "date": "7–13 dicembre 2026",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Improv Festivus",
+      "place": "Richmond, USA",
+      "date": "10–12 dicembre 2026",
+      "start": "2026-12-10",
+      "end": "2026-12-12",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "SF Sketchfest",
+      "place": "San Francisco, USA",
+      "date": "14–31 gennaio 2027",
+      "start": "2027-01-14",
+      "end": "2027-01-31",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Wasatch Improv Festival",
+      "place": "West Jordan, USA",
+      "date": "21–23 gennaio 2027",
+      "start": "2027-01-21",
+      "end": "2027-01-23",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "SteelStacks Improv Comedy Festival",
+      "place": "Bethlehem, USA",
+      "date": "22–24 gennaio 2027",
+      "start": "2027-01-22",
+      "end": "2027-01-24",
+      "url": "https://improvfestivals.org/",
+      "verified": false
     }
   ],
   "festivalsCovered": [
+    "ImproFest Kraków",
+    "Flyover Comedy Festival",
+    "New South Comedy Festival",
     "Birmingham Improv Festival",
     "Bellingham Improv Festival",
     "IFO Impro Fest Bielefeld",
@@ -260,5 +272,5 @@
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-11-05"
+  "radarUpdated": "2026-11-09"
 }
