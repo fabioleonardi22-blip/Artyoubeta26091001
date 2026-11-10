@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-11-10",
   "articles": [
+    {
+      "slug": "aretha-sills-e-la-trasmissione-dei-giochi-teatrali",
+      "title": "Aretha Sills e la trasmissione dei giochi teatrali di Viola Spolin",
+      "category": "Impro People",
+      "date": "2026-11-10",
+      "excerpt": "Approfondiamo il lavoro di Aretha Sills, nipote di Viola Spolin, che porta avanti la tradizione dei giochi teatrali tra laboratori dal vivo e online.",
+      "url": "/la-finestra-sul-cortile/aretha-sills-e-la-trasmissione-dei-giochi-teatrali/",
+      "imageQuery": "acting workshop rehearsal"
+    },
     {
       "slug": "festival-radar-cracovia-st-louis-greenville",
       "title": "Festival Radar: Cracovia, St. Louis e Greenville nel calendario di novembre",
