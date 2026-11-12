@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-10",
+  "updated": "2026-11-12",
   "articles": [
+    {
+      "slug": "quando-la-scena-finisce-regola-spolin-problema",
+      "title": "Quando la scena finisce: la regola d'oro di Viola Spolin sul problema da risolvere",
+      "category": "Dentro l'improv",
+      "date": "2026-11-12",
+      "excerpt": "Scopriamo quando si conclude davvero un esercizio di improvvisazione teatrale secondo il metodo di Viola Spolin e il concetto di risoluzione.",
+      "url": "/la-finestra-sul-cortile/quando-la-scena-finisce-regola-spolin-problema/",
+      "imageQuery": "actors on theater stage rehearsal"
+    },
     {
       "slug": "aretha-sills-e-la-trasmissione-dei-giochi-teatrali",
       "title": "Aretha Sills e la trasmissione dei giochi teatrali di Viola Spolin",
