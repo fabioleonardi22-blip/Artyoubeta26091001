@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-12",
+  "updated": "2026-11-16",
   "articles": [
+    {
+      "slug": "festival-radar-francia-stati-uniti-australia",
+      "title": "Festival Radar: i prossimi appuntamenti internazionali dell'improvvisazione tra Francia, Stati Uniti e Australia",
+      "category": "Festival Radar",
+      "date": "2026-11-16",
+      "excerpt": "Scopriamo i prossimi festival internazionali di improvvisazione tra Tolosa, Filadelfia e Canberra nel calendario globale.",
+      "url": "/la-finestra-sul-cortile/festival-radar-francia-stati-uniti-australia/",
+      "imageQuery": "improv comedy stage"
+    },
     {
       "slug": "quando-la-scena-finisce-regola-spolin-problema",
       "title": "Quando la scena finisce: la regola d'oro di Viola Spolin sul problema da risolvere",
@@ -169,51 +178,6 @@
   ],
   "radar": [
     {
-      "name": "ImproFest Kraków",
-      "place": "Kraków, Poland",
-      "date": "10–14 novembre 2026",
-      "start": "2026-11-10",
-      "end": "2026-11-14",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Flyover Comedy Festival",
-      "place": "St. Louis, USA",
-      "date": "11–15 novembre 2026",
-      "start": "2026-11-11",
-      "end": "2026-11-15",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "New South Comedy Festival",
-      "place": "Greenville, USA",
-      "date": "11–15 novembre 2026",
-      "start": "2026-11-11",
-      "end": "2026-11-15",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Impro & Wellness",
-      "place": "Bielefeld, Deutschland",
-      "date": "12–15 novembre 2026",
-      "start": "2026-11-12",
-      "end": "2026-11-15",
-      "url": "https://www.improfestivals.com/",
-      "verified": false
-    },
-    {
-      "name": "Montclair Comedy Festival",
-      "place": "Montclair, USA",
-      "date": "14–21 novembre 2026",
-      "start": "2026-11-14",
-      "end": "2026-11-21",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
       "name": "Impulsez!",
       "place": "Toulouse, France",
       "date": "20–28 novembre 2026",
@@ -275,9 +239,57 @@
       "end": "2027-01-24",
       "url": "https://improvfestivals.org/",
       "verified": false
+    },
+    {
+      "name": "The Heat: An International Improv Comedy Showcase",
+      "place": "Vancouver, Canada",
+      "date": "26–31 gennaio 2027",
+      "start": "2027-01-26",
+      "end": "2027-01-31",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Oxford Improv Festival",
+      "place": "Oxford, United Kingdom",
+      "date": "27–31 gennaio 2027",
+      "start": "2027-01-27",
+      "end": "2027-01-31",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "The Last Word Comedy Festival",
+      "place": "Williamsburg, United States",
+      "date": "28–31 gennaio 2027",
+      "start": "2027-01-28",
+      "end": "2027-01-31",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Edinburgh International Improv Festival",
+      "place": "Edinburgh, Scotland",
+      "date": "4–7 febbraio 2027",
+      "start": "2027-02-04",
+      "end": "2027-02-07",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "Sonoran All-Valley Improv (SAVI) Fest",
+      "place": "Mesa, USA",
+      "date": "19–21 febbraio 2027",
+      "start": "2027-02-19",
+      "end": "2027-02-21",
+      "url": "https://improvfestivals.org/",
+      "verified": false
     }
   ],
   "festivalsCovered": [
+    "Impulsez!",
+    "PHIT PHEST",
+    "Impro INvention 2026",
     "ImproFest Kraków",
     "Flyover Comedy Festival",
     "New South Comedy Festival",
@@ -290,5 +302,5 @@
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-11-09"
+  "radarUpdated": "2026-11-16"
 }
