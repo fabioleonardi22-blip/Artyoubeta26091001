@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-11-17",
   "articles": [
+    {
+      "slug": "the-second-city-il-laboratorio-dellimprovvisazione-a-chicago",
+      "title": "The Second City: il laboratorio dell’improvvisazione a Chicago",
+      "category": "Improv around the world",
+      "date": "2026-11-17",
+      "excerpt": "The Second City a Chicago: oltre sessant’anni di improv, training e corporate. Un laboratorio che unisce scena, formazione e leadership.",
+      "url": "/la-finestra-sul-cortile/the-second-city-il-laboratorio-dellimprovvisazione-a-chicago/",
+      "imageQuery": "comedy improv stage"
+    },
     {
       "slug": "festival-radar-francia-stati-uniti-australia",
       "title": "Festival Radar: i prossimi appuntamenti internazionali dell'improvvisazione tra Francia, Stati Uniti e Australia",
