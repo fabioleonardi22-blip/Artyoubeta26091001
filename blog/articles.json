@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-17",
+  "updated": "2026-11-23",
   "articles": [
+    {
+      "slug": "festival-radar-vancouver-oxford-edimburgo-gennaio-febbraio-2027",
+      "title": "Festival Radar: Vancouver, Oxford ed Edimburgo a gennaio-febbraio 2027",
+      "category": "Festival Radar",
+      "date": "2026-11-23",
+      "excerpt": "Tre festival internazionali di improvvisazione tra Canada e Regno Unito: The Heat a Vancouver, Oxford Improv Festival ed Edinburgh International Improv Festival.",
+      "url": "/la-finestra-sul-cortile/festival-radar-vancouver-oxford-edimburgo-gennaio-febbraio-2027/",
+      "imageQuery": "improv comedy festival stage"
+    },
     {
       "slug": "the-second-city-il-laboratorio-dellimprovvisazione-a-chicago",
       "title": "The Second City: il laboratorio dell’improvvisazione a Chicago",
@@ -187,24 +196,6 @@
   ],
   "radar": [
     {
-      "name": "Impulsez!",
-      "place": "Toulouse, France",
-      "date": "20–28 novembre 2026",
-      "start": "2026-11-20",
-      "end": "2026-11-28",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "PHIT PHEST",
-      "place": "Philadelphia, USA",
-      "date": "20–21 novembre 2026",
-      "start": "2026-11-20",
-      "end": "2026-11-21",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
       "name": "Impro INvention 2026",
       "place": "Canberra, Australia",
       "date": "7–13 dicembre 2026",
@@ -259,17 +250,26 @@
       "verified": false
     },
     {
+      "name": "The Heat",
+      "place": "Vancouver, Canada",
+      "date": "26–31 gennaio 2027",
+      "start": "2027-01-26",
+      "end": "2027-01-31",
+      "url": "https://theimprovcentre.ca/the-heat/",
+      "verified": true
+    },
+    {
       "name": "Oxford Improv Festival",
       "place": "Oxford, United Kingdom",
       "date": "27–31 gennaio 2027",
       "start": "2027-01-27",
       "end": "2027-01-31",
-      "url": "https://improvfestivals.org/",
-      "verified": false
+      "url": "https://oxfordimprovfest.com/",
+      "verified": true
     },
     {
       "name": "The Last Word Comedy Festival",
-      "place": "Williamsburg, United States",
+      "place": "Williamsburg, USA",
       "date": "28–31 gennaio 2027",
       "start": "2027-01-28",
       "end": "2027-01-31",
@@ -278,11 +278,20 @@
     },
     {
       "name": "Edinburgh International Improv Festival",
-      "place": "Edinburgh, Scotland",
+      "place": "Edinburgh, United Kingdom",
       "date": "4–7 febbraio 2027",
       "start": "2027-02-04",
       "end": "2027-02-07",
-      "url": "https://improvfestivals.org/",
+      "url": "https://www.edimprovfest.com/",
+      "verified": true
+    },
+    {
+      "name": "SAVI FEST 2027 - Join an Ensemble as a Solo Improvisor",
+      "place": "Mesa, USA",
+      "date": "18–21 febbraio 2027",
+      "start": "2027-02-18",
+      "end": "2027-02-21",
+      "url": "https://www.improfestivals.com/",
       "verified": false
     },
     {
@@ -291,11 +300,14 @@
       "date": "19–21 febbraio 2027",
       "start": "2027-02-19",
       "end": "2027-02-21",
-      "url": "https://improvfestivals.org/",
-      "verified": false
+      "url": "https://savifest.com/",
+      "verified": true
     }
   ],
   "festivalsCovered": [
+    "The Heat",
+    "Oxford Improv Festival",
+    "Edinburgh International Improv Festival",
     "Impulsez!",
     "PHIT PHEST",
     "Impro INvention 2026",
@@ -311,5 +323,5 @@
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-11-16"
+  "radarUpdated": "2026-11-23"
 }
