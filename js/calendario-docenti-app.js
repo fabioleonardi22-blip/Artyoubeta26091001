@@ -4,7 +4,7 @@
 var endpoint=window.ARTYOU_CALENDAR_ENDPOINT||"";
 var current=new Date();current.setDate(1);
 var events=[];
-var email="",currentSession=null,currentAccess="Formatore",canEdit=false;
+var email="",currentSession=null,currentAccess="Docente",canEdit=false;
 var LS="artyouCalendarDemoEvents_v1";var PEOPLE_LS="artyouCalendarPeople_v1";var boardFilter="all";var people=[];var linkedDraft=[];var meetingSelected=[];var planSelectionMode=false;var selectedPlanIds=new Set();
 
 function $(id){return document.getElementById(id)}
@@ -99,7 +99,7 @@ function setSync(msg,type){$("syncStatus").className="status "+(type||"warn");$(
 function googleAuthorized(session){
   currentSession=session||{};
   email=String(currentSession.email||"").toLowerCase();
-  currentAccess=currentSession.admin?"Amministratore":String(currentSession.accessLevel||(currentSession.person&&currentSession.person.accessLevel)||"Formatore");
+  currentAccess=currentSession.admin?"Amministratore":String(currentSession.accessLevel||(currentSession.person&&currentSession.person.accessLevel)||"Docente");
   canEdit=currentAccess==="Amministratore"||currentAccess==="Staff";
   sessionStorage.setItem("artyouCalendarEmail",email);
   openApp();
