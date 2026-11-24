@@ -46,13 +46,13 @@ async function findWikimediaImage(query, seed) {
   if (!p) return null;
   const info = p.imageinfo[0];
   const metadata = info.extmetadata || {};
-  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#0*39;/g, "'").replace(/&quot;/g, '"').replace(/\\s+/g, " ").trim();
+  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#0*39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
   const artist = strip(metadata.Artist?.value) || "Autore su Wikimedia Commons";
   const pageUrl = info.descriptionurl || p.canonicalurl || "https://commons.wikimedia.org/";
   return {
     image: info.thumburl,
     imageThumb: info.thumburl,
-    imageAlt: p.title?.replace(/^File:/, "").replace(/\\.[^.]+$/, "").replace(/_/g, " ") || query,
+    imageAlt: p.title?.replace(/^File:/, "").replace(/\.[^.]+$/, "").replace(/_/g, " ") || query,
     imageCredit: {name: artist, url: pageUrl},
     imageSourceUrl: pageUrl
   };
