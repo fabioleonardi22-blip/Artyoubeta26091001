@@ -4,7 +4,7 @@
 var endpoint=window.ARTYOU_CALENDAR_ENDPOINT||"";
 var current=new Date();current.setDate(1);
 var events=[];
-var email="",currentSession=null,currentAccess="Docente",canEdit=false;
+var email="",currentSession=null,currentAccess="Formatore",canEdit=false;
 var LS="artyouCalendarDemoEvents_v1";var PEOPLE_LS="artyouCalendarPeople_v1";var boardFilter="all";var people=[];var linkedDraft=[];var meetingSelected=[];var planSelectionMode=false;var selectedPlanIds=new Set();
 
 function $(id){return document.getElementById(id)}
@@ -50,10 +50,10 @@ function setMeetingSelection(ids){meetingSelected=Array.isArray(ids)?ids.slice()
 function linkedTaskTypes(){return ["Spettacolo","Workshop","Festival","YEP"]}
 function linkedTemplates(type){
   if(type==="YEP"||type==="Festival")return[
-    ["Immagine coordinata / locandina",-42],["Piano comunicazione social",-35],["Comunicato stampa",-28],["SIAE, assicurazioni e sicurezza",-18],["Schede tecniche",-14],["Riunione operativa / run of show",-7],["Brief staff e docenti",-2],["Check allestimento e segnaletica",-1],["Coordinamento giornata",0],["Carosello foto / Reel Recap",7]
+    ["Immagine coordinata / locandina",-42],["Piano comunicazione social",-35],["Comunicato stampa",-28],["SIAE, assicurazioni e sicurezza",-18],["Schede tecniche",-14],["Riunione operativa / run of show",-7],["Brief staff e formatori",-2],["Check allestimento e segnaletica",-1],["Coordinamento giornata",0],["Carosello foto / Reel Recap",7]
   ];
   if(type==="Workshop")return[
-    ["Conferma docente e contenuti",-35],["Pagina e apertura iscrizioni",-28],["Locandina / grafiche",-25],["Lancio social e newsletter",-21],["Controllo iscritti",-10],["Reminder partecipanti",-5],["Check materiali e sala",-2],["Accoglienza e coordinamento",0],["Feedback e recap",2]
+    ["Conferma formatore e contenuti",-35],["Pagina e apertura iscrizioni",-28],["Locandina / grafiche",-25],["Lancio social e newsletter",-21],["Controllo iscritti",-10],["Reminder partecipanti",-5],["Check materiali e sala",-2],["Accoglienza e coordinamento",0],["Feedback e recap",2]
   ];
   return[
     ["Conferma venue / accordo economico",-40],["Locandina spettacolo",-30],["Lancio social e newsletter",-28],["Calendario prove",-21],["SIAE e permessi",-14],["Check tecnico luci / audio",-10],["Reminder comunicazione",-7],["Check logistica",-5],["Prova generale",-2],["Check finale",-1],["Coordinamento spettacolo",0],["Recap foto / video",2]
@@ -99,7 +99,7 @@ function setSync(msg,type){$("syncStatus").className="status "+(type||"warn");$(
 function googleAuthorized(session){
   currentSession=session||{};
   email=String(currentSession.email||"").toLowerCase();
-  currentAccess=currentSession.admin?"Amministratore":String(currentSession.accessLevel||(currentSession.person&&currentSession.person.accessLevel)||"Docente");
+  currentAccess=currentSession.admin?"Amministratore":String(currentSession.accessLevel||(currentSession.person&&currentSession.person.accessLevel)||"Formatore");
   canEdit=currentAccess==="Amministratore"||currentAccess==="Staff";
   sessionStorage.setItem("artyouCalendarEmail",email);
   openApp();
