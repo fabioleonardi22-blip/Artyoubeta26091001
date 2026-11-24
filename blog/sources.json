@@ -82,5 +82,53 @@
     "url": "https://www.improv.org/school/",
     "type": "school",
     "region": "USA"
+  },
+  {
+    "name": "Magnet Theater New York – About",
+    "url": "https://magnettheater.com/about/",
+    "type": "school",
+    "region": "USA"
+  },
+  {
+    "name": "Upright Citizens Brigade – About e Training Center",
+    "url": "https://ucbcomedy.com/about/",
+    "type": "school",
+    "region": "USA"
+  },
+  {
+    "name": "Impro Theatre Los Angeles – About",
+    "url": "https://www.improtheatre.com/about-us",
+    "type": "school",
+    "region": "USA"
+  },
+  {
+    "name": "The Second City – Del Close",
+    "url": "https://www.secondcity.com/people/del-close",
+    "type": "person",
+    "region": "USA"
+  },
+  {
+    "name": "Magnet Theater – Armando Diaz e la fondazione",
+    "url": "https://magnettheater.com/about/",
+    "type": "person",
+    "region": "USA"
+  },
+  {
+    "name": "Impro Theatre – Keith Johnstone e Theatresports",
+    "url": "https://www.improtheatre.com/about-us",
+    "type": "person",
+    "region": "USA"
+  },
+  {
+    "name": "Upright Citizens Brigade – principi e formazione",
+    "url": "https://ucbcomedy.com/about/",
+    "type": "technique",
+    "region": "USA"
+  },
+  {
+    "name": "Impro Theatre – forme, stili e Theatresports",
+    "url": "https://www.improtheatre.com/about-us",
+    "type": "technique",
+    "region": "USA"
   }
 ]
