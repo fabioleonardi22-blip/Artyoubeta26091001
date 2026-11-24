@@ -101,7 +101,7 @@ export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, 
 // Esecuzione diretta: completa gli articoli senza foto
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 if (isMain) {
-  if (!process.env.UNSPLASH_ACCESS_KEY) { console.log("UNSPLASH_ACCESS_KEY mancante: nessuna foto aggiunta."); process.exit(0); }
+  if (!process.env.UNSPLASH_ACCESS_KEY) console.log("UNSPLASH_ACCESS_KEY mancante: provo Wikimedia Commons.");
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const dataPath = path.join(root, "blog", "articles.json");
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
