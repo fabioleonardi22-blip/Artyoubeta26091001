@@ -13,7 +13,7 @@ class Component extends DCLogic {
       "Improvvisazione": { color: "#1A6E99", dot: "#2CA8E0", tint: "#0F4A66" },
       "Teatro": { color: "#941880", dot: "#941880", tint: "#4A1040" },
       "ImproEnglish": { color: "#127A70", dot: "#28B4A8", tint: "#0E4A45" },
-      "Formazione docenti": { color: "#4F7A0A", dot: "#94C01C", tint: "#3D5410" },
+      "Formazione formatori": { color: "#4F7A0A", dot: "#94C01C", tint: "#3D5410" },
       "Stand-up": { color: "#C0145C", dot: "#E41870", tint: "#5A0F30" }
     };
     var all = [
@@ -27,8 +27,8 @@ class Component extends DCLogic {
       { name: "Alberto Bellandi", role: "Corsi Amatori · Movimento scenico", disc: ["Improvvisazione"] },
       { name: "Giulia Bornacin", role: "Corsi Amatori · Movimento scenico", disc: ["Improvvisazione"] },
       { name: "Livia Massimi", role: "Teatro di testo", disc: ["Teatro"] },
-      { name: "Andrea Cecili", role: "Affiancatori Formazione Docenti", disc: ["Formazione docenti"] },
-      { name: "Andrea Verteramo", role: "Affiancatori Formazione Docenti", disc: ["Formazione docenti"] },
+      { name: "Andrea Cecili", role: "Affiancatori Formazione Formatori", disc: ["Formazione formatori"] },
+      { name: "Andrea Verteramo", role: "Affiancatori Formazione Formatori", disc: ["Formazione formatori"] },
       { name: "Sandro Canori", role: "Stand-up comedy", disc: ["Stand-up"], ig: "https://www.instagram.com/sandro_canori/", handle: "@sandro_canori" },
       { name: "Antonio Micali", role: "Stand-up comedy", disc: ["Stand-up"], ig: "https://www.instagram.com/antomicanto/", handle: "@antomicanto" },
       { name: "Velia Lalli", role: "Stand-up comedy", disc: ["Stand-up"], ig: "https://www.instagram.com/velialalli/", handle: "@velialalli" }
