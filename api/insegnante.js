@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
     // Always load the teacher template from the current deployment.
     // Fetching artyouroma.it here can return the legacy/WordPress site and break the profile page.
     const templateResp = await fetch(origin + "/insegnante.html", { redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(8000) });
-    if (!templateResp.ok) throw new Error("Template insegnante non disponibile: HTTP " + templateResp.status);
+    if (!templateResp.ok) throw new Error("Template formatore non disponibile: HTTP " + templateResp.status);
     let html = await templateResp.text();
 
     const m = html.match(/var TEACH = (\[[\s\S]*?\]);\s*var META/);
@@ -33,10 +33,10 @@ module.exports = async function handler(req, res) {
     }
 
     const canonical = "https://artyouroma.it/insegnanti/" + encodeURIComponent(slug) + "/";
-    const title = teacher.name + " | Insegnante Artyou Roma";
+    const title = teacher.name + " | Formatore Artyou Roma";
     const description = (teacher.role
       ? teacher.name + " è " + teacher.role + " in Artyou Roma. Scopri profilo, formazione, corsi e attività."
-      : "Scopri il profilo di " + teacher.name + ", insegnante di Artyou Roma."
+      : "Scopri il profilo di " + teacher.name + ", formatore di Artyou Roma."
     ).slice(0, 160);
 
     html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escHtml(title) + "</title>");
@@ -59,7 +59,7 @@ module.exports = async function handler(req, res) {
       "@context": "https://schema.org",
       "@type": "Person",
       name: String(teacher.name || ""),
-      jobTitle: String(teacher.role || "Insegnante"),
+      jobTitle: String(teacher.role || "Formatore"),
       url: canonical,
       worksFor: {
         "@type": "Organization",
@@ -84,6 +84,6 @@ module.exports = async function handler(req, res) {
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=3600");
     res.status(200).send(html);
   } catch (err) {
-    res.status(500).send("Errore caricamento profilo insegnante");
+    res.status(500).send("Errore caricamento profilo formatore");
   }
 };
