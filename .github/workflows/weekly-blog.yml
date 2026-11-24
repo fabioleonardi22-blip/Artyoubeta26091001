@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - "scripts/generate-blog.mjs"
-      - "scripts/blog-editorial.mjs"
+      - "scripts/blog-editorial.mjs"\n      - "scripts/blog-images.mjs"\n      - "tests/blog-editorial.test.js"
       - "blog/sources.json"
       - ".github/workflows/weekly-blog.yml"
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
           node-version: "24"
       - name: Verifica selezione fonti e recupero duplicati
         run: node --test tests/blog-editorial.test.js
-      - name: Genera articolo con Gemini + fallback OpenRouter (con foto Unsplash)
+      - name: Genera articolo con Gemini + fallback OpenRouter (con immagini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
