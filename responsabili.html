@@ -239,7 +239,7 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
     </div>
     <div class="filters">
       <input id="search" placeholder="Cerca nome, ruolo, email…">
-      <select id="kindFilter"><option value="">Tutti</option><option>Formatore</option><option>Staff</option><option>Collaboratore</option></select>
+      <select id="kindFilter"><option value="">Tutti</option><option value="Docente">Formatore</option><option>Staff</option><option>Collaboratore</option></select>
       <select id="activeFilter"><option value="active">Solo attivi</option><option value="all">Tutti</option><option value="off">Non attivi</option></select>
     </div>
     <div id="status" class="status">Modalità test: finché il backend non viene attivato, le anagrafiche vengono salvate solo in questo browser.</div>
@@ -256,9 +256,9 @@ header strong{font-size:21px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actio
     <input id="personId" type="hidden">
     <div class="grid2">
       <label>Nome e cognome<input id="name" placeholder="Nome e cognome"></label>
-      <label>Tipo<select id="kind"><option>Formatore</option><option>Staff</option><option>Collaboratore</option></select></label>
+      <label>Tipo<select id="kind"><option value="Docente">Formatore</option><option>Staff</option><option>Collaboratore</option></select></label>
       <label>Ruolo<input id="role" placeholder="Es. Formatore improv, Grafica, Segreteria"></label>
-      <label>Livello di accesso<select id="accessLevel"><option>Amministratore</option><option>Staff</option><option selected>Formatore</option></select></label>
+      <label>Livello di accesso<select id="accessLevel"><option>Amministratore</option><option>Staff</option><option value="Docente" selected>Formatore</option></select></label>
       <label>Email Google autorizzata<input id="email" type="email" placeholder="nome@gmail.com"></label>
       <label>WhatsApp<input id="phone" placeholder="+39 ..."></label>
       <label>Stato<select id="active"><option value="true">Attivo</option><option value="false">Non attivo</option></select></label>
@@ -308,7 +308,7 @@ function load(){
 function selectedSkills(){return [].slice.call(document.querySelectorAll("#skills input:checked")).map(function(x){return x.value})}
 function openPerson(p){
   if(!isAdmin)return;
-  p=p||{};$("personId").value=p.id||"";$("name").value=p.name||"";$("kind").value=p.kind||"Formatore";$("role").value=p.role||"";$("accessLevel").value=p.accessLevel||"Formatore";$("email").value=p.email||"";$("phone").value=p.phone||"";$("active").value=p.active===false?"false":"true";$("emailOn").checked=p.emailOn!==false;$("whatsappOn").checked=!!p.whatsappOn;$("notes").value=p.notes||"";
+  p=p||{};$("personId").value=p.id||"";$("name").value=p.name||"";$("kind").value=p.kind||"Docente";$("role").value=p.role||"";$("accessLevel").value=p.accessLevel||"Docente";$("email").value=p.email||"";$("phone").value=p.phone||"";$("active").value=p.active===false?"false":"true";$("emailOn").checked=p.emailOn!==false;$("whatsappOn").checked=!!p.whatsappOn;$("notes").value=p.notes||"";
   document.querySelectorAll("#skills input").forEach(function(x){x.checked=(p.skills||[]).indexOf(x.value)!==-1});
   $("modalTitle").textContent=p.id?"Modifica anagrafica":"Nuova anagrafica";$("modalWrap").classList.add("open")
 }
@@ -339,7 +339,7 @@ function render(){
   list.forEach(function(p){
     var card=document.createElement("div");card.className="card"+(p.active===false?" off":"");
     var tags=(p.skills||[]).map(function(s){return '<span class="tag">'+esc(s)+'</span>'}).join("");
-    card.innerHTML='<h3>'+esc(p.name)+'</h3><div class="meta"><strong>'+esc(p.kind||"Formatore")+'</strong>'+(p.role?' · '+esc(p.role):'')+'<br>Accesso: <strong>'+esc(p.accessLevel||"Formatore")+'</strong><br>'+esc(p.email||"Email non inserita")+'<br>'+esc(p.phone||"WhatsApp non inserito")+'</div><div>'+tags+'</div>'+(isAdmin?'<div class="row"><button class="btn soft edit">Modifica</button><button class="btn soft del">Elimina</button></div>':'');
+    card.innerHTML='<h3>'+esc(p.name)+'</h3><div class="meta"><strong>'+esc(p.kind==="Docente"?"Formatore":(p.kind||"Formatore"))+'</strong>'+(p.role?' · '+esc(p.role):'')+'<br>Accesso: <strong>'+esc(p.accessLevel==="Docente"?"Formatore":(p.accessLevel||"Formatore"))+'</strong><br>'+esc(p.email||"Email non inserita")+'<br>'+esc(p.phone||"WhatsApp non inserito")+'</div><div>'+tags+'</div>'+(isAdmin?'<div class="row"><button class="btn soft edit">Modifica</button><button class="btn soft del">Elimina</button></div>':'');
     if(isAdmin){card.querySelector(".edit").onclick=function(){openPerson(p)};card.querySelector(".del").onclick=function(){remove(p)}}box.appendChild(card)
   })
 }
