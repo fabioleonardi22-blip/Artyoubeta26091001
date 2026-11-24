@@ -25,26 +25,77 @@ function scegli(results, seed) {
   return results[h % Math.min(results.length, 6)];
 }
 
-export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, seed = query } = {}) {
-  if (!key || !query) return null;
-  const url = "https://api.unsplash.com/search/photos?" + new URLSearchParams({
-    query, orientation: "landscape", per_page: "10", content_filter: "high"
+async function findWikimediaImage(query, seed) {
+  const url = "https://commons.wikimedia.org/w/api.php?" + new URLSearchParams({
+    action: "query",
+    generator: "search",
+    gsrsearch: "filetype:bitmap " + query,
+    gsrnamespace: "6",
+    gsrlimit: "12",
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "1600",
+    format: "json",
+    origin: "*"
   });
-  const r = await fetch(url, { headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" } });
-  if (!r.ok) { console.log("Unsplash:", r.status, await r.text()); return null; }
-  const data = await r.json();
-  const p = scegli(data.results || [], seed);
-  if (!p) { console.log("Unsplash: nessuna foto per", query); return null; }
-  // segnalazione di download richiesta dalle linee guida Unsplash
-  try { await fetch(p.links.download_location, { headers: { Authorization: `Client-ID ${key}` } }); } catch (e) {}
-  const base = p.urls.raw + (p.urls.raw.includes("?") ? "&" : "?");
+  const response = await fetch(url, {headers: {"User-Agent": "ArtyouBlogBot/1.0 (https://artyouroma.it; blog image attribution)"}});
+  if (!response.ok) throw new Error("Wikimedia Commons: " + response.status);
+  const data = await response.json();
+  const pages = Object.values(data.query?.pages || {}).filter(page => page.imageinfo?.[0]?.thumburl);
+  const p = scegli(pages, seed);
+  if (!p) return null;
+  const info = p.imageinfo[0];
+  const metadata = info.extmetadata || {};
+  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#0*39;/g, "'").replace(/&quot;/g, '"').replace(/\\s+/g, " ").trim();
+  const artist = strip(metadata.Artist?.value) || "Autore su Wikimedia Commons";
+  const pageUrl = info.descriptionurl || p.canonicalurl || "https://commons.wikimedia.org/";
   return {
-    image: base + "w=1600&q=75&fm=jpg&fit=crop&ar=16:9",
-    imageThumb: base + "w=720&q=70&fm=jpg&fit=crop&ar=16:9",
-    imageAlt: p.alt_description || p.description || "",
-    imageCredit: { name: p.user?.name || "Unsplash", url: `${p.user?.links?.html || "https://unsplash.com"}?${UTM}` },
-    imageSourceUrl: `https://unsplash.com/?${UTM}`
+    image: info.thumburl,
+    imageThumb: info.thumburl,
+    imageAlt: p.title?.replace(/^File:/, "").replace(/\\.[^.]+$/, "").replace(/_/g, " ") || query,
+    imageCredit: {name: artist, url: pageUrl},
+    imageSourceUrl: pageUrl
   };
+}
+
+export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, seed = query } = {}) {
+  if (!query) return null;
+  if (key) {
+    const url = "https://api.unsplash.com/search/photos?" + new URLSearchParams({
+      query, orientation: "landscape", per_page: "10", content_filter: "high"
+    });
+    try {
+      const r = await fetch(url, { headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" } });
+      if (r.ok) {
+        const data = await r.json();
+        const p = scegli(data.results || [], seed);
+        if (p) {
+          try { await fetch(p.links.download_location, { headers: { Authorization: `Client-ID ${key}` } }); } catch (e) {}
+          const base = p.urls.raw + (p.urls.raw.includes("?") ? "&" : "?");
+          return {
+            image: base + "w=1600&q=75&fm=jpg&fit=crop&ar=16:9",
+            imageThumb: base + "w=720&q=70&fm=jpg&fit=crop&ar=16:9",
+            imageAlt: p.alt_description || p.description || "",
+            imageCredit: { name: p.user?.name || "Unsplash", url: `${p.user?.links?.html || "https://unsplash.com"}?${UTM}` },
+            imageSourceUrl: `https://unsplash.com/?${UTM}`
+          };
+        }
+        console.log("Unsplash: nessuna foto per", query);
+      } else {
+        console.log("Unsplash non disponibile (" + r.status + "), provo Wikimedia Commons.");
+      }
+    } catch (e) {
+      console.log("Unsplash errore, provo Wikimedia Commons:", String(e));
+    }
+  } else {
+    console.log("UNSPLASH_ACCESS_KEY assente: uso Wikimedia Commons.");
+  }
+  try {
+    return await findWikimediaImage(query, seed);
+  } catch (e) {
+    console.log("Wikimedia Commons non disponibile:", String(e));
+    return null;
+  }
 }
 
 // Esecuzione diretta: completa gli articoli senza foto
