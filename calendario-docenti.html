@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Calendario Docenti | Artyou Roma</title>
+<title>Calendario Formatori | Artyou Roma</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -116,7 +116,7 @@ header{
 }
 
 
-/* Calendario Docenti allineato al Gestionale Eventi */
+/* Calendario Formatori allineato al Gestionale Eventi */
 :root{--ink:#13181D;--paper:#F5F7F9;--line:#DCE3E8;--orange:#F09000;--blue:#0B74E5;--green:#0FAF62;--muted:#68737D;--white:#fff;--red:#9E2942;--shadow:0 7px 22px rgba(18,26,34,.06)}
 html,body{background:var(--paper)!important;width:100%!important;max-width:none!important;box-shadow:none!important}
 body{margin:0!important}
@@ -476,14 +476,14 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
       <a class="nav-link" href="/rome-improv-festival/"><span class="nav-icon">✹</span>RIF</a>
       <a class="nav-link" href="/yep/"><span class="nav-icon">▧</span>YEP</a>
       <a class="nav-link" href="/un-vortice-di-emozioni/"><span class="nav-icon">◉</span>Vortice</a>
-      <a class="nav-link" href="/insegnanti/"><span class="nav-icon">●</span>Docenti</a>
+      <a class="nav-link" href="/insegnanti/"><span class="nav-icon">●</span>Formatori</a>
     </div>
   </aside>
   <div class="workspace">
 
 <section id="accessScreen" class="access">
   <h1>Area riservata Artyou</h1>
-  <p class="mini">Accedi con il tuo account Google. L'accesso viene consentito solo se la tua email è presente tra i docenti o collaboratori autorizzati e la scheda è attiva.</p>
+  <p class="mini">Accedi con il tuo account Google. L'accesso viene consentito solo se la tua email è presente tra i formatori o collaboratori autorizzati e la scheda è attiva.</p>
   <div id="googleLoginButton" style="display:flex;justify-content:center;margin:18px 0 8px"></div>
   <div id="loginStatus" class="status warn">Verifica accesso…</div>
 </section>
@@ -550,7 +550,7 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
       <label>Ora fine<input id="end" type="time" value="22:00"></label>
       <label>Sede / luogo<input id="venue" placeholder="Es. Teatro Antigone"></label>
       <label>Responsabile dall'Anagrafica<select id="teacher"><option value="">Da assegnare</option></select></label>
-      <label>Visibilità<select id="visibility"><option value="internal">Solo docenti</option><option value="public">Pubblicabile sul sito</option></select></label>
+      <label>Visibilità<select id="visibility"><option value="internal">Solo formatori</option><option value="public">Pubblicabile sul sito</option></select></label>
     </div>
     <label style="margin-top:13px">Note<textarea id="notes" placeholder="Informazioni interne, indicazioni, esigenze tecniche…"></textarea></label>
     <div id="meetingBox" class="meeting-box">
@@ -594,7 +594,7 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
           <option value="Campagna social e ADV|28">Campagna social e ADV · 4 settimane prima</option>
           <option value="Reminder lezioni di prova|14">Reminder lezioni di prova · 2 settimane prima</option>
           <option value="Verifica iscritti e capienze|7">Verifica iscritti e capienze · 1 settimana prima</option>
-          <option value="Messaggio finale ai docenti|3">Messaggio finale ai docenti · 3 giorni prima</option>
+          <option value="Messaggio finale ai formatori|3">Messaggio finale ai formatori · 3 giorni prima</option>
           <option value="Controllo aule e materiali|1">Controllo aule e materiali · 1 giorno prima</option>
           <option value="Follow-up nuovi iscritti|-3">Follow-up nuovi iscritti · 3 giorni dopo</option>
         </select></label>
@@ -608,13 +608,13 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
           <option value="Conferma venue e disponibilità sale|75|Produzione">Conferma venue e sale · 75 giorni prima</option>
           <option value="Definizione budget e quota partecipazione|70|Amministrazione">Budget e quota partecipazione · 70 giorni prima</option>
           <option value="Definizione programma e calendario attività|60|Programmazione">Programma e calendario · 60 giorni prima</option>
-          <option value="Conferma docenti, ospiti e staff|55|Direzione">Docenti, ospiti e staff · 55 giorni prima</option>
+          <option value="Conferma formatori, ospiti e staff|55|Direzione">Formatori, ospiti e staff · 55 giorni prima</option>
           <option value="Creazione pagina YEP sul sito|50|Comunicazione">Pagina YEP sul sito · 50 giorni prima</option>
           <option value="Apertura iscrizioni YEP|45|Iscrizioni">Apertura iscrizioni · 45 giorni prima</option>
           <option value="Produzione grafiche e locandine YEP|42|Comunicazione">Grafiche e locandine · 42 giorni prima</option>
           <option value="Lancio comunicazione social e newsletter|40|Comunicazione">Lancio social e newsletter · 40 giorni prima</option>
           <option value="Attivazione campagna ADV YEP|35|ADV">Campagna ADV · 35 giorni prima</option>
-          <option value="Raccolta foto e materiali docenti|30|Comunicazione">Foto e materiali docenti · 30 giorni prima</option>
+          <option value="Raccolta foto e materiali formatori|30|Comunicazione">Foto e materiali formatori · 30 giorni prima</option>
           <option value="Controllo iscritti e andamento vendite|21|Iscrizioni">Controllo iscritti · 21 giorni prima</option>
           <option value="Piano logistico e assegnazione sale|18|Logistica">Piano logistico e sale · 18 giorni prima</option>
           <option value="Definizione accoglienza e segreteria|14|Logistica">Accoglienza e segreteria · 14 giorni prima</option>
@@ -622,7 +622,7 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
           <option value="Chiusura iscrizioni e lista partecipanti|7|Iscrizioni">Chiusura iscrizioni · 7 giorni prima</option>
           <option value="Invio informazioni pratiche ai partecipanti|5|Comunicazione">Info pratiche partecipanti · 5 giorni prima</option>
           <option value="Conferma catering, materiali e forniture|4|Logistica">Catering, materiali e forniture · 4 giorni prima</option>
-          <option value="Brief operativo staff e docenti|2|Direzione">Brief staff e docenti · 2 giorni prima</option>
+          <option value="Brief operativo staff e formatori|2|Direzione">Brief staff e formatori · 2 giorni prima</option>
           <option value="Controllo finale spazi e materiali|1|Logistica">Controllo finale · 1 giorno prima</option>
           <option value="Pubblicazione stories e copertura live|0|Comunicazione">Copertura live · giorno evento</option>
           <option value="Raccolta foto e video dell'evento|-1|Comunicazione">Raccolta foto/video · 1 giorno dopo</option>
