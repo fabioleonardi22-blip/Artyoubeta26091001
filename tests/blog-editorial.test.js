@@ -15,7 +15,7 @@ test('Rejected duplicate subjects receive feedback and a fresh proposal is valid
 test('Repeated subjects remain blocked after the bounded attempts',async()=>{
  const {proposeUnique}=await import('../scripts/blog-editorial.mjs');let calls=0;
  await assert.rejects(proposeUnique({prompt:'Fonti',generate:async()=>{calls++;return {title:'Duplicato'};},validate:async()=>{throw Error('Articolo ripetuto: Duplicato');}}),/Articolo ripetuto/);
- assert.equal(calls,3);
+ assert.equal(calls,5);
 });
 test('Provider or verification failures do not bypass editorial validation',async()=>{
  const {proposeUnique}=await import('../scripts/blog-editorial.mjs');let calls=0;
