@@ -173,7 +173,7 @@ x-dc>div:first-of-type{width:100%!important;max-width:1200px!important;margin:0 
 
   #am-wa-float { width: 58px !important; height: 58px !important; right: 16px !important; bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
 
-  /* schede docenti (due per riga): testi e pulsanti a misura */
+  /* schede formatori (due per riga): testi e pulsanti a misura */
   .am-grid2 article:has(> a[aria-label^="Profilo di"]) > div { padding: 14px !important; gap: 8px !important; }
   .am-grid2 article:has(> a[aria-label^="Profilo di"]) > div > a:first-child { font-size: 18px !important; line-height: 1.2 !important; }
   .am-grid2 article:has(> a[aria-label^="Profilo di"]) > div > .am-wrap:first-of-type > span { font-size: 12px !important; padding: 4px 8px !important; }
@@ -380,7 +380,7 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <a href="/chi-siamo/" style="color: #E6EBEE; text-decoration: none; font-size: 16px; font-weight: 500;">Chi Siamo</a>
 <a href="/merchandising.html" style="color: #E6EBEE; text-decoration: none; font-size: 16px; font-weight: 500;">Merchandising</a>
 <a href="/la-finestra-sul-cortile/" style="color: #E6EBEE; text-decoration: none; font-size: 16px; font-weight: 500;">Blog</a>
-<a href="/insegnanti/" class="artyou-menu-extra" style="display: none; text-decoration: none;">I docenti</a>
+<a href="/insegnanti/" class="artyou-menu-extra" style="display: none; text-decoration: none;">I formatori</a>
 <a href="/#contatti" style="color: #E6EBEE; text-decoration: none; font-size: 16px; font-weight: 500;">Contatti</a>
 </nav>
 <div class="am-wrap" style="display: flex; gap: 12px; align-items: center;">
@@ -418,7 +418,7 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <span class="am-fs-tiny" style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #941880;">{{p.n}}</span>
 <span style="font-size: 13px; font-weight: 600; color: #3F474E;">{{p.time}}</span>
 <span style="font-family:'Bricolage Grotesque',Georgia,sans-serif;font-size:17px;font-weight:800;line-height:1.15;">{{p.title}}</span>
-<span style="font-size: 13px; line-height:1.35; color: #555D64;"><strong>Insegnante:</strong> {{p.teacher}}</span>
+<span style="font-size: 13px; line-height:1.35; color: #555D64;"><strong>Formatore:</strong> {{p.teacher}}</span>
 </span>
 </button>
 </sc-for>
@@ -670,7 +670,7 @@ class Component extends DCLogic {
           if(tw.children[0])tw.children[0].textContent=si===0?"PRIMO SPETTACOLO":"SECONDO SPETTACOLO";
           if(tw.children[1])tw.children[1].textContent=x.ora||"";
           if(tw.children[2])tw.children[2].textContent=show.title||"Titolo in aggiornamento";
-          if(tw.children[3])tw.children[3].textContent=show.teacher?("Insegnante: "+show.teacher):"Insegnante in aggiornamento";
+          if(tw.children[3])tw.children[3].textContent=show.teacher?("Formatore: "+show.teacher):"Formatore in aggiornamento";
         }
         var poster=b.querySelector(".am-vortice-poster");
         if(poster){
@@ -725,7 +725,7 @@ class Component extends DCLogic {
       var b=shBtns[i];if(!b)return;
       var s=b.children;
       if(s[0])s[0].textContent=show.title||"Titolo in aggiornamento";
-      if(s[1])s[1].textContent=show.teacher?("Insegnante: "+show.teacher):"";
+      if(s[1])s[1].textContent=show.teacher?("Formatore: "+show.teacher):"";
       if(s[2])s[2].textContent="Scelta statistica";
       b.dataset.statShow=String(i+1);
       b.onclick=function(){
