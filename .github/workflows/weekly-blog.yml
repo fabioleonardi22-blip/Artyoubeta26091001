@@ -4,7 +4,9 @@ on:
     branches: [main]
     paths:
       - "scripts/generate-blog.mjs"
-      - "scripts/blog-editorial.mjs"\n      - "scripts/blog-images.mjs"\n      - "tests/blog-editorial.test.js"
+      - "scripts/blog-editorial.mjs"
+      - "scripts/blog-images.mjs"
+      - "tests/blog-editorial.test.js"
       - "blog/sources.json"
       - ".github/workflows/weekly-blog.yml"
   workflow_dispatch:
