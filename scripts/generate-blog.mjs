@@ -81,7 +81,7 @@ async function callGemini(prompt,{json=true}={}){
         body:JSON.stringify({
           contents:[{role:"user",parts:[{text:prompt}]}],
           generationConfig:{
-            temperature:0.4,
+            temperature:0.65,
             ...(json?{responseMimeType:"application/json"}:{})
           }
         }),
@@ -263,7 +263,7 @@ if(category!=="Festival Radar"){
   for(const s of sourcesForCategory(sourceList,category)){
     try{docs.push({source:s,text:await fetchText(s.url)});}catch(e){console.log(String(e));}
   }
-  if(docs.length<2) throw new Error("Fonti ufficiali insufficienti per generare in sicurezza.");
+  if(docs.length<2) throw new Error("Fonti ufficiali insufficienti per generare in sicurezza.");\n  console.log("Fonti editoriali caricate per "+category+": "+docs.length);
 }
 
 const sourceBundle=docs.map((d,i)=>`FONTE ${i+1}: ${d.source.name}\nURL: ${d.source.url}\nTESTO: ${d.text}`).join("\n\n");
@@ -280,7 +280,7 @@ REGOLE:
 - Non inventare festival, date, biografie, ruoli, citazioni o eventi.
 - ${istruzioniRubrica}
 - Tono curioso, giornalistico, concreto, niente stile promozionale AI.
-- Evita argomenti già usati: ${JSON.stringify(previous)}.
+- Evita argomenti, persone, istituzioni e tagli già usati: ${JSON.stringify(previous)}.\n- Preferisci fonti e soggetti non ancora presenti nell’archivio; non concentrare più articoli sulla stessa figura o teatro.\n- Prima di scrivere individua un fatto specifico e verificabile nelle fonti che non sia già stato raccontato.
 - Niente claim non supportati.
 - Inserisci nel JSON solo fonti effettivamente usate, con l'URL esatto.
 
@@ -335,7 +335,7 @@ Rispondi SOLO JSON: {"duplicate":true oppure false,"matched_slug":"slug dell'art
 }
 
 }
-const a=await proposeUnique({prompt,generate:chiediAI,validate:validateArticle});
+const a=await proposeUnique({prompt,generate:chiediAI,validate:validateArticle,attempts:5});
 
 const allowed=new Set(docs.map(d=>d.source.url));
 a.sources=a.sources.filter(x=>allowed.has(x.url));
