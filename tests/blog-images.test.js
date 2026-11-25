@@ -40,7 +40,7 @@ test("ogni pagina articolo pubblica la stessa copertina nell'HTML, in Open Graph
     const escapedImage = article.image.replace(/&/g, "&amp;");
     assert.ok(html.includes('src="' + escapedImage + '"'), article.slug + ": copertina non incorporata nell'HTML");
     assert.ok(html.includes('<meta property="og:image" content="' + escapedImage + '">'), article.slug + ": og:image non aggiornato");
-    const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(match, article.slug + ": JSON-LD assente");
     assert.equal(JSON.parse(match[1]).image, article.image, article.slug + ": BlogPosting.image non coerente");
   }
