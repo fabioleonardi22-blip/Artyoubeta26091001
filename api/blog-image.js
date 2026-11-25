@@ -22,13 +22,14 @@ module.exports = async function handler(req, res) {
   } else return res.status(404).end();
   try {
     const upstream = await fetch(source, {
-      signal: AbortSignal.timeout(12000), redirect: "follow",
+      signal: AbortSignal.timeout(12000), redirect: "error",
       headers: { "Accept": "image/avif,image/webp,image/*,*/*;q=0.8" }
     });
     if (!upstream.ok || !String(upstream.headers.get("content-type")).startsWith("image/")) throw new Error("Image unavailable");
     const bytes = Buffer.from(await upstream.arrayBuffer());
     if (bytes.length > 8000000) throw new Error("Image too large");
-    res.setHeader("Content-Type", "image/jpeg");
+    const contentType = String(upstream.headers.get("content-type") || "image/jpeg").split(";")[0];
+    res.setHeader("Content-Type", contentType);
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
     res.setHeader("X-Content-Type-Options", "nosniff");
     return res.status(200).send(req.method === "HEAD" ? undefined : bytes);
