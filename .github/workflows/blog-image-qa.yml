@@ -6,6 +6,8 @@ on:
     paths:
       - "blog/articles.json"
       - "blog/blog.js"
+      - "api/blog-image.js"
+      - "index.html"
       - "scripts/blog-images.mjs"
       - "scripts/blog-template.mjs"
       - "tests/blog-images.test.js"
