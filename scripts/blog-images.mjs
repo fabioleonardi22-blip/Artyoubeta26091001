@@ -19,10 +19,10 @@ export const QUERY_RUBRICA = {
   "Dentro l'improv": "theatre rehearsal actors"
 };
 
-const STOPWORDS = new Set(["the","and","for","with","from","into","about","stage","photo","image","show","event","festival"]);
+const STOPWORDS = new Set(["the","and","for","with","from","into","about","photo","image","of","to","in","on","at"]);
 function parole(value) {
-  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\\s+/)
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/)
     .filter(word => word.length > 2 && !STOPWORDS.has(word));
 }
 function scegli(results, seed, query, describe) {
