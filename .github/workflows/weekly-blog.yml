@@ -1,14 +1,5 @@
 name: Weekly blog - La finestra sul cortile
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/generate-blog.mjs"
-      - "scripts/blog-editorial.mjs"
-      - "scripts/blog-images.mjs"
-      - "tests/blog-editorial.test.js"
-      - "blog/sources.json"
-      - ".github/workflows/weekly-blog.yml"
   workflow_dispatch:
     inputs:
       rubrica:
@@ -43,8 +34,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Verifica selezione fonti e recupero duplicati
-        run: node --test tests/blog-editorial.test.js
+      - name: Verifica selezione fonti, copertine e duplicati
+        run: node --test tests/blog-editorial.test.js tests/blog-images.test.js
       - name: Genera articolo con Gemini + fallback OpenRouter (con immagini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -59,12 +50,6 @@ jobs:
             [ $i -lt 3 ] && sleep 300
           done
           exit 1
-      - name: Foto per gli articoli che non ce l'hanno
-        if: always()
-        continue-on-error: true
-        env:
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-        run: node scripts/blog-images.mjs
       - name: Commit se ci sono novità
         if: always()
         run: |
