@@ -97,7 +97,7 @@ export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, 
             imageThumb: base + "w=720&q=70&fm=jpg&fit=crop&ar=16:9",
             imageAlt: p.alt_description || p.description || "",
             imageCredit: { name: p.user?.name || "Unsplash", url: `${p.user?.links?.html || "https://unsplash.com"}?${UTM}` },
-            imageSourceUrl: `https://unsplash.com/photos/${p.slug || ""}`.replace(/\\/$/, "") || `https://unsplash.com/?${UTM}`,
+            imageSourceUrl: `${p.links?.html || "https://unsplash.com"}?${UTM}`,
             imageLicense: "Unsplash License"
           };
         }
