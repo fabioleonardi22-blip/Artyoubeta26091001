@@ -110,9 +110,18 @@ if(more){
   load().then(function(d){
     var cur=more.dataset.current,me=d.articles.filter(function(a){return a.slug===cur})[0],cv=document.getElementById("cover");
     if(me&&cv){
-      var mi=imageFor(me,false);
-      cv.innerHTML='<img src="'+esc(mi)+'" alt="'+esc(me.imageAlt||me.title)+'" width="1600" height="900">'+(me.imageCredit?'<figcaption>Foto di <a href="'+esc(me.imageCredit.url)+'" target="_blank" rel="noopener">'+esc(me.imageCredit.name)+'</a> su <a href="'+esc(me.imageSourceUrl||"https://unsplash.com/")+'" target="_blank" rel="noopener">Unsplash</a></figcaption>':'');
+      var mi=imageFor(me,false),source=me.imageSourceUrl||(me.imageCredit&&me.imageCredit.url)||"",sourceName="";
+      try{sourceName=new URL(source,location.href).hostname.replace(/^www\\./,"");}catch(e){}
+      var license=me.imageLicense?" · Licenza: "+esc(me.imageLicense):"";
+      var caption=me.imageCredit?'<figcaption>Foto di <a href="'+esc(me.imageCredit.url)+'" target="_blank" rel="noopener noreferrer">'+esc(me.imageCredit.name)+'</a>'+(source?' · Fonte: <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceName||"pagina originale")+'</a>':"")+license+'</figcaption>':"";
+      cv.innerHTML='<img src="'+esc(mi)+'" alt="'+esc(me.imageAlt||me.title)+'" width="1600" height="900" loading="eager" fetchpriority="high">'+caption;
       cv.hidden=false;cv.dataset.ready="1";
+      var og=document.querySelector('meta[property="og:image"]');
+      if(!og){og=document.createElement("meta");og.setAttribute("property","og:image");document.head.appendChild(og);}
+      og.setAttribute("content",mi);
+      var tw=document.querySelector('meta[name="twitter:image"]');
+      if(!tw){tw=document.createElement("meta");tw.setAttribute("name","twitter:image");document.head.appendChild(tw);}
+      tw.setAttribute("content",mi);
     }
     checkCover();
     var list=d.articles.filter(function(a){return a.slug!==cur}).slice(0,3);
