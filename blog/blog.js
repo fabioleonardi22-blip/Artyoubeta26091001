@@ -8,9 +8,6 @@ var CAT={"Improv around the world":"world","Festival Radar":"radar","Impro Peopl
 function normalizeImages(list){return (list||[]).map(function(a){return Object.assign({},a);});}
 function imageFor(a,thumb){return (thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";}
 
-// Load public images directly: the optional serverless proxy must not be a
-// single point of failure for the news feed.
-function imageFor(a,thumb){return (thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";}
 
 /* Recover failed remote photos without leaving an empty cover. */
 function recoverImage(img){
