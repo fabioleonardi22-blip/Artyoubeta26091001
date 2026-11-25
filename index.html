@@ -2014,8 +2014,7 @@ class Component extends DCLogic {
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]})}
   function homeBlogImage(a){
     var src=a.imageThumb||a.image||"";
-    var match=/^https:\/\/images\.unsplash\.com\/(photo-[^?\/]+)/.exec(src);
-    return match?"/api/blog-image?photo="+encodeURIComponent(match[1])+"&size=thumb":src;
+    return /^https:\/\//i.test(src)?"/api/blog-image?src="+encodeURIComponent(src)+"&size=thumb":src;
   }
   // Recover failed image-proxy requests before falling back to a local asset.
   document.addEventListener("error",function(e){
