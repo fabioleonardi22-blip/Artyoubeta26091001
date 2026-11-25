@@ -8,7 +8,16 @@
       "date": "2026-11-23",
       "excerpt": "Tre festival internazionali di improvvisazione tra Canada e Regno Unito: The Heat a Vancouver, Oxford Improv Festival ed Edinburgh International Improv Festival.",
       "url": "/la-finestra-sul-cortile/festival-radar-vancouver-oxford-edimburgo-gennaio-febbraio-2027/",
-      "imageQuery": "improv comedy festival stage"
+      "imageQuery": "improv comedy festival stage",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Improv_Comedy_Performance_at_Mettlesome_Theater.jpg/1920px-Improv_Comedy_Performance_at_Mettlesome_Theater.jpg",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Improv_Comedy_Performance_at_Mettlesome_Theater.jpg/1920px-Improv_Comedy_Performance_at_Mettlesome_Theater.jpg",
+      "imageAlt": "Due performer in una scena di improvvisazione al Mettlesome Theater",
+      "imageCredit": {
+        "name": "DNVaudit",
+        "url": "https://commons.wikimedia.org/wiki/File:Improv_Comedy_Performance_at_Mettlesome_Theater.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Improv_Comedy_Performance_at_Mettlesome_Theater.jpg",
+      "imageLicense": "CC BY 4.0"
     },
     {
       "slug": "the-second-city-il-laboratorio-dellimprovvisazione-a-chicago",
@@ -17,7 +26,16 @@
       "date": "2026-11-17",
       "excerpt": "The Second City a Chicago: oltre sessant’anni di improv, training e corporate. Un laboratorio che unisce scena, formazione e leadership.",
       "url": "/la-finestra-sul-cortile/the-second-city-il-laboratorio-dellimprovvisazione-a-chicago/",
-      "imageQuery": "comedy improv stage"
+      "imageQuery": "comedy improv stage",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/The_Second_City%2C_Main_Stage.jpg/1920px-The_Second_City%2C_Main_Stage.jpg",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/The_Second_City%2C_Main_Stage.jpg/1920px-The_Second_City%2C_Main_Stage.jpg",
+      "imageAlt": "La sala del Main Stage di The Second City a Chicago",
+      "imageCredit": {
+        "name": "Spatms",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Second_City,_Main_Stage.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:The_Second_City,_Main_Stage.jpg",
+      "imageLicense": "CC BY-SA 4.0"
     },
     {
       "slug": "festival-radar-francia-stati-uniti-australia",
@@ -26,7 +44,16 @@
       "date": "2026-11-16",
       "excerpt": "Scopriamo i prossimi festival internazionali di improvvisazione tra Tolosa, Filadelfia e Canberra nel calendario globale.",
       "url": "/la-finestra-sul-cortile/festival-radar-francia-stati-uniti-australia/",
-      "imageQuery": "improv comedy stage"
+      "imageQuery": "improv comedy stage",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Improvisationsteater.jpg/1920px-Improvisationsteater.jpg",
+      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Improvisationsteater.jpg/1920px-Improvisationsteater.jpg",
+      "imageAlt": "Attori impegnati in una scena di teatro d'improvvisazione",
+      "imageCredit": {
+        "name": "Frankie Fouganthin",
+        "url": "https://commons.wikimedia.org/wiki/File:Improvisationsteater.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Improvisationsteater.jpg",
+      "imageLicense": "CC BY-SA 3.0"
     },
     {
       "slug": "quando-la-scena-finisce-regola-spolin-problema",
@@ -36,14 +63,14 @@
       "excerpt": "Scopriamo quando si conclude davvero un esercizio di improvvisazione teatrale secondo il metodo di Viola Spolin e il concetto di risoluzione.",
       "url": "/la-finestra-sul-cortile/quando-la-scena-finisce-regola-spolin-problema/",
       "imageQuery": "actors on theater stage rehearsal",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Theatrical_and_circus_life%3B_%281893%29_%2814579736797%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Theatrical_and_circus_life%3B_%281893%29_%2814579736797%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "imageAlt": "Theatrical and circus life; (1893) (14579736797).jpg",
+      "image": "https://images.squarespace-cdn.com/content/v1/563232e8e4b03329c8b30e02/1446952938454-9WHYX1XA7TEGMUAXWBYH/LINKS_CENTER.jpg?format=1500w",
+      "imageThumb": "https://images.squarespace-cdn.com/content/v1/563232e8e4b03329c8b30e02/1446952938454-9WHYX1XA7TEGMUAXWBYH/LINKS_CENTER.jpg?format=750w",
+      "imageAlt": "Viola Spolin guida un esercizio teatrale con un gruppo di partecipanti",
       "imageCredit": {
-        "name": "Internet Archive Book Images",
-        "url": "https://commons.wikimedia.org/wiki/File:Theatrical_and_circus_life;_(1893)_(14579736797).jpg"
+        "name": "Sills/Spolin Theater Works",
+        "url": "https://www.violaspolin.org/resources"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Theatrical_and_circus_life;_(1893)_(14579736797).jpg"
+      "imageSourceUrl": "https://www.violaspolin.org/resources"
     },
     {
       "slug": "aretha-sills-e-la-trasmissione-dei-giochi-teatrali",
@@ -53,14 +80,14 @@
       "excerpt": "Approfondiamo il lavoro di Aretha Sills, nipote di Viola Spolin, che porta avanti la tradizione dei giochi teatrali tra laboratori dal vivo e online.",
       "url": "/la-finestra-sul-cortile/aretha-sills-e-la-trasmissione-dei-giochi-teatrali/",
       "imageQuery": "acting workshop rehearsal",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Acting_workshop_and_rehearsal_in_India_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Acting_workshop_and_rehearsal_in_India_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "imageAlt": "Acting workshop and rehearsal in India (2).jpg",
+      "image": "https://images.squarespace-cdn.com/content/v1/563232e8e4b03329c8b30e02/3d8b0c29-0fc3-4b5e-ab4e-08c6fa997c61/Aretha%2BSills.png",
+      "imageThumb": "https://images.squarespace-cdn.com/content/v1/563232e8e4b03329c8b30e02/3d8b0c29-0fc3-4b5e-ab4e-08c6fa997c61/Aretha%2BSills.png",
+      "imageAlt": "Aretha Sills durante un workshop per educatori a Stoccolma nel 2017",
       "imageCredit": {
-        "name": "Salesforce Srcpa",
-        "url": "https://commons.wikimedia.org/wiki/File:Acting_workshop_and_rehearsal_in_India_(2).jpg"
+        "name": "Vega Ebbersten",
+        "url": "https://www.violaspolin.org/about"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Acting_workshop_and_rehearsal_in_India_(2).jpg"
+      "imageSourceUrl": "https://www.violaspolin.org/about"
     },
     {
       "slug": "festival-radar-cracovia-st-louis-greenville",
@@ -86,7 +113,15 @@
       "date": "2026-11-05",
       "excerpt": "Dal 2011 porta spettacoli, corsi e formazione aziendale a Barcellona: una realtà che unisce comicità, crescita personale e team building.",
       "url": "/la-finestra-sul-cortile/barcelona-improv-group-undici-anni-teatro-non-scritto/",
-      "imageQuery": "Barcelona theater improv comedy"
+      "imageQuery": "Barcelona theater improv comedy",
+      "image": "https://images.squarespace-cdn.com/content/v1/62971853214afa278ea454ab/de60d08f-d4ce-4f8b-9137-de0c99a3684b/51292485360_3a9275ed97_o.jpg?format=1500w",
+      "imageThumb": "https://images.squarespace-cdn.com/content/v1/62971853214afa278ea454ab/de60d08f-d4ce-4f8b-9137-de0c99a3684b/51292485360_3a9275ed97_o.jpg?format=750w",
+      "imageAlt": "Una compagnia della Barcelona Improv Group durante uno spettacolo dal vivo",
+      "imageCredit": {
+        "name": "Barcelona Improv Group",
+        "url": "https://www.barcelonaimprovgroup.com/shows/"
+      },
+      "imageSourceUrl": "https://www.barcelonaimprovgroup.com/shows/"
     },
     {
       "slug": "glossario-sidecoaching-parole-azione-spontaneita",
@@ -112,7 +147,16 @@
       "date": "2026-11-02",
       "excerpt": "Scopriamo i festival internazionali di improvvisazione in arrivo a novembre 2026 tra Birmingham, Bellingham e Bielefeld.",
       "url": "/la-finestra-sul-cortile/festival-radar-appuntamenti-internazionali-novembre/",
-      "imageQuery": "improv comedy stage"
+      "imageQuery": "improv comedy stage",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Comedy_Improv_Performance_at_Mettlesome_Theater.jpg/1920px-Comedy_Improv_Performance_at_Mettlesome_Theater.jpg",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Comedy_Improv_Performance_at_Mettlesome_Theater.jpg/1920px-Comedy_Improv_Performance_at_Mettlesome_Theater.jpg",
+      "imageAlt": "Una scena corale di improvvisazione al Mettlesome Theater",
+      "imageCredit": {
+        "name": "DNVaudit",
+        "url": "https://commons.wikimedia.org/wiki/File:Comedy_Improv_Performance_at_Mettlesome_Theater.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Comedy_Improv_Performance_at_Mettlesome_Theater.jpg",
+      "imageLicense": "CC BY 4.0"
     },
     {
       "slug": "neva-boyd-e-le-radici-dei-giochi-teatrali",
@@ -121,7 +165,16 @@
       "date": "2026-10-29",
       "excerpt": "Scopriamo Neva Boyd, pioniera che negli anni '20 a Chicago ha introdotto giochi e drammaturgia come strumenti di espressione creativa.",
       "url": "/la-finestra-sul-cortile/neva-boyd-e-le-radici-dei-giochi-teatrali/",
-      "imageQuery": "vintage theater stage dramatic lighting"
+      "imageQuery": "vintage theater stage dramatic lighting",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Neva_Boyd_med_kollegor_1942.png",
+      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/9/96/Neva_Boyd_med_kollegor_1942.png",
+      "imageAlt": "Neva Boyd insieme allo staff della National Cooperative Recreation School nel 1942",
+      "imageCredit": {
+        "name": "Ellen Linson",
+        "url": "https://commons.wikimedia.org/wiki/File:Neva_Boyd_med_kollegor_1942.png"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Neva_Boyd_med_kollegor_1942.png",
+      "imageLicense": "CC BY-SA 2.5"
     },
     {
       "slug": "festival-radar-novembre-austin-sydney",
@@ -130,7 +183,16 @@
       "date": "2026-10-26",
       "excerpt": "Scopriamo i festival internazionali di improvvisazione in arrivo a novembre 2026: Out of Bounds Comedy Festival ad Austin e ITS Comedy Festival a Sydney.",
       "url": "/la-finestra-sul-cortile/festival-radar-novembre-austin-sydney/",
-      "imageQuery": "improv comedy stage festival"
+      "imageQuery": "improv comedy stage festival",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Xavi_Daura_en_el_festival_de_comedia_de_la_llama_Fest_de_2022_en_Barcelona.jpg/1920px-Xavi_Daura_en_el_festival_de_comedia_de_la_llama_Fest_de_2022_en_Barcelona.jpg",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Xavi_Daura_en_el_festival_de_comedia_de_la_llama_Fest_de_2022_en_Barcelona.jpg/1920px-Xavi_Daura_en_el_festival_de_comedia_de_la_llama_Fest_de_2022_en_Barcelona.jpg",
+      "imageAlt": "Il comico Xavi Daura durante La Llama Fest 2022 a Barcellona",
+      "imageCredit": {
+        "name": "La Llama Store",
+        "url": "https://commons.wikimedia.org/wiki/File:Xavi_Daura_en_el_festival_de_comedia_de_la_llama_Fest_de_2022_en_Barcelona.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Xavi_Daura_en_el_festival_de_comedia_de_la_llama_Fest_de_2022_en_Barcelona.jpg",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "slug": "the-free-association-londra-southwark",
@@ -140,14 +202,14 @@
       "excerpt": "Fondata nel 2014 a Southwark, The Free Association è un punto di riferimento a Londra tra percorsi didattici progressivi, spettacoli settimanali e comicità non scritta.",
       "url": "/la-finestra-sul-cortile/the-free-association-londra-southwark/",
       "imageQuery": "london theatre stage",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Waterloo_the_old_vic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Waterloo_the_old_vic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "imageAlt": "Waterloo the old vic 1.jpg",
+      "image": "https://theartsdesk.com/sites/default/files/styles/840_wide/public/mastimages/FreeAssocJohn%20Stead.jpg?itok=dP48EnHi",
+      "imageThumb": "https://theartsdesk.com/sites/default/files/styles/840_wide/public/mastimages/FreeAssocJohn%20Stead.jpg?itok=dP48EnHi",
+      "imageAlt": "Gli improvvisatori della Free Association durante la serata di apertura della loro sede londinese",
       "imageCredit": {
-        "name": "Autore su Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Waterloo_the_old_vic_1.jpg"
+        "name": "John Stead / The Arts Desk",
+        "url": "https://theartsdesk.com/comedy/free-association-launch-review-strong-start-improv-company"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Waterloo_the_old_vic_1.jpg"
+      "imageSourceUrl": "https://theartsdesk.com/comedy/free-association-launch-review-strong-start-improv-company"
     },
     {
       "slug": "io-theater-chicago-longform-harold",
@@ -157,14 +219,14 @@
       "excerpt": "Dalle origini nel 1981 alla codifica dell'Harold: come l'iO Theater di Chicago ha trasformato i giochi teatrali in un metodo strutturato di improvvisazione longform.",
       "url": "/la-finestra-sul-cortile/io-theater-chicago-longform-harold/",
       "imageQuery": "chicago theater stage",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/The_Coup_%40_Mayne_Stage%2C_Chicago_11_30_2012_%288262295501%29.jpg/1920px-The_Coup_%40_Mayne_Stage%2C_Chicago_11_30_2012_%288262295501%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/The_Coup_%40_Mayne_Stage%2C_Chicago_11_30_2012_%288262295501%29.jpg/1920px-The_Coup_%40_Mayne_Stage%2C_Chicago_11_30_2012_%288262295501%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageAlt": "The Coup @ Mayne Stage, Chicago 11 30 2012 (8262295501).jpg",
+      "image": "https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2024/07/Meadows-Walsh-Canale-Morris-Photog_-Carter-Wright-1.jpg?fit=1600%2C1068&ssl=1",
+      "imageThumb": "https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2024/07/Meadows-Walsh-Canale-Morris-Photog_-Carter-Wright-1.jpg?fit=800%2C534&ssl=1",
+      "imageAlt": "Una scena di improvvisazione durante iO Fest a Chicago",
       "imageCredit": {
-        "name": "swimfinfan  from Chicago",
-        "url": "https://commons.wikimedia.org/wiki/File:The_Coup_@_Mayne_Stage,_Chicago_11_30_2012_(8262295501).jpg"
+        "name": "Carter Wright / Block Club Chicago",
+        "url": "https://blockclubchicago.org/2024/07/24/io-fest-chicagos-largest-improv-festival-kicks-off-thursday-with-star-studded-lineup/"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:The_Coup_@_Mayne_Stage,_Chicago_11_30_2012_(8262295501).jpg"
+      "imageSourceUrl": "https://blockclubchicago.org/2024/07/24/io-fest-chicagos-largest-improv-festival-kicks-off-thursday-with-star-studded-lineup/"
     },
     {
       "slug": "paul-sills-regia-second-city",
@@ -174,14 +236,14 @@
       "excerpt": "Regista fondatore di The Second City a Chicago e di Story Theater, Paul Sills ha curato la storica terza edizione del manuale Improvisation for the Theater.",
       "url": "/la-finestra-sul-cortile/paul-sills-regia-second-city/",
       "imageQuery": "theater rehearsal stage",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Theater_Bielefeld_Probeb%C3%BChne.jpg/1920px-Theater_Bielefeld_Probeb%C3%BChne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Theater_Bielefeld_Probeb%C3%BChne.jpg/1920px-Theater_Bielefeld_Probeb%C3%BChne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageAlt": "Theater Bielefeld Probebühne.jpg",
+      "image": "https://thecore.uchicago.edu/Winter2015/images/talking-to-your-parents-about-improv_spotA.png",
+      "imageThumb": "https://thecore.uchicago.edu/Winter2015/images/talking-to-your-parents-about-improv_spotA.png",
+      "imageAlt": "Paul Sills guida una prova teatrale con un gruppo di attori",
       "imageCredit": {
-        "name": "Photo: Andreas Praefcke",
-        "url": "https://commons.wikimedia.org/wiki/File:Theater_Bielefeld_Probeb%C3%BChne.jpg"
+        "name": "The Core / University of Chicago",
+        "url": "https://thecore.uchicago.edu/Winter2015/features/talking-improv.shtml"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Theater_Bielefeld_Probeb%C3%BChne.jpg"
+      "imageSourceUrl": "https://thecore.uchicago.edu/Winter2015/features/talking-improv.shtml"
     },
     {
       "slug": "bats-improv-san-francisco-scuola-della-baia",
@@ -191,14 +253,14 @@
       "excerpt": "Fondata nel 1986 al Fort Mason Center di San Francisco, BATS Improv porta avanti la tradizione dell'improvvisazione teatrale nella Bay Area con un percorso in sei livelli.",
       "url": "/la-finestra-sul-cortile/bats-improv-san-francisco-scuola-della-baia/",
       "imageQuery": "san francisco theatre stage",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Stage_performers_appearing_in_San_Francisco%2C_1898._Nellie_McHenry%2C_La_Petite_Lund%2C_Venie_Castro%2C_Louise_Allen%2C_Willie_Collier%2C_Chiquita.png/1920px-Stage_performers_appearing_in_San_Francisco%2C_1898._Nellie_McHenry%2C_La_Petite_Lund%2C_Venie_Castro%2C_Louise_Allen%2C_Willie_Collier%2C_Chiquita.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Stage_performers_appearing_in_San_Francisco%2C_1898._Nellie_McHenry%2C_La_Petite_Lund%2C_Venie_Castro%2C_Louise_Allen%2C_Willie_Collier%2C_Chiquita.png/1920px-Stage_performers_appearing_in_San_Francisco%2C_1898._Nellie_McHenry%2C_La_Petite_Lund%2C_Venie_Castro%2C_Louise_Allen%2C_Willie_Collier%2C_Chiquita.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageAlt": "Stage performers appearing in San Francisco, 1898. Nellie McHenry, La Petite Lund, Venie Castro, Louise Allen, Willie Collier, Chiquita.png",
+      "image": "https://img.hoodline.com/uploads/story/image/20172/BATS.jpg",
+      "imageThumb": "https://img.hoodline.com/uploads/story/image/20172/BATS.jpg",
+      "imageAlt": "Gli interpreti di BATS Improv in una scena di improvvisazione con accompagnamento musicale",
       "imageCredit": {
-        "name": "M. Kelly? (signature at left)",
-        "url": "https://commons.wikimedia.org/wiki/File:Stage_performers_appearing_in_San_Francisco,_1898._Nellie_McHenry,_La_Petite_Lund,_Venie_Castro,_Louise_Allen,_Willie_Collier,_Chiquita.png"
+        "name": "Hoodline",
+        "url": "https://hoodline.com/2016/05/fort-mason-s-bats-improv-pushes-limits-of-theater-without-scripts-sets/"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Stage_performers_appearing_in_San_Francisco,_1898._Nellie_McHenry,_La_Petite_Lund,_Venie_Castro,_Louise_Allen,_Willie_Collier,_Chiquita.png"
+      "imageSourceUrl": "https://hoodline.com/2016/05/fort-mason-s-bats-improv-pushes-limits-of-theater-without-scripts-sets/"
     },
     {
       "slug": "viola-spolin-imparare-teatro-giocando",
