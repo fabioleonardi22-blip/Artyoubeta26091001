@@ -111,7 +111,7 @@ export function coverHtml({ image, imageAlt, imageCredit, imageSourceUrl, imageL
   if (!image) return `<figure class="cover" id="cover" hidden></figure>`;
   const source = imageSourceUrl || imageCredit?.url || "";
   let sourceName = "";
-  try { sourceName = new URL(source).hostname.replace(/^www\\./, ""); } catch {}
+  try { sourceName = new URL(source).hostname.replace(/^www\./, ""); } catch {}
   const license = imageLicense ? ` · Licenza: ${safe(imageLicense)}` : "";
   const credit = imageCredit ? `<figcaption>Foto di <a href="${safe(imageCredit.url)}" target="_blank" rel="noopener noreferrer">${safe(imageCredit.name)}</a>${source ? ` · Fonte: <a href="${safe(source)}" target="_blank" rel="noopener noreferrer">${safe(sourceName || "pagina originale")}</a>` : ""}${license}</figcaption>` : "";
   return `<figure class="cover" id="cover" data-ready="1"><img src="${safe(image)}" alt="${safe(imageAlt || title)}" width="1600" height="900" loading="eager" fetchpriority="high">${credit}</figure>`;
