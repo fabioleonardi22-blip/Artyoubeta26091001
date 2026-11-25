@@ -101,10 +101,11 @@
       "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Comedy_Arts_2012%2C_Fil%2C_CN-02.jpg/1920px-Comedy_Arts_2012%2C_Fil%2C_CN-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "imageAlt": "Comedy Arts 2012, Fil, CN-02.jpg",
       "imageCredit": {
-        "name": "kaʁstn    Disk / Cat",
-        "url": "https://commons.wikimedia.org/wiki/File:Comedy_Arts_2012,_Fil,_CN-02.jpg"
+        "name": "Steffen Schmitz (Carschten)",
+        "url": "https://commons.wikimedia.org/wiki/User:Carschten"
       },
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Comedy_Arts_2012,_Fil,_CN-02.jpg"
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Comedy_Arts_2012,_Fil,_CN-02.jpg",
+      "imageLicense": "CC BY-SA 3.0 DE"
     },
     {
       "slug": "barcelona-improv-group-undici-anni-teatro-non-scritto",
@@ -276,7 +277,8 @@
       "imageCredit": {
         "name": "Metin Ozer",
         "url": "https://unsplash.com/@metinozer"
-      }
+      },
+      "imageLicense": "Unsplash License"
     },
     {
       "slug": "festival-radar-ottobre",
@@ -293,7 +295,8 @@
       "imageCredit": {
         "name": "Hossein Nasr",
         "url": "https://unsplash.com/@nasrphotos"
-      }
+      },
+      "imageLicense": "Unsplash License"
     },
     {
       "slug": "improv-around-the-world-da-chicago-a-londra-e-barcellona",
