@@ -31,3 +31,17 @@ test("nessuna copertina viene riutilizzata da più articoli", () => {
     used.set(key, article.slug);
   }
 });
+
+test("ogni pagina articolo pubblica la stessa copertina nell'HTML, in Open Graph e nel JSON-LD", () => {
+  for (const article of articles) {
+    const file = path.join(root, "la-finestra-sul-cortile", article.slug, "index.html");
+    assert.ok(fs.existsSync(file), article.slug + ": pagina HTML assente");
+    const html = fs.readFileSync(file, "utf8");
+    const escapedImage = article.image.replace(/&/g, "&amp;");
+    assert.ok(html.includes('src="' + escapedImage + '"'), article.slug + ": copertina non incorporata nell'HTML");
+    assert.ok(html.includes('<meta property="og:image" content="' + escapedImage + '">'), article.slug + ": og:image non aggiornato");
+    const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+    assert.ok(match, article.slug + ": JSON-LD assente");
+    assert.equal(JSON.parse(match[1]).image, article.image, article.slug + ": BlogPosting.image non coerente");
+  }
+});
