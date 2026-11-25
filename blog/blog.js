@@ -6,7 +6,11 @@ var CAT={"Improv around the world":"world","Festival Radar":"radar","Impro Peopl
 // copertina editoriale propria. In assenza di una foto verificata mostriamo
 // un'illustrazione neutra, senza riciclare l'immagine di un altro articolo.
 function normalizeImages(list){return (list||[]).map(function(a){return Object.assign({},a);});}
-function imageFor(a,thumb){return (thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";}
+function imageFor(a,thumb){
+  var src=(thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";
+  // Serve curated remote covers through our own origin to avoid hotlink failures.
+  return /^https:\/\//i.test(src)?"/api/blog-image?src="+encodeURIComponent(src)+(thumb?"&size=thumb":""):src;
+}
 
 
 /* Recover failed remote photos without leaving an empty cover. */
