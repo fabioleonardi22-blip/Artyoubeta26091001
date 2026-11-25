@@ -76,6 +76,20 @@ Prima di considerare completato qualunque intervento:
     - Per nuove pagine rilevanti, mantenere o aggiungere metadata Open Graph coerenti con titolo, descrizione, URL e immagine.
     - Non rompere i metadata social già presenti durante refactor del `<head>`.
 
+## Regola obbligatoria per il blog "La finestra sul cortile"
+
+Per ogni articolo nuovo o aggiornato:
+- assegnare una copertina editoriale pertinente al tema specifico dell'articolo;
+- non riutilizzare immagini già assegnate ad altri articoli;
+- salvare in `blog/articles.json` `image`, `imageThumb`, `imageAlt`, `imageCredit` e `imageSourceUrl`;
+- verificare che l'immagine sia raggiungibile, abbia un testo alternativo descrittivo e attribuzione corretta;
+- non usare immagini generiche di categoria come copertine sostitutive;
+- se non è disponibile una foto unica e verificabile, bloccare la pubblicazione oppure lasciare un'illustrazione neutra temporanea, senza riciclare la foto di un altro articolo;
+- mantenere coerenti immagine di copertina, Open Graph `og:image` e dati strutturati `BlogPosting.image`;
+- controllare anche le miniature nell'archivio e nella sezione "Continua a leggere".
+
+Prima del rilascio controllare automaticamente i duplicati delle URL immagine nell'archivio. Il criterio è **1 articolo = 1 immagine editoriale distinta**.
+
 ## Regola per modifiche grafiche
 
 Una modifica apparentemente solo visuale non deve:
