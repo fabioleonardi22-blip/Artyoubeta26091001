@@ -81,8 +81,8 @@ Prima di considerare completato qualunque intervento:
 Per ogni articolo nuovo o aggiornato:
 - assegnare una copertina editoriale pertinente al tema specifico dell'articolo;
 - non riutilizzare immagini già assegnate ad altri articoli;
-- salvare in `blog/articles.json` `image`, `imageThumb`, `imageAlt`, `imageCredit` e `imageSourceUrl`;
-- verificare che l'immagine sia raggiungibile, abbia un testo alternativo descrittivo e attribuzione corretta;
+- salvare in `blog/articles.json` `image`, `imageThumb`, `imageAlt`, `imageCredit`, `imageSourceUrl` e `imageLicense` quando la licenza è dichiarata dalla fonte;
+- verificare che l'immagine sia raggiungibile, abbia un testo alternativo descrittivo, attribuzione corretta e licenza compatibile; se la licenza non è chiara, non presentare la foto come libera e richiedere approvazione editoriale;
 - non usare immagini generiche di categoria come copertine sostitutive;
 - se non è disponibile una foto unica e verificabile, bloccare la pubblicazione oppure lasciare un'illustrazione neutra temporanea, senza riciclare la foto di un altro articolo;
 - mantenere coerenti immagine di copertina, Open Graph `og:image` e dati strutturati `BlogPosting.image`;
