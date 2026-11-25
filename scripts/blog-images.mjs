@@ -71,7 +71,8 @@ async function findWikimediaImage(query, seed, exclude = []) {
     imageThumb: info.thumburl,
     imageAlt: p.title?.replace(/^File:/, "").replace(/\.[^.]+$/, "").replace(/_/g, " ") || query,
     imageCredit: {name: artist, url: pageUrl},
-    imageSourceUrl: pageUrl
+    imageSourceUrl: pageUrl,
+    imageLicense: strip(metadata.LicenseShortName?.value || metadata.License?.value)
   };
 }
 
@@ -96,7 +97,8 @@ export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, 
             imageThumb: base + "w=720&q=70&fm=jpg&fit=crop&ar=16:9",
             imageAlt: p.alt_description || p.description || "",
             imageCredit: { name: p.user?.name || "Unsplash", url: `${p.user?.links?.html || "https://unsplash.com"}?${UTM}` },
-            imageSourceUrl: `https://unsplash.com/?${UTM}`
+            imageSourceUrl: `https://unsplash.com/photos/${p.slug || ""}`.replace(/\\/$/, "") || `https://unsplash.com/?${UTM}`,
+            imageLicense: "Unsplash License"
           };
         }
         console.log("Unsplash: nessuna foto per", query);
