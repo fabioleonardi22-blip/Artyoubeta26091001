@@ -19,10 +19,26 @@ export const QUERY_RUBRICA = {
   "Dentro l'improv": "theatre rehearsal actors"
 };
 
-function scegli(results, seed) {
+const STOPWORDS = new Set(["the","and","for","with","from","into","about","stage","photo","image","show","event","festival"]);
+function parole(value) {
+  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\\s+/)
+    .filter(word => word.length > 2 && !STOPWORDS.has(word));
+}
+function scegli(results, seed, query, describe) {
   if (!results.length) return null;
+  const wanted = [...new Set(parole(query))];
+  if (!wanted.length) return null;
+  const ranked = results.map(item => {
+    const haystack = new Set(parole(describe(item)));
+    const score = wanted.reduce((sum, word) => sum + (haystack.has(word) ? 1 : 0), 0);
+    return {item, score};
+  }).sort((a, b) => b.score - a.score);
+  const minimum = wanted.length <= 2 ? 1 : 2;
+  if (!ranked.length || ranked[0].score < minimum) return null;
+  const best = ranked.filter(x => x.score >= ranked[0].score - 1).slice(0, 4);
   let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return results[h % Math.min(results.length, 6)];
+  return best[h % best.length].item;
 }
 
 async function findWikimediaImage(query, seed, exclude = []) {
@@ -43,7 +59,7 @@ async function findWikimediaImage(query, seed, exclude = []) {
   const data = await response.json();
   const blocked = new Set(exclude.map(u => String(u || "").split("?")[0]));
   const pages = Object.values(data.query?.pages || {}).filter(page => page.imageinfo?.[0]?.thumburl && !blocked.has(String(page.imageinfo[0].thumburl).split("?")[0]));
-  const p = scegli(pages, seed);
+  const p = scegli(pages, seed, query, page => page.title + " " + (page.imageinfo?.[0]?.extmetadata?.ImageDescription?.value || ""));
   if (!p) return null;
   const info = p.imageinfo[0];
   const metadata = info.extmetadata || {};
@@ -71,7 +87,7 @@ export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, 
         const data = await r.json();
         const blocked = new Set(exclude.map(u => String(u || "").split("?")[0]));
         const candidates = (data.results || []).filter(item => !blocked.has(String(item.urls?.raw || "").split("?")[0]));
-        const p = scegli(candidates, seed);
+        const p = scegli(candidates, seed, query, item => [item.alt_description, item.description, ...(item.tags || []).map(tag => tag.title)].filter(Boolean).join(" "));
         if (p) {
           try { await fetch(p.links.download_location, { headers: { Authorization: `Client-ID ${key}` } }); } catch (e) {}
           const base = p.urls.raw + (p.urls.raw.includes("?") ? "&" : "?");
@@ -101,28 +117,15 @@ export async function findImage(query, { key = process.env.UNSPLASH_ACCESS_KEY, 
   }
 }
 
-// Esecuzione diretta: completa gli articoli senza foto
+// Esecuzione diretta: solo audit. Le copertine non vengono più assegnate
+// automaticamente agli articoli esistenti: la selezione è editoriale e verificata.
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 if (isMain) {
-  if (!process.env.UNSPLASH_ACCESS_KEY) console.log("UNSPLASH_ACCESS_KEY mancante: provo Wikimedia Commons.");
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const dataPath = path.join(root, "blog", "articles.json");
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
-  let n = 0;
-  const used = new Set((data.articles || []).map(a => String(a.image || "").split("?")[0]).filter(Boolean));
-  for (const a of data.articles || []) {
-    if (a.image) continue;
-    const q = a.imageQuery || QUERY_RUBRICA[a.category] || "improv theatre stage";
-    const img = await findImage(q, { seed: a.slug, exclude: [...used] });
-    if (img && !used.has(String(img.image || "").split("?")[0])) {
-      Object.assign(a, img);
-      used.add(String(img.image || "").split("?")[0]);
-      n++;
-      console.log("Foto aggiunta:", a.slug, "→", img.imageCredit.name);
-    } else {
-      console.error("Nessuna foto unica trovata per:", a.slug, "— resta senza copertina finché non viene selezionata una foto specifica.");
-    }
-  }
-  if (n) fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + "\n");
-  console.log(n ? `${n} foto aggiunte.` : "Nessuna foto da aggiungere.");
+  const missing = (data.articles || []).filter(article => !article.image);
+  console.log("Assegnazione automatica disattivata: usare copertine selezionate e approvate editorialmente.");
+  console.log("Articoli senza copertina:", missing.length);
+  if (missing.length) process.exitCode = 1;
 }
