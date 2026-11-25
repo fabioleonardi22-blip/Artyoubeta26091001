@@ -111,7 +111,7 @@ if(more){
     var cur=more.dataset.current,me=d.articles.filter(function(a){return a.slug===cur})[0],cv=document.getElementById("cover");
     if(me&&cv){
       var mi=imageFor(me,false),source=me.imageSourceUrl||(me.imageCredit&&me.imageCredit.url)||"",sourceName="";
-      try{sourceName=new URL(source,location.href).hostname.replace(/^www\\./,"");}catch(e){}
+      try{sourceName=new URL(source,location.href).hostname.replace(/^www\./,"");}catch(e){}
       var license=me.imageLicense?" · Licenza: "+esc(me.imageLicense):"";
       var caption=me.imageCredit?'<figcaption>Foto di <a href="'+esc(me.imageCredit.url)+'" target="_blank" rel="noopener noreferrer">'+esc(me.imageCredit.name)+'</a>'+(source?' · Fonte: <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceName||"pagina originale")+'</a>':"")+license+'</figcaption>':"";
       cv.innerHTML='<img src="'+esc(mi)+'" alt="'+esc(me.imageAlt||me.title)+'" width="1600" height="900" loading="eager" fetchpriority="high">'+caption;
