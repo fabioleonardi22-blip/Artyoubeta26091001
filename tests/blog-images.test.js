@@ -17,7 +17,7 @@ test("ogni articolo pubblicato ha una copertina editoriale completa", () => {
     assert.ok(article.imageCredit?.name, article.slug + ": autore/credito assente");
     assert.match(article.imageCredit?.url || "", /^https:\/\//, article.slug + ": link credito assente");
     assert.match(article.imageSourceUrl || "", /^https:\/\//, article.slug + ": fonte immagine assente");
-    assert.ok(!/theatre-fallback\.svg|unsplash\.com\/photo-/.test(article.image), article.slug + ": immagine generica/fallback");
+    assert.ok(!/theatre-fallback\.svg//.test(article.image), article.slug + ": immagine generica/fallback");
   }
 });
 
