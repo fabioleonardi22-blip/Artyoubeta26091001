@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
+// QA: ogni immagine pubblicata deve avere fonte, credito e copertina non duplicata.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "blog", "articles.json"), "utf8"));
 const articles = data.articles || [];
