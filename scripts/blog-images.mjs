@@ -1,10 +1,10 @@
-// Foto per "La finestra sul cortile" da Unsplash (gratuite, con citazione dell'autore).
+// Ricerca di copertine editoriali su Unsplash e Wikimedia Commons con credito e licenza.
 // Regole Unsplash rispettate: l'immagine resta ospitata su Unsplash (hotlink),
 // si segnala il download e si cita il fotografo con il link a Unsplash.
 //
 // Uso:
 //   import { findImage } from "./blog-images.mjs"  → usato da generate-blog.mjs
-//   node scripts/blog-images.mjs                    → aggiunge la foto agli articoli che non ce l'hanno
+//   node scripts/blog-images.mjs                    → controlla le copertine mancanti (non le assegna automaticamente)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
