@@ -344,14 +344,20 @@ if(!a.sources.length) throw new Error("Fonti citate non presenti nei documenti v
 const dir=path.join(root,"la-finestra-sul-cortile",a.slug);
 fs.mkdirSync(dir,{recursive:true});
 
+// Ogni articolo deve avere una copertina propria: escludiamo tutte le foto
+// già assegnate e blocchiamo la pubblicazione se non troviamo un'immagine unica.
+const usedImages=new Set(data.articles.map(x=>String(x.image||"").split("?")[0]).filter(Boolean));
 let img=null;
 try{
   const q=String(a.image_query||"").replace(/[^\w\s-]/g," ").trim().slice(0,60);
-  img=await findImage(q||QUERY_RUBRICA[a.category]||"improv theatre stage",{seed:a.slug});
-  if(!img&&q) img=await findImage(QUERY_RUBRICA[a.category]||"improv theatre stage",{seed:a.slug});
+  const exclude=[...usedImages];
+  img=await findImage(q||QUERY_RUBRICA[a.category]||"improv theatre stage",{seed:a.slug,exclude});
+  if(!img&&q) img=await findImage(QUERY_RUBRICA[a.category]||"improv theatre stage",{seed:a.slug+"-category",exclude});
 }catch(e){console.log("Foto non trovata:",String(e));}
+if(!img||!img.image) throw new Error("Copertina editoriale unica non disponibile: pubblicazione bloccata per evitare immagini duplicate o generiche.");
+if(usedImages.has(String(img.image).split("?")[0])) throw new Error("Copertina già utilizzata: pubblicazione bloccata.");
 const html=renderArticle({slug:a.slug,title:a.title,category:a.category,date:today,excerpt:a.excerpt,
-  bodyHtml:bodyFromParagraphs(a.body),sourcesHtml:sourcesFromList(a.sources),...(img||{})});
+  bodyHtml:bodyFromParagraphs(a.body),sourcesHtml:sourcesFromList(a.sources),...img});
 
 fs.writeFileSync(path.join(dir,"index.html"),html);
 data.articles.unshift({
