@@ -5,7 +5,7 @@
   "description": "Artyou Roma - sito, API Vercel e backend MySQL",
   "dependencies": {
     "@vercel/blob": "2.9.0",
-    "@vercel/functions": "3.9.11",
+    "@vercel/functions": "^3.11.4",
     "mysql2": "3.24.6",
     "stripe": "22.6.0"
   },
