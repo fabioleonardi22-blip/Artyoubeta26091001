@@ -385,7 +385,7 @@
       company.href='/formazione-aziende/';
       company.textContent='Aziende';
       company.style.cssText='color:#E6EBEE;text-decoration:none;font-size:16px;font-weight:500;white-space:nowrap;';
-      var merch=Array.from(nav.querySelectorAll('a')).find(function(a){return /merchandising/i.test(a.textContent||'');});
+      var merch=Array.from(nav.querySelectorAll('a')).find(function(a){return /merchandising|sostienici/i.test(a.textContent||'');});
       var blog=Array.from(nav.querySelectorAll('a')).find(function(a){return /^\s*blog\s*$/i.test(a.textContent||'');});
       if(merch) nav.insertBefore(company,merch);
       else if(blog) nav.insertBefore(company,blog);
@@ -402,7 +402,7 @@
         {label:/^\s*festival\s*$/i, href:'/rome-improv-festival/'},
         {label:/^\s*aziende\s*$/i, href:'/formazione-aziende/'},
         {label:/^\s*blog\s*$/i, href:'/la-finestra-sul-cortile/'},
-        {label:/^\s*merchandising\s*$/i, href:'/merchandising/'},
+        {label:/^\s*(?:merchandising|sostienici)\s*$/i, href:'/merchandising/'},
         {label:/^\s*contatti\s*$/i}
       ];
       var links=Array.from(nav.querySelectorAll(':scope > a'));
@@ -414,7 +414,7 @@
           var href=(link.getAttribute('href')||'').replace(location.origin,'');
           return rule.label.test(txt) || (rule.href && href===rule.href);
         });
-        if(a){ if(rule.href) a.setAttribute("href",rule.href); nav.appendChild(a); used.add(a); }
+        if(a){ if(rule.href) a.setAttribute("href",rule.href); if(/^\s*workshow™\s*$/i.test(a.textContent||'')) a.textContent='WorkshoW'; nav.appendChild(a); used.add(a); }
       });
       links.forEach(function(a){ if(!used.has(a)) nav.appendChild(a); });
     });
