@@ -14,6 +14,8 @@ DATABASE_URL="mysql://..." GESTIONALE_DATABASE_URL="mysql://..." node scripts/ve
 DATABASE_URL="..." ARTYOU_INTEGRATION_SECRET="..." node scripts/verifica-flussi.js --flusso=F2 --live=https://artyoubeta2691001.vercel.app
 ```
 
+Per non scrivere gli indirizzi a mano: `scripts/verifica-flussi.bat` (Windows) o `scripts/verifica-flussi.sh` (Mac/Linux) li chiedono e salvano il report in `report-flussi.txt`.
+
 Opzioni: `--flusso=F1,F4` · `--dal=AAAA-MM-GG --al=AAAA-MM-GG` (solo F2) · `--json` · `--verbose`.
 Se il database richiede TLS imposta `MYSQL_SSL=true` (sito) e `GESTIONALE_MYSQL_SSL=true` (gestionale).
 Codice di uscita: `0` nessun errore · `1` almeno un errore · `2` controlli non eseguibili.

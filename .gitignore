@@ -25,3 +25,4 @@ yarn-error.log*
 *.sql
 *.dump
 *.bak
+report-flussi.txt
