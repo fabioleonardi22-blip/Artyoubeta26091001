@@ -9,26 +9,31 @@
    pagina prodotto. Per legare una foto extra a un colore:
    gallery:[{src:"/img/merch/foto.webp",color:"Bordeaux"}]. */
 const WHATSAPP="393397578967",PAYPAL_EMAIL="info@artyouroma.it";
-/* ===== Campagna di raccolta fondi =====
-   I gadget si ricevono solo durante una campagna con date di inizio e fine:
-   fuori da queste date la pagina resta visibile ma non si possono più
-   prenotare gadget (resta possibile la donazione libera).
-   Per una nuova campagna cambia nome, date e testo di stato.
-   Le date sono incluse (inizio dalle 00:00, fine fino alle 23:59, ora di Roma). */
-const CAMPAIGN={
-  nome:"Raccolta fondi Artyou 2026/27",
-  inizio:"2026-12-01",
-  fine:"2027-03-14"
-};
+/* ===== Raccolte fondi (campagne occasionali) =====
+   I gadget si ricevono solo durante una delle raccolte qui sotto, ognuna
+   legata a una ricorrenza. Fuori da questi periodi la pagina resta visibile
+   ma non si possono prenotare gadget (resta possibile la donazione libera).
+   Date incluse, ora di Roma. Per l'anno successivo aggiorna le date
+   (attenzione a Pasqua, che cambia ogni anno). */
+const CAMPAGNE=[
+  {nome:"Raccolta fondi di Natale",       inizio:"2026-12-20",fine:"2026-12-27"},
+  {nome:"Raccolta fondi della Befana",    inizio:"2027-01-01",fine:"2027-01-06"},
+  {nome:"Raccolta fondi di Pasqua",       inizio:"2027-03-22",fine:"2027-03-29"},
+  {nome:"Raccolta fondi del 1° Maggio",   inizio:"2027-04-26",fine:"2027-05-02"}
+];
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
-const dataIt=iso=>{const [y,m,d]=iso.split("-").map(Number);return (d===1?"1°":d)+" "+MESI[m-1]+" "+y};
-function campaignState(now){
-  const t=(now||new Date()).getTime();
-  if(t<new Date(CAMPAIGN.inizio+"T00:00:00+01:00").getTime())return "soon";
-  if(t>new Date(CAMPAIGN.fine+"T23:59:59+01:00").getTime())return "closed";
-  return "open";
+const dataIt=(iso,anno)=>{const [y,m,d]=iso.split("-").map(Number);return (d===1?"1°":d)+" "+MESI[m-1]+(anno===false?"":" "+y)};
+const periodoIt=c=>"dal "+dataIt(c.inizio,c.inizio.slice(0,4)!==c.fine.slice(0,4))+" al "+dataIt(c.fine);
+function oggiRoma(now){
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(now||new Date())}
+  catch(e){return (now||new Date()).toISOString().slice(0,10)}
 }
-const OPEN=campaignState()==="open";
+const OGGI=oggiRoma();
+const CORRENTE=CAMPAGNE.find(c=>OGGI>=c.inizio&&OGGI<=c.fine)||null;
+const PROSSIMA=CAMPAGNE.filter(c=>c.inizio>OGGI).sort((x,y)=>x.inizio<y.inizio?-1:1)[0]||null;
+const CAMPAIGN=CORRENTE||PROSSIMA||CAMPAGNE[CAMPAGNE.length-1];
+function campaignState(){return CORRENTE?"open":PROSSIMA?"soon":"closed"}
+const OPEN=!!CORRENTE;
 const CATS=[
   {id:"all",label:"Tutti"},
   {id:"tshirt",label:"T-shirt"},
@@ -176,7 +181,7 @@ function sizesHTML(p,color,cur){
   }).join("");
 }
 function addLabel(p,c,z,qty){
-  if(!OPEN)return campaignState()==="soon"?"Raccolta non ancora aperta":"Raccolta chiusa";
+  if(!OPEN)return campaignState()==="soon"?"Prenotabile dal "+dataIt(PROSSIMA.inizio,false):"Raccolte chiuse";
   if(totalOf(p)===0)return "Esaurito";
   if(qtyOf(p,c,z)===0)return "Taglia esaurita";
   if(maxAddable(p,c,z)===0)return "Già tutto nella tua selezione";
@@ -312,7 +317,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ===== Invio della prenotazione dei gadget ===== */
-function waText(lines,extra){return ["Ciao Artyou! Vorrei sostenere la "+CAMPAIGN.nome+" con questi gadget:",""].concat(lines,[""],extra).join("\n")}
+function waText(lines,extra){return ["Ciao Artyou! Vorrei sostenere la "+CAMPAIGN.nome.replace("Raccolta","raccolta")+" con questi gadget:",""].concat(lines,[""],extra).join("\n")}
 function waUrl(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
 function paypalUrl(id,tot){return "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business="+encodeURIComponent(PAYPAL_EMAIL)+"&item_name="+encodeURIComponent(CAMPAIGN.nome+" – "+id)+"&invoice="+encodeURIComponent(id)+"&amount="+encodeURIComponent(Number(tot).toFixed(2))+"&currency_code=EUR"}
 function sendLabel(){const f=$("#checkout"),pp=(f.querySelector('[name=pagamento]:checked')||{}).value==="PayPal";
@@ -515,7 +520,7 @@ if(pdp){
       pdp.querySelector('[data-q="1"]').disabled=qty>=max;pdp.querySelector('[data-q="-1"]').disabled=qty<=1;
       const q=qtyOf(p,s.color,s.size),msgs=[];
       if(Object.keys(p.images).length&&(p.noPhoto||[]).includes(s.color))msgs.push("La foto del colore "+s.color+" è in arrivo: il capo è lo stesso, cambia solo il colore.");
-      if(!OPEN)msgs.push(campaignState()==="soon"?"La raccolta apre il "+dataIt(CAMPAIGN.inizio)+".":"La raccolta fondi si è chiusa il "+dataIt(CAMPAIGN.fine)+": puoi ancora sostenerci con una donazione libera.");
+      if(!OPEN)msgs.push(campaignState()==="soon"?"I gadget si prenotano solo durante le raccolte fondi: la prossima è la "+PROSSIMA.nome.replace("Raccolta","raccolta")+", "+periodoIt(PROSSIMA)+". Intanto puoi sostenerci con una donazione libera.":"Le raccolte fondi di quest’anno sono chiuse: puoi ancora sostenerci con una donazione libera.");
       if(q!==null&&q>0&&q<=3)msgs.push("Ne restano solo "+q+" in questa taglia.");
       const note=$("#pNote");note.hidden=!msgs.length;note.textContent=msgs.join(" ");
       const b=$("#pAdd"),narrow=false;b.disabled=max===0;b.innerHTML=(max>0?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>':'')+esc(addLabel(p,s.color,s.size,qty));
@@ -591,12 +596,19 @@ if(pdp){
   const st=campaignState(),box=$("#campaignStatus"),txt=$("#campaignStatusText");
   if(box&&txt){
     box.dataset.state=st;
-    txt.textContent=st==="open"?"Raccolta aperta fino al "+dataIt(CAMPAIGN.fine)
-      :st==="soon"?"La raccolta apre il "+dataIt(CAMPAIGN.inizio)
-      :"Raccolta chiusa il "+dataIt(CAMPAIGN.fine)+" · grazie a chi ci ha sostenuto";
+    txt.textContent=st==="open"?CORRENTE.nome+" aperta fino al "+dataIt(CORRENTE.fine)
+      :st==="soon"?"Prossima: "+PROSSIMA.nome.replace("Raccolta fondi ","raccolta ")+", "+periodoIt(PROSSIMA)
+      :"Raccolte chiuse · grazie a chi ci ha sostenuto";
+  }
+  const cal=$("#campaignCalendar");
+  if(cal){
+    cal.querySelectorAll("[data-inizio]").forEach(li=>{
+      const c=CAMPAGNE.find(x=>x.inizio===li.dataset.inizio);if(!c)return;
+      li.classList.toggle("is-now",c===CORRENTE);li.classList.toggle("is-past",c.fine<OGGI);
+    });
   }
   const shopHead=$("#shop .shop-head");
-  if(!OPEN&&shopHead)shopHead.insertAdjacentHTML("afterend",'<p class="campaign-closed-note">'+(st==="soon"?"La raccolta apre il "+dataIt(CAMPAIGN.inizio)+": da quel giorno potrai prenotare i gadget.":"La raccolta fondi è chiusa: i gadget non si possono più prenotare. Puoi sempre sostenerci con una <a href=\"#dona\">donazione libera</a>.")+'</p>');
+  if(!OPEN&&shopHead)shopHead.insertAdjacentHTML("afterend",'<p class="campaign-closed-note">'+(st==="soon"?"I gadget si prenotano solo durante le raccolte fondi. La prossima è la <strong>"+esc(PROSSIMA.nome.replace("Raccolta","raccolta"))+"</strong>, "+periodoIt(PROSSIMA)+": puoi già guardare i gadget e scegliere il tuo. Intanto puoi sostenerci con una <a href=\"#dona\">donazione libera</a>.":"Le raccolte fondi di quest’anno sono chiuse: i gadget non si possono più prenotare. Puoi sempre sostenerci con una <a href=\"#dona\">donazione libera</a>.")+'</p>');
 })();
 
 renderCart();loadStock();
