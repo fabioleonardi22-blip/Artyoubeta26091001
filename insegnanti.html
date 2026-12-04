@@ -501,9 +501,8 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 12px 8px 12px 0;">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #941880;">Presidente e founder</span>
 <a href="/insegnanti/giulia-scarpino/" class="am-fs-l" style="font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.05; color: #13181D; text-decoration: none;">Giulia Scarpino</a>
-<span style="font-size: 16px; line-height: 1.55; color: #3F474E;">[Due o tre righe: percorso, ruolo in Artyou, cosa porta nei corsi e negli spettacoli.]</span>
+<span style="font-size: 16px; line-height: 1.55; color: #3F474E;">Di mestiere conosco le regole. A teatro mi diverto a scoprire cosa succede quando, invece di seguirle, impariamo a giocarci</span>
 <div class="am-wrap" style="display: flex; gap: 10px; margin-top: auto;">
-<a href="https://www.instagram.com/[username]/" target="_blank" rel="noopener" class="am-wrap am-fs-body" style="height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 12px; background: #13181D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>@[username]</a>
 <a href="/insegnanti/giulia-scarpino/" class="am-wrap am-fs-body" style="height: 44px; padding: 0 16px; display: flex; align-items: center; border-radius: 12px; border: 1px solid #CFC8BA; color: #13181D; font-weight: 600; font-size: 14px; text-decoration: none;">Leggi il profilo</a>
 </div>
 </div>
@@ -515,7 +514,6 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <a href="/insegnanti/fabio-leonardi/" class="am-fs-l" style="font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.05; color: #13181D; text-decoration: none;">Fabio Leonardi</a>
 <span data-profile-quote="fabio-leonardi" style="font-size: 16px; line-height: 1.55; color: #3F474E;">Mi piace spingere gli allievi fino a portar fuori tutta la loro creatività, al massimo delle possibilità, e vederli scoppiettare come fossero felici popcorn!</span>
 <div class="am-wrap" style="display: flex; gap: 10px; margin-top: auto;">
-<a href="https://www.instagram.com/[username]/" target="_blank" rel="noopener" class="am-wrap am-fs-body" style="height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 12px; background: #13181D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>@[username]</a>
 <a href="/insegnanti/fabio-leonardi/" class="am-wrap am-fs-body" style="height: 44px; padding: 0 16px; display: flex; align-items: center; border-radius: 12px; border: 1px solid #CFC8BA; color: #13181D; font-weight: 600; font-size: 14px; text-decoration: none;">Leggi il profilo</a>
 </div>
 </div>
@@ -548,7 +546,7 @@ a{color:#1A6E99}a:hover{color:#12506F}
 </div>
 <span class="am-fs-body" style="font-size: 14px; color: #555D64;">{{t.role}}</span>
 <div class="am-wrap" style="display: flex; gap: 8px; margin-top: 4px;">
-<a href="{{t.ig}}" target="_blank" rel="noopener" class="am-wrap am-fs-body" style="flex-grow: 1; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; background: #13181D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>{{t.handle}}</a>
+<sc-if value="{{t.hasIg}}" hint-placeholder-val="{{ true }}"><a href="{{t.ig}}" target="_blank" rel="noopener" class="am-wrap am-fs-body" style="flex-grow: 1; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; background: #13181D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>{{t.handle}}</a></sc-if>
 <sc-if value="{{t.hasProfile}}" hint-placeholder-val="{{ true }}"><a href="/insegnanti/{{t.slug}}/" class="am-wrap am-fs-body" style="height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 12px; border: 1px solid #CFC8BA; color: #13181D; font-weight: 600; font-size: 14px; text-decoration: none;">Profilo</a></sc-if>
 </div>
 </div>
@@ -676,7 +674,7 @@ class Component extends DCLogic {
     ];
     var PHOTO = {"Cinzia Zadro":"/img/insegnanti/cinzia-zadro.jpg","Federica Forb":"/img/insegnanti/federica-forbicioni.jpg","Francesco Parisi":"/img/insegnanti/francesco-parisi.jpg","Marco Masi":"/img/insegnanti/marco-masi.jpg","Francesca Giombini":"/img/insegnanti/francesca-giombini.jpg","Andrea Onori":"/img/insegnanti/andrea-onori.jpg","Andrea Verteramo":"/img/insegnanti/andrea-verteramo.webp","Livia Massimi":"/img/insegnanti/livia-massimi.jpg","Valerio Boni":"/img/insegnanti/valerio-boni.jpg","Giulia Scarpino":"/img/insegnanti/giulia-scarpino.jpg","Fabio Leonardi":"/img/insegnanti/fabio-leonardi.jpg"};
     var teachers = all.filter(function (t) { return filter === "Tutti" || t.disc.indexOf(filter) >= 0; }).map(function (t) {
-      var ph = PHOTO[t.name]; return { slug: t.slug || t.name.toLowerCase().replace(/ /g, "-"), name: t.name, role: t.role, photo: ph || "", hasPhoto: !!ph, noPhoto: !ph, hasProfile: !t.noProfile, noProfile: !!t.noProfile, ig: t.ig || "https://www.instagram.com/[username]/", handle: t.handle || "@[username]", tint: meta[t.disc[0]].tint, tags: t.disc.map(function (x) { return { label: x, color: meta[x].color, dot: meta[x].dot }; }) };
+      var ph = PHOTO[t.name]; return { slug: t.slug || t.name.toLowerCase().replace(/ /g, "-"), name: t.name, role: t.role, photo: ph || "", hasPhoto: !!ph, noPhoto: !ph, hasProfile: !t.noProfile, noProfile: !!t.noProfile, ig: t.ig || "", hasIg: !!t.ig && t.ig.indexOf("[username]") < 0, handle: t.handle || "", tint: meta[t.disc[0]].tint, tags: t.disc.map(function (x) { return { label: x, color: meta[x].color, dot: meta[x].dot }; }) };
     });
     var filters = ["Tutti", "Improvvisazione", "Teatro"].map(function (label) {
       var on = label === filter;
