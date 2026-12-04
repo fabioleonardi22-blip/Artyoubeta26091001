@@ -6,6 +6,8 @@ function activeBookingWhere() {
   return "(b.status IN ('RISERVATO','PAGATO') OR (b.status='HOLD' AND (b.hold_expires_at IS NULL OR b.hold_expires_at>UTC_TIMESTAMP())))";
 }
 
+function tesseraDi(m){try{var o=typeof m==='string'?JSON.parse(m):(m||{});return ['si','da_fare'].includes(o&&o.tessera)?o.tessera:''}catch(e){return ''}}
+
 module.exports = async function handler(req,res) {
   setSecurityHeaders(res);
   const method=String(req.method||"GET").toUpperCase();
@@ -32,7 +34,7 @@ module.exports = async function handler(req,res) {
       if (!events.length) return res.status(404).json({ok:false,errore:"evento_non_trovato"});
       const bookings = await query(
         `SELECT b.id,b.public_id,b.first_name,b.last_name,b.email,b.phone,b.seats,b.status,
-                b.created_at,b.checked_in_at,ed.date_label,ed.starts_at,
+                b.created_at,b.checked_in_at,b.metadata,ed.date_label,ed.starts_at,
                 CASE WHEN ${activeBookingWhere()} THEN 1 ELSE 0 END AS active_booking
          FROM bookings b LEFT JOIN event_dates ed ON ed.id=b.event_date_id
          WHERE b.event_id=? AND b.id>? ORDER BY b.id LIMIT 101`, [events[0].id,cursor]);
@@ -41,7 +43,7 @@ module.exports = async function handler(req,res) {
       return res.status(200).json({ok:true,event:{slug:events[0].slug,title:events[0].title,date:events[0].single_date||""},
         bookings:page.map(b=>({code:b.public_id,firstName:b.first_name||"",lastName:b.last_name||"",
           email:b.email||"",phone:b.phone||"",seats:Number(b.seats||0),status:b.status,
-          date:b.date_label||"",startsAt:b.starts_at||null,createdAt:b.created_at,checkedInAt:b.checked_in_at||null,active:!!Number(b.active_booking)})),
+          date:b.date_label||"",startsAt:b.starts_at||null,createdAt:b.created_at,checkedInAt:b.checked_in_at||null,tessera:tesseraDi(b.metadata),active:!!Number(b.active_booking)})),
         nextCursor:more ? String(page[page.length-1].id) : null});
     }
     const rows=await query(
