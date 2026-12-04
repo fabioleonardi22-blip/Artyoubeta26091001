@@ -68,10 +68,11 @@ async function callGemini(prompt,{json=true}={}){
   if(!geminiKey) return null;
   const models=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-2.5-flash"];
   for(const model of models){
-    if (unavailableGemini.has(model)) continue;
+   for(let attempt=1;attempt<=2;attempt++){
+    if (unavailableGemini.has(model)) break;
     try{
       const ctrl=new AbortController();
-      const timer=setTimeout(()=>ctrl.abort(),45000);
+      const timer=setTimeout(()=>ctrl.abort(),120000);
       const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
         method:"POST",
         headers:{
@@ -91,7 +92,8 @@ async function callGemini(prompt,{json=true}={}){
       if(!res.ok){
         if ([404,429].includes(res.status)) unavailableGemini.add(model);
         console.log(`Gemini ${model} ${res.status}`);
-        continue;
+        if (res.status>=500) continue;
+        break;
       }
       const out=await res.json();
       const text=(out.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();
@@ -100,8 +102,9 @@ async function callGemini(prompt,{json=true}={}){
         return text;
       }
     }catch(e){
-      console.log("Gemini errore:",String(e));
+      console.log(`Gemini ${model} errore (tentativo ${attempt}):`,String(e));
     }
+   }
   }
   console.log("Gemini non disponibile, passo a OpenRouter.");
   return null;
@@ -109,11 +112,11 @@ async function callGemini(prompt,{json=true}={}){
 
 async function callOpenRouter(prompt){
   if(!openrouterKey) return null;
-  const models=["openrouter/free","meta-llama/llama-3.3-70b-instruct:free","google/gemma-3-27b-it:free"];
+  const models=["openrouter/free"];
   for(const model of models){
     try{
       const ctrl=new AbortController();
-      const timer=setTimeout(()=>ctrl.abort(),45000);
+      const timer=setTimeout(()=>ctrl.abort(),120000);
       const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{
         method:"POST",
         headers:{
