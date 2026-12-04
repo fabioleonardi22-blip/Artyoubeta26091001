@@ -12,5 +12,8 @@
   "scripts": {
     "start:merch": "node railway-merch-server.js",
     "test": "node --test tests/*.test.js"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }
