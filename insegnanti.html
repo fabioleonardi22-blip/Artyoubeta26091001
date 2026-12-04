@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/js/support.js"></script>
-<script src="/js/insegnanti-logic.js?v=20261124-formatori"></script>
+<script src="/js/insegnanti-logic.js?v=20261125-no-standup"></script>
 <script src="/js/enhancements.js?v=20261010-shows2"></script>
 
 <style id="artyou-centered-layout">
@@ -659,7 +659,6 @@ class Component extends DCLogic {
       "Teatro": { color: "#941880", dot: "#941880", tint: "#4A1040" },
       "ImproEnglish": { color: "#127A70", dot: "#28B4A8", tint: "#0E4A45" },
       "Formazione formatori": { color: "#4F7A0A", dot: "#94C01C", tint: "#3D5410" },
-      "Stand-up": { color: "#C0145C", dot: "#E41870", tint: "#5A0F30" }
     };
     var all = [
       { name: "Cinzia Zadro", role: "Triennio e avanzati · Responsabile comunicazione", disc: ["Improvvisazione"] },
@@ -674,15 +673,12 @@ class Component extends DCLogic {
       { name: "Livia Massimi", role: "Teatro di testo", disc: ["Teatro"] },
       { name: "Andrea Cecili", role: "Affiancatori Formazione Formatori", disc: ["Formazione formatori"] },
       { name: "Andrea Verteramo", role: "Affiancatori Formazione Formatori", disc: ["Formazione formatori"] },
-      { name: "Sandro Canori", role: "Stand-up comedy", disc: ["Stand-up"], ig: "https://www.instagram.com/sandro_canori/", handle: "@sandro_canori" },
-      { name: "Antonio Micali", role: "Stand-up comedy", disc: ["Stand-up"], ig: "https://www.instagram.com/antomicanto/", handle: "@antomicanto" },
-      { name: "Velia Lalli", role: "Stand-up comedy", disc: ["Stand-up"], ig: "https://www.instagram.com/velialalli/", handle: "@velialalli" }
     ];
-    var PHOTO = {"Cinzia Zadro":"/img/insegnanti/cinzia-zadro.jpg","Federica Forb":"/img/insegnanti/federica-forbicioni.jpg","Francesco Parisi":"/img/insegnanti/francesco-parisi.jpg","Marco Masi":"/img/insegnanti/marco-masi.jpg","Francesca Giombini":"/img/insegnanti/francesca-giombini.jpg","Andrea Onori":"/img/insegnanti/andrea-onori.jpg","Andrea Verteramo":"/img/insegnanti/andrea-verteramo.webp","Livia Massimi":"/img/insegnanti/livia-massimi.jpg","Valerio Boni":"/img/insegnanti/valerio-boni.jpg","Giulia Scarpino":"/img/insegnanti/giulia-scarpino.jpg","Fabio Leonardi":"/img/insegnanti/fabio-leonardi.jpg","Sandro Canori":"/img/standup-sandro.jpg","Antonio Micali":"/img/standup-antonio.jpg","Velia Lalli":"/img/standup-velia.jpg"};
+    var PHOTO = {"Cinzia Zadro":"/img/insegnanti/cinzia-zadro.jpg","Federica Forb":"/img/insegnanti/federica-forbicioni.jpg","Francesco Parisi":"/img/insegnanti/francesco-parisi.jpg","Marco Masi":"/img/insegnanti/marco-masi.jpg","Francesca Giombini":"/img/insegnanti/francesca-giombini.jpg","Andrea Onori":"/img/insegnanti/andrea-onori.jpg","Andrea Verteramo":"/img/insegnanti/andrea-verteramo.webp","Livia Massimi":"/img/insegnanti/livia-massimi.jpg","Valerio Boni":"/img/insegnanti/valerio-boni.jpg","Giulia Scarpino":"/img/insegnanti/giulia-scarpino.jpg","Fabio Leonardi":"/img/insegnanti/fabio-leonardi.jpg"};
     var teachers = all.filter(function (t) { return filter === "Tutti" || t.disc.indexOf(filter) >= 0; }).map(function (t) {
       var ph = PHOTO[t.name]; return { slug: t.slug || t.name.toLowerCase().replace(/ /g, "-"), name: t.name, role: t.role, photo: ph || "", hasPhoto: !!ph, noPhoto: !ph, hasProfile: !t.noProfile, noProfile: !!t.noProfile, ig: t.ig || "https://www.instagram.com/[username]/", handle: t.handle || "@[username]", tint: meta[t.disc[0]].tint, tags: t.disc.map(function (x) { return { label: x, color: meta[x].color, dot: meta[x].dot }; }) };
     });
-    var filters = ["Tutti", "Improvvisazione", "Teatro", "Stand-up"].map(function (label) {
+    var filters = ["Tutti", "Improvvisazione", "Teatro"].map(function (label) {
       var on = label === filter;
       return { label: label, bg: on ? "#13181D" : "transparent", fg: on ? "#FFFFFF" : "#13181D", border: on ? "#13181D" : "#CFC8BA", pick: function () { self.setState({ filter: label }); } };
     });

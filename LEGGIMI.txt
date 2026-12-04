@@ -24,3 +24,4 @@ Da sapere
 - Il consenso ai cookie viene ricordato (js/enhancements.js).
 - Prenotazioni e iscrizioni sono dimostrative: non vengono salvate.
 - I testi tra [parentesi quadre] sono segnaposto.
+

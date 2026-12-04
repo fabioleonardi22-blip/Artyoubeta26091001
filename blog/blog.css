@@ -79,7 +79,8 @@ header nav a.menu-extra{display:none}
 .feature p{margin:0;color:var(--soft);font-size:17px;line-height:1.6;max-width:640px}
 .feature .read{color:var(--orange)}
 .feature .kicker{color:var(--orange);font-size:13px;line-height:1.4}
-.feature-link:hover h2{color:var(--orange)}
+.feature h2,.feature-link h2{color:#fff}
+.feature-link:hover h2{color:#fff}
 .feature.has-img{background:linear-gradient(180deg,rgba(19,24,29,.35) 0%,rgba(19,24,29,.93) 55%),var(--feat-img) center/cover no-repeat,var(--ink)}
 .feature.has-img:before{display:none}
 .feature-link:hover .read span,.card-link:hover .read span{transform:translateX(4px)}

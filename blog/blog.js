@@ -2,33 +2,16 @@
 (function(){
 "use strict";
 var CAT={"Improv around the world":"world","Festival Radar":"radar","Impro People":"people","Dentro l'improv":"inside"};
-var FALLBACK_POOL=[
-  "https://images.unsplash.com/photo-1773487997562-96a3efdc1b6e?auto=format&fit=crop&w=1600&q=82",
-  "https://images.unsplash.com/photo-1764762167194-bc3e97330121?auto=format&fit=crop&w=1600&q=82",
-  "https://images.unsplash.com/photo-1581611055683-d7b2b2f92077?auto=format&fit=crop&w=1600&q=82",
-  "https://images.unsplash.com/photo-1629276300845-fcae346b4c6d?auto=format&fit=crop&w=1600&q=82"
-];
-function baseImageUrl(u){return String(u||"").split("?")[0]}
-function fallbackFor(a,index,thumb){
-  var seed=0,s=String((a&&a.slug)||"article");
-  for(var i=0;i<s.length;i++)seed=(seed*31+s.charCodeAt(i))>>>0;
-  var src=FALLBACK_POOL[(seed+(index||0))%FALLBACK_POOL.length]||FALLBACK_POOL[0];
-  if(thumb&&/^https:\/\/images\.unsplash\.com\//.test(src))return src.replace(/w=1600/,"w=700").replace(/q=82/,"q=78");
-  return src;
+// Non assegnare mai foto generiche condivise: ogni articolo deve avere una
+// copertina editoriale propria. In assenza di una foto verificata mostriamo
+// un'illustrazione neutra, senza riciclare l'immagine di un altro articolo.
+function normalizeImages(list){return (list||[]).map(function(a){return Object.assign({},a);});}
+function imageFor(a,thumb){
+  var src=(thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";
+  // Serve curated remote covers through our own origin to avoid hotlink failures.
+  return /^https:\/\//i.test(src)?"/api/blog-image?src="+encodeURIComponent(src)+(thumb?"&size=thumb":""):src;
 }
-function normalizeImages(list){
-  // Give every article an image candidate. If an editorial photo is missing,
-  // use a stable Unsplash candidate; image errors fall back to the local SVG.
-  return (list||[]).map(function(a,index){
-    var x=Object.assign({},a);
-    if(!x.image)x.image=fallbackFor(x,index,false);
-    if(!x.imageThumb)x.imageThumb=fallbackFor(x,index,true);
-    return x;
-  });
-}
-// Load public images directly: the optional serverless proxy must not be a
-// single point of failure for the news feed.
-function imageFor(a,thumb){return (thumb&&a.imageThumb)||a.image||"/img/blog/theatre-fallback.svg";}
+
 
 /* Recover failed remote photos without leaving an empty cover. */
 function recoverImage(img){
@@ -131,9 +114,18 @@ if(more){
   load().then(function(d){
     var cur=more.dataset.current,me=d.articles.filter(function(a){return a.slug===cur})[0],cv=document.getElementById("cover");
     if(me&&cv){
-      var mi=imageFor(me,false);
-      cv.innerHTML='<img src="'+esc(mi)+'" alt="'+esc(me.imageAlt||me.title)+'" width="1600" height="900">'+(me.imageCredit?'<figcaption>Foto di <a href="'+esc(me.imageCredit.url)+'" target="_blank" rel="noopener">'+esc(me.imageCredit.name)+'</a> su <a href="'+esc(me.imageSourceUrl||"https://unsplash.com/")+'" target="_blank" rel="noopener">Unsplash</a></figcaption>':'');
+      var mi=imageFor(me,false),source=me.imageSourceUrl||(me.imageCredit&&me.imageCredit.url)||"",sourceName="";
+      try{sourceName=new URL(source,location.href).hostname.replace(/^www\./,"");}catch(e){}
+      var license=me.imageLicense?" · Licenza: "+esc(me.imageLicense):"";
+      var caption=me.imageCredit?'<figcaption>Foto di <a href="'+esc(me.imageCredit.url)+'" target="_blank" rel="noopener noreferrer">'+esc(me.imageCredit.name)+'</a>'+(source?' · Fonte: <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceName||"pagina originale")+'</a>':"")+license+'</figcaption>':"";
+      cv.innerHTML='<img src="'+esc(mi)+'" alt="'+esc(me.imageAlt||me.title)+'" width="1600" height="900" loading="eager" fetchpriority="high">'+caption;
       cv.hidden=false;cv.dataset.ready="1";
+      var og=document.querySelector('meta[property="og:image"]');
+      if(!og){og=document.createElement("meta");og.setAttribute("property","og:image");document.head.appendChild(og);}
+      og.setAttribute("content",mi);
+      var tw=document.querySelector('meta[name="twitter:image"]');
+      if(!tw){tw=document.createElement("meta");tw.setAttribute("name","twitter:image");document.head.appendChild(tw);}
+      tw.setAttribute("content",mi);
     }
     checkCover();
     var list=d.articles.filter(function(a){return a.slug!==cur}).slice(0,3);

@@ -1,0 +1,30 @@
+name: Blog image QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/articles.json"
+      - "blog/blog.js"
+      - "api/blog-image.js"
+      - "index.html"
+      - "scripts/blog-images.mjs"
+      - "scripts/blog-template.mjs"
+      - "tests/blog-images.test.js"
+      - "la-finestra-sul-cortile/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Verifica copertine, attribuzioni e duplicati
+        run: node --test tests/blog-images.test.js tests/blog-editorial.test.js

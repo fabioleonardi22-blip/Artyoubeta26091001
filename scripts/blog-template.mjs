@@ -80,7 +80,9 @@ export function page({ title, description, canonical, body, ogType = "website", 
 <meta property="og:description" content="${safe(description)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${safe(canonical)}">
-${ogImage ? `<meta property="og:image" content="${safe(ogImage)}">` : ""}
+${ogImage ? `<meta property="og:image" content="${safe(ogImage)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${safe(ogImage)}">` : ""}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,17 +106,18 @@ ${footer()}
 `;
 }
 
-// Foto di copertina con la citazione richiesta da Unsplash.
-// Se l'articolo non ha ancora la foto, il riquadro resta vuoto e lo completa blog.js
-// leggendo articles.json (così le foto aggiunte dopo compaiono anche negli articoli vecchi).
-export function coverHtml({ image, imageAlt, imageCredit, imageSourceUrl, title }) {
+// Copertina con credito e fonte reali, indipendentemente dal provider.
+export function coverHtml({ image, imageAlt, imageCredit, imageSourceUrl, imageLicense, title }) {
   if (!image) return `<figure class="cover" id="cover" hidden></figure>`;
-  const credit = imageCredit ? `<figcaption>Foto di <a href="${safe(imageCredit.url)}" target="_blank" rel="noopener">${safe(imageCredit.name)}</a> su <a href="${safe(imageSourceUrl || "https://unsplash.com/")}" target="_blank" rel="noopener">Unsplash</a></figcaption>` : "";
-  return `<figure class="cover" id="cover" data-ready="1"><img src="${safe(image)}" alt="${safe(imageAlt || title)}" width="1600" height="900">${credit}</figure>`;
+  const source = imageSourceUrl || imageCredit?.url || "";
+  let sourceName = "";
+  try { sourceName = new URL(source).hostname.replace(/^www\./, ""); } catch {}
+  const license = imageLicense ? ` · Licenza: ${safe(imageLicense)}` : "";
+  const credit = imageCredit ? `<figcaption>Foto di <a href="${safe(imageCredit.url)}" target="_blank" rel="noopener noreferrer">${safe(imageCredit.name)}</a>${source ? ` · Fonte: <a href="${safe(source)}" target="_blank" rel="noopener noreferrer">${safe(sourceName || "pagina originale")}</a>` : ""}${license}</figcaption>` : "";
+  return `<figure class="cover" id="cover" data-ready="1"><img src="${safe(image)}" alt="${safe(imageAlt || title)}" width="1600" height="900" loading="eager" fetchpriority="high">${credit}</figure>`;
 }
-
 // Pagina di un articolo. bodyHtml e sourcesHtml sono già HTML sicuro.
-export function renderArticle({ slug, title, category, date, excerpt, bodyHtml, sourcesHtml, image, imageAlt, imageCredit, imageSourceUrl }) {
+export function renderArticle({ slug, title, category, date, excerpt, bodyHtml, sourcesHtml, image, imageAlt, imageCredit, imageSourceUrl, imageLicense }) {
   const url = `https://artyouroma.it/la-finestra-sul-cortile/${slug}/`;
   const parole = String(bodyHtml).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const minuti = Math.max(1, Math.round(parole / 220));
@@ -133,7 +136,7 @@ export function renderArticle({ slug, title, category, date, excerpt, bodyHtml, 
   </div>
 </section>
 <article class="article">
-  ${coverHtml({ image, imageAlt, imageCredit, imageSourceUrl, title })}
+  ${coverHtml({ image, imageAlt, imageCredit, imageSourceUrl, imageLicense, title })}
   <div class="prose">
 ${bodyHtml}
   </div>
