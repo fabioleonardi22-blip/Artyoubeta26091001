@@ -259,13 +259,15 @@
       "<div class=\"siae-panel\">" +
       "<div class=\"siae-warn\" id=\"siaeMusicWarn\" hidden>Con musiche di scena il compenso SIAE per i brani è dovuto: scrivi titoli e autori nelle note.</div>" +
       "<label>Destinatario<input id=\"siaeTo\" type=\"email\" autocomplete=\"off\"></label>" +
+      "<label>Dichiarazione firmata da allegare (PDF, JPG o PNG, max 3 MB) *<input id=\"siaeFile\" type=\"file\" accept=\"application/pdf,image/jpeg,image/png\"></label>" +
+      "<p class=\"siae-note\">Stampa o salva il PDF, fallo firmare e caricalo qui (va bene anche la scansione o la foto del foglio firmato).</p>" +
       "<details id=\"siaeMailBox\"><summary style=\"margin-top:12px\">Testo dell'email (modificabile)</summary>" +
       "<label>Oggetto<input id=\"siaeSubject\" type=\"text\"></label>" +
       "<label>Testo<textarea id=\"siaeBody\"></textarea></label>" +
       "<p class=\"siae-note\">Il testo segue il modulo finché non lo modifichi a mano. <button type=\"button\" class=\"siae-link\" id=\"siaeRegen\">Rigenera dal modulo</button></p></details>" +
       "<p class=\"siae-note\">I dati personali del modulo restano salvati solo in questo browser, non sul sito. <button type=\"button\" class=\"siae-link\" id=\"siaeForget\">Cancella i dati salvati</button></p>" +
       "<div class=\"siae-warn\" id=\"siaeWarn\" hidden></div>" +
-      "<div class=\"siae-actions\"><button type=\"button\" class=\"siae-soft\" id=\"siaeCopy\">Copia testo</button><button type=\"button\" class=\"siae-soft\" id=\"siaeCancel\">Chiudi</button><button type=\"button\" class=\"siae-dark\" id=\"siaePrintBtn\">1 · Stampa / Salva PDF</button><button type=\"button\" class=\"siae-primary\" id=\"siaeSend\">2 · Prepara email SIAE</button></div>" +
+      "<div class=\"siae-actions\"><button type=\"button\" class=\"siae-soft\" id=\"siaeCopy\">Copia testo</button><button type=\"button\" class=\"siae-soft\" id=\"siaeCancel\">Chiudi</button><button type=\"button\" class=\"siae-dark\" id=\"siaePrintBtn\">1 · Stampa / Salva PDF</button><button type=\"button\" class=\"siae-soft\" id=\"siaeSend\">Apri nel programma di posta</button><button type=\"button\" class=\"siae-primary\" id=\"siaeDirect\">2 · Invia alla SIAE</button></div>" +
       "<p class=\"siae-status\" id=\"siaeStatus\" role=\"status\"></p></div></div>";
     document.body.appendChild(wrap);
 
@@ -284,6 +286,8 @@
     el("siaeRegen").onclick = function () { bodyEdited = false; subjectEdited = false; regenerate(); };
     el("siaeCopy").onclick = copyText;
     el("siaeSend").onclick = send;
+    el("siaeDirect").onclick = sendDirect;
+    el("siaeFile").addEventListener("change", function () { resetConfirm(); el("siaeWarn").hidden = true; });
     el("siaePrintBtn").onclick = printDeclaration;
     el("siaeForget").onclick = forget;
     el("siaeCopyRep").onclick = function () {
@@ -321,6 +325,7 @@
   }
 
   function regenerate() {
+    if (confirming) resetConfirm();
     var d = readForm();
     el("siaeMusicWarn").hidden = d.music !== "si";
     if (!subjectEdited) el("siaeSubject").value = buildSubject(d);
@@ -375,6 +380,10 @@
     setChoice("music", "no");
     el("siaeWarn").hidden = true;
     el("siaeMailBox").open = false;
+    el("siaeFile").value = "";
+    requestId = "siae_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    sent = false;
+    resetConfirm();
     status("");
     regenerate();
     el("siaeWrap").classList.add("open");
@@ -416,6 +425,80 @@
     status("Email aperta nel tuo programma di posta: allega il PDF firmato e premi Invia." +
       (url.length > 1900 ? " Se il testo risulta tagliato, usa “Copia testo” e incollalo." : ""));
     window.location.href = url;
+  }
+
+  var requestId = "", sent = false, confirming = false, sending = false;
+  var MAX_FILE = 3 * 1024 * 1024;
+  var SEND_ERRORS = {
+    google_login_required: "Sessione scaduta: esci e rientra con Google, poi riprova.",
+    permesso_insufficiente: "Il tuo account non può inviare comunicazioni alla SIAE.",
+    allegato_mancante: "Allega la dichiarazione firmata.",
+    allegato_non_valido: "L'allegato deve essere un PDF, JPG o PNG valido.",
+    allegato_troppo_grande: "L'allegato supera 3 MB: riducilo o salvalo in PDF più leggero.",
+    destinatario_non_consentito: "Si può inviare solo a indirizzi @siae.it.",
+    mail_non_configurata: "Invio email non configurato sul server: usa “Apri nel programma di posta”.",
+    troppi_tentativi: "Troppi invii ravvicinati: riprova tra un minuto."
+  };
+  function resetConfirm() {
+    confirming = false;
+    var b = el("siaeDirect");
+    if (b) { b.textContent = sent ? "Inviata ✓" : "2 · Invia alla SIAE"; b.disabled = sent; }
+  }
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result || "").replace(/^data:[^,]*,/, "")); };
+      r.onerror = function () { reject(new Error("lettura_file")); };
+      r.readAsDataURL(file);
+    });
+  }
+  function sendDirect() {
+    if (sending || sent) return;
+    var d = readForm();
+    var miss = missing(d);
+    var file = el("siaeFile").files && el("siaeFile").files[0];
+    var w = el("siaeWarn");
+    if (!file) miss.push("dichiarazione firmata da allegare");
+    else if (["application/pdf", "image/jpeg", "image/png"].indexOf(file.type) === -1) miss.push("allegato in formato PDF, JPG o PNG");
+    else if (file.size > MAX_FILE) miss.push("allegato più leggero (max 3 MB)");
+    if (!/@siae\.it$/i.test(d.to)) miss.push("destinatario @siae.it");
+    if (miss.length) { w.textContent = "Prima di inviare completa: " + miss.join(", ") + "."; w.hidden = false; resetConfirm(); return; }
+    w.hidden = true;
+    if (!confirming) {
+      confirming = true;
+      el("siaeDirect").textContent = "Conferma invio a " + d.to;
+      status("Verrà inviata a " + d.to + " con allegato “" + file.name + "”, in copia a info@artyouroma.it. Premi di nuovo per confermare.");
+      return;
+    }
+    sending = true;
+    save(d);
+    el("siaeDirect").disabled = true;
+    el("siaeDirect").textContent = "Invio in corso…";
+    status("");
+    readFile(file).then(function (content) {
+      return fetch("/api/siae-email", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to: d.to, subject: el("siaeSubject").value.trim(), text: el("siaeBody").value, requestId: requestId,
+          attachment: { name: file.name, type: file.type, content: content } })
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false, errore: "risposta_non_valida" }; });
+    }).then(function (res) {
+      sending = false;
+      if (res && res.ok) {
+        sent = true; resetConfirm();
+        status("Email inviata a " + (res.to || d.to) + (res.cc && res.cc.length ? ", in copia a " + res.cc.join(", ") : "") + ".");
+        return;
+      }
+      resetConfirm();
+      w.textContent = SEND_ERRORS[res && res.errore] || "Invio non riuscito. Riprova, oppure usa “Apri nel programma di posta”.";
+      w.hidden = false;
+    }).catch(function () {
+      sending = false; resetConfirm();
+      w.textContent = "Connessione non riuscita. Riprova, oppure usa “Apri nel programma di posta”.";
+      w.hidden = false;
+    });
   }
 
   function copyText() {

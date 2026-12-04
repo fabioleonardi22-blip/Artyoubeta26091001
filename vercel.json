@@ -605,6 +605,9 @@
   "functions": {
     "api/spettacolo.js": {
       "includeFiles": "spettacolo.html"
+    },
+    "api/siae-email.js": {
+      "maxDuration": 30
     }
   }
 }

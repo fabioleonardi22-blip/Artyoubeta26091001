@@ -59,9 +59,9 @@ async function stockPayload(conn){
   return varianti;
 }
 
-async function readBody(req){
+async function readBody(req,max=20000){
   let raw="";
-  for await(const chunk of req){raw+=chunk;if(raw.length>20000)throw Object.assign(new Error("too_large"),{status:413});}
+  for await(const chunk of req){raw+=chunk;if(raw.length>max)throw Object.assign(new Error("too_large"),{status:413});}
   try{return JSON.parse(raw||"{}")}catch(_){throw Object.assign(new Error("bad_json"),{status:400});}
 }
 
@@ -95,15 +95,17 @@ async function retryOrderEmails(){
   }catch(_){console.error("MERCH_EMAIL_QUEUE_ERROR");}finally{mailSweepRunning=false;}
 }
 
-async function sendMail({to,subject,html,text,replyTo,bcc,idempotencyKey}){
+async function sendMail({to,subject,html,text,replyTo,bcc,cc,attachments,from,idempotencyKey}){
   if(!RESEND_API_KEY) return {ok:false,errore:"mail_non_configurata"};
-  const payload={from:MERCH_FROM_EMAIL,to:Array.isArray(to)?to:[to],subject,html,text};
+  const payload={from:from||MERCH_FROM_EMAIL,to:Array.isArray(to)?to:[to],subject,html,text};
   if(replyTo) payload.reply_to=replyTo;
   if(bcc) payload.bcc=Array.isArray(bcc)?bcc:[bcc];
+  if(cc) payload.cc=Array.isArray(cc)?cc:[cc];
+  if(attachments&&attachments.length) payload.attachments=attachments;
   const r=await fetch("https://api.resend.com/emails",{
     method:"POST",
     headers:{"Authorization":"Bearer "+RESEND_API_KEY,"Content-Type":"application/json",...(idempotencyKey?{"Idempotency-Key":idempotencyKey}:{})},
-    body:JSON.stringify(payload),signal:AbortSignal.timeout(8000)
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(attachments&&attachments.length?20000:8000)
   });
   const result=await r.json().catch(()=>({}));
   if(!r.ok||!result.id) return {ok:false,errore:"mail_provider_error",status:r.status};
@@ -333,6 +335,50 @@ async function sendEnrollmentEmails(data){
   return results;
 }
 
+// Dichiarazione di responsabilità SIAE: invio dal Gestionale (Eventi / Piano Operativo) con il PDF firmato allegato.
+// Destinatari ammessi solo @siae.it: l'endpoint non può essere usato per scrivere ad altri indirizzi.
+const SIAE_DEFAULT_TO=process.env.SIAE_ROMA_EMAIL||"FrontOffice.Roma@siae.it";
+const SIAE_FROM_EMAIL=process.env.SIAE_FROM_EMAIL||MERCH_FROM_EMAIL;
+const SIAE_MAX_ATTACHMENT=3*1024*1024;
+const SIAE_TYPES={"application/pdf":".pdf","image/jpeg":".jpg","image/png":".png"};
+function siaeMailRequest(data){
+  const to=clean(data.to,180)||SIAE_DEFAULT_TO;
+  if(!/^[^\s@]+@siae\.it$/i.test(to))throw Object.assign(new Error("destinatario_non_consentito"),{status:400});
+  const subject=clean(data.subject,200);
+  const text=String(data.text==null?"":data.text).replace(/\r/g,"").slice(0,12000).trim();
+  if(!subject||!text)throw Object.assign(new Error("campi_mancanti"),{status:400});
+  const att=data.attachment&&typeof data.attachment==="object"?data.attachment:null;
+  if(!att||!att.content)throw Object.assign(new Error("allegato_mancante"),{status:400});
+  const type=String(att.type||"").toLowerCase();
+  if(!SIAE_TYPES[type])throw Object.assign(new Error("allegato_non_valido"),{status:400});
+  const content=String(att.content).replace(/^data:[^,]*,/,"").replace(/\s+/g,"");
+  if(!/^[A-Za-z0-9+/]+=*$/.test(content))throw Object.assign(new Error("allegato_non_valido"),{status:400});
+  const bytes=Buffer.from(content,"base64");
+  if(!bytes.length||bytes.length>SIAE_MAX_ATTACHMENT)throw Object.assign(new Error("allegato_troppo_grande"),{status:413});
+  const head=bytes.subarray(0,4).toString("latin1");
+  const okMagic=type==="application/pdf"?head==="%PDF":type==="image/png"?head==="\x89PNG":bytes[0]===0xFF&&bytes[1]===0xD8;
+  if(!okMagic)throw Object.assign(new Error("allegato_non_valido"),{status:400});
+  let filename=clean(att.name,120).replace(/[^\p{L}\p{N} ._()-]+/gu,"").trim()||"Dichiarazione di responsabilita";
+  if(!filename.toLowerCase().endsWith(SIAE_TYPES[type]))filename=filename.replace(/\.[a-z0-9]{2,4}$/i,"")+SIAE_TYPES[type];
+  const sender=clean(data.senderEmail,180).toLowerCase();
+  const cc=[MERCH_ADMIN_EMAIL];
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sender)&&sender!==MERCH_ADMIN_EMAIL.toLowerCase())cc.push(sender);
+  const ref=clean(data.requestId,80).replace(/[^A-Za-z0-9_-]/g,"")||crypto.createHash("sha256").update(subject+"|"+content.slice(0,2000)).digest("hex").slice(0,32);
+  return {
+    to,from:SIAE_FROM_EMAIL,cc,replyTo:MERCH_ADMIN_EMAIL,subject,text,
+    html:"<div style=\"font-family:Arial,sans-serif;font-size:14px;line-height:1.5\">"+escHtml(text).replace(/\n/g,"<br>")+"</div>",
+    attachments:[{filename,content}],
+    idempotencyKey:"artyou-siae/"+ref
+  };
+}
+async function sendSiaeEmail(data){
+  const mail=siaeMailRequest(data);
+  const out=await sendMail(mail);
+  console.log("SIAE_EMAIL",out.ok?"ok":"ko",out.status||"");
+  if(!out.ok)throw Object.assign(new Error(out.errore||"mail_provider_error"),{status:502});
+  return {ok:true,id:out.id,to:mail.to,cc:mail.cc};
+}
+
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url||"/","http://localhost");
@@ -345,6 +391,12 @@ const server=http.createServer(async(req,res)=>{
       if(data.action==="update_variant")return send(res,200,await adminUpdateVariant(data));
       if(data.action==="cancel_order")return send(res,200,await adminCancelOrder(data));
       return send(res,400,{ok:false,errore:"azione_sconosciuta"});
+    }
+    if(url.pathname==="/siae-email"){
+      if(!PROXY_SECRET||!sameSecret(req.headers["x-artyou-proxy-secret"],PROXY_SECRET))return send(res,403,{ok:false,errore:"forbidden"});
+      if(req.method!=="POST")return send(res,405,{ok:false,errore:"metodo_non_consentito"});
+      if(!allowRequest(req,10,60*1000))return send(res,429,{ok:false,errore:"troppi_tentativi"});
+      return send(res,200,await sendSiaeEmail(await readBody(req,4500000)));
     }
     if(url.pathname==="/iscrizione-email"){
       if(!PROXY_SECRET||!sameSecret(req.headers["x-artyou-proxy-secret"],PROXY_SECRET))return send(res,403,{ok:false,errore:"forbidden"});
@@ -372,7 +424,7 @@ const server=http.createServer(async(req,res)=>{
     return send(res,404,{ok:false,errore:"not_found"});
   }catch(e){
     const msg=e&&e.message||"server_error";
-    const known=["dati_non_validi","ordine_non_trovato","variante_non_trovata","ordine_non_annullabile","azione_sconosciuta","campi_mancanti","telefono_non_valido","email_non_valida","sede_non_valida","carrello_vuoto","quantita_eccessiva","bad_json","too_large"];
+    const known=["dati_non_validi","ordine_non_trovato","variante_non_trovata","ordine_non_annullabile","azione_sconosciuta","campi_mancanti","telefono_non_valido","email_non_valida","sede_non_valida","carrello_vuoto","quantita_eccessiva","bad_json","too_large","destinatario_non_consentito","allegato_mancante","allegato_non_valido","allegato_troppo_grande","mail_non_configurata","mail_provider_error"];
     return send(res,e&&e.status||500,{ok:false,errore:known.includes(msg)?msg:"server_error"});
   }
 });
@@ -385,5 +437,5 @@ if(require.main===module){
     setTimeout(sweep,60*1000);setInterval(sweep,15*60*1000).unref();
   }
 }
-module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail,sendEnrollmentEmails};
+module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail,sendEnrollmentEmails,siaeMailRequest,sendSiaeEmail};
 
