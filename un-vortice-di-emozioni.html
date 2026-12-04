@@ -398,7 +398,7 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <div class="am-wrap" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
 <span style="background: #F6F3EC; color: #13181D; border-radius: 16px; padding: 12px 18px; display: flex; flex-direction: column; align-items: center;"><span class="am-fs-m" style="font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 28px; line-height: 1;">15-22</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">Febbraio ’27</span></span>
 <span class="am-fs-body" style="border: 1px solid #C45DB0; border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Posti limitati</span>
-<span class="am-fs-body" style="border: 1px solid #C45DB0; border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Biglietto · 12 €</span>
+<span class="am-fs-body" style="border: 1px solid #C45DB0; border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Contributo associativo · 12 €</span>
 </div>
 </div>
 </section>
@@ -428,7 +428,7 @@ a{color:#1A6E99}a:hover{color:#12506F}
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px;">
 <h2 class="am-fs-m" style="margin: 0; font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 28px;">Come funziona la prenotazione</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F474E;">Scegli la serata, lo spettacolo e il numero di posti. Il biglietto costa <strong>12 € a persona</strong>. I posti sono limitati e la disponibilità si aggiorna con le prenotazioni.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F474E;">Scegli la serata, lo spettacolo e il numero di posti. Prenota il tuo posto e paga il contributo associativo. La Tessera associativa <strong>12 €</strong> è obbligatoria e il primo spettacolo è incluso. I posti sono limitati e la disponibilità si aggiorna con le prenotazioni.</p>
 <p class="am-fs-body" style="margin: 0; font-size: 15px; line-height: 1.6; color: #555D64;">Dove: Teatro Primo Piano, Roma · Orario e durata sono indicati nelle informazioni della serata, quando disponibili.</p>
 </div>
 </div>
@@ -557,7 +557,7 @@ class Component extends DCLogic {
       seats: seats, maxNote: "Disponibilità dal gestionale",
       plusOpacity: seats >= maxAllowed ? 0.35 : 1,
       available: true, soldOut: false, soldTitle: "Spettacolo esaurito",
-      payNote: "Costo: 12 € a persona. Totale per " + seatsLabel + ": " + (12 * seats) + " €.",
+      payNote: "Contributo associativo: 12 € a persona. Totale per " + seatsLabel + ": " + (12 * seats) + " €.",
       ctaLabel: "Conferma prenotazione",
       wa: "https://wa.me/393271881956?text=" + encodeURIComponent("Ciao! Vorrei prenotare per Un Vortice di Emozioni: " + what + "."),
       waWait: "https://wa.me/393271881956?text=" + encodeURIComponent("Ciao! Il " + shNames[sh].toLowerCase() + " di " + mk(ev).label.toLowerCase() + " di Un Vortice di Emozioni è esaurito: potete mettermi in lista d’attesa?"),
