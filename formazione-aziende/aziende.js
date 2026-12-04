@@ -28,32 +28,29 @@
     }
 
     var payload={
-      Modulo:'Formazione aziendale',
-      Nome:(d.get('nome')||'').toString().trim(),
-      Cognome:'',
-      Email:(d.get('email')||'').toString().trim(),
-      Telefono:'Non indicato',
-      Azienda:(d.get('azienda')||'').toString().trim(),
-      Interesse:(d.get('percorso')||'').toString().trim(),
-      Persone:(d.get('persone')||'').toString().trim(),
-      PeriodoLuogo:(d.get('periodo')||'').toString().trim(),
-      Obiettivo:(d.get('obiettivo')||'').toString().trim(),
-      Note:body
+      azienda:(d.get('azienda')||'').toString().trim(),
+      nome:(d.get('nome')||'').toString().trim(),
+      email:(d.get('email')||'').toString().trim(),
+      percorso:(d.get('percorso')||'').toString().trim(),
+      persone:(d.get('persone')||'').toString().trim(),
+      periodo:(d.get('periodo')||'').toString().trim(),
+      obiettivo:(d.get('obiettivo')||'').toString().trim()
     };
 
     var emailBtn=f.querySelector('button[data-via="email"]');
     if(emailBtn){emailBtn.disabled=true;emailBtn.textContent='Invio…';}
     status.textContent='Invio della richiesta in corso…';
 
-    fetch('https://script.google.com/macros/s/AKfycbz7Uj6O7hUQ-X4kOAbeEv9DCYnfcDyZ20LURXtWqZBXvsvey9obP4JJbcbsQMfUEagT7w/exec',{
+    fetch('/api/richiesta-aziende',{
       method:'POST',
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify(payload)
     })
     .then(function(r){return r.json();})
     .then(function(res){
       if(!res||!res.ok) throw new Error((res&&res.errore)||'invio_non_riuscito');
       status.className='';
-      status.textContent='Richiesta inviata correttamente. Riceverai anche una conferma via email.';
+      status.textContent='Richiesta inviata correttamente: vi ricontatteremo all’indirizzo email indicato.';
       if(emailBtn){emailBtn.textContent='Inviata ✓';}
     })
     .catch(function(){

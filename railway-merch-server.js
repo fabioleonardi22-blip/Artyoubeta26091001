@@ -301,6 +301,7 @@ async function sendEnrollmentEmails(data){
   const nome=clean(dati.Nome,100),cognome=clean(dati.Cognome,100);
   if(!nome||!cognome)throw Object.assign(new Error("campi_mancanti"),{status:400});
   const corso=clean(dati.Corso||dati.Modulo||"corso",180);
+  const aziende=data&&data.tipo==="aziende";
   const ref=clean(data.id,80)||crypto.createHash("sha256").update(JSON.stringify(dati)).digest("hex").slice(0,24);
   const righe=[];
   for(const k of ENROLL_FIELDS)if(clean(dati[k],1000))righe.push([k,clean(dati[k],1000)]);
@@ -318,9 +319,9 @@ async function sendEnrollmentEmails(data){
   const jobs=[];
   if(need.admin)jobs.push(deliver("emailAdmin",{
     to:MERCH_ADMIN_EMAIL,bcc:MERCH_BACKUP_EMAIL||undefined,replyTo:email,
-    subject:"[Sito] "+corso+" – "+nome+" "+cognome,
-    html:"<h2>Nuova richiesta di iscrizione</h2>"+(data.id?"<p>Codice richiesta: <b>"+escHtml(data.id)+"</b></p>":"")+tabella,
-    text:"Nuova richiesta di iscrizione dal sito: "+corso+"\n"+righe.map(([k,v])=>k+": "+v).join("\n")
+    subject:aziende?"[Sito] Richiesta proposta aziendale – "+cognome+" ("+nome+")":"[Sito] "+corso+" – "+nome+" "+cognome,
+    html:"<h2>"+(aziende?"Nuova richiesta di proposta per un'azienda":"Nuova richiesta di iscrizione")+"</h2>"+(data.id?"<p>Codice richiesta: <b>"+escHtml(data.id)+"</b></p>":"")+tabella,
+    text:(aziende?"Nuova richiesta di proposta aziendale dal sito":"Nuova richiesta di iscrizione dal sito: "+corso)+"\n"+righe.map(([k,v])=>k+": "+v).join("\n")
   }));
   if(need.utente)jobs.push(deliver("emailUtente",{
     to:email,replyTo:MERCH_ADMIN_EMAIL,
