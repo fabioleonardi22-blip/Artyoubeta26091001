@@ -117,12 +117,17 @@ function renderList(){
   if(!list.length){box.innerHTML='<div class="empty">Nessun evento corrispondente.</div>';return}
   list.forEach(function(e){
     var d=document.createElement("div");d.className="event"+(e.id===currentId?" active":"");
-    d.innerHTML="<div class='event-row-head'><strong>"+escapeHtml(e.title||e.slug)+"</strong><button type='button' class='event-edit-btn'>Modifica</button></div><div class='meta'>"+escapeHtml(e.eventType||e.tipo||e.cat||"")+" · "+(e.attivo?"Pubblicato":"Bozza")+" · "+escapeHtml((e.dates&&e.dates[0]&&e.dates[0].label)||"")+"</div>";
+    d.innerHTML="<div class='event-row-head'><strong>"+escapeHtml(e.title||e.slug)+"</strong><span class='event-row-actions'><button type='button' class='event-siae-btn' title='Comunicazione SIAE'>SIAE</button><button type='button' class='event-edit-btn'>Modifica</button></span></div><div class='meta'>"+escapeHtml(e.eventType||e.tipo||e.cat||"")+" · "+(e.attivo?"Pubblicato":"Bozza")+" · "+escapeHtml((e.dates&&e.dates[0]&&e.dates[0].label)||"")+"</div>";
     d.onclick=function(){loadForm(e)};
     d.querySelector(".event-edit-btn").onclick=function(ev){ev.stopPropagation();loadForm(e)};
+    d.querySelector(".event-siae-btn").onclick=function(ev){ev.stopPropagation();loadForm(e);openSiae(e)};
     box.appendChild(d);
   });
 }
+function siaeData(e){
+  return {title:e.title||e.slug||"",eventType:e.eventType||e.tipo||"Spettacolo",dates:(e.dates||[]).map(function(d){return d&&d.label||""}).filter(Boolean),venue:e.venue||"",address:e.addr||"",price:e.price,capacity:e.capienza||""};
+}
+function openSiae(e){if(!window.ArtyouSiae){setStatus("Modulo SIAE non caricato: ricarica la pagina.","err");return}window.ArtyouSiae.open(siaeData(e||collect()))}
 function escapeHtml(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function refresh(){
   setStatus("Caricamento eventi…","info");
@@ -372,6 +377,7 @@ $("logoutBtn").onclick=function(){
 $("addDateBtn").onclick=function(){addDate()};$("addCastBtn").onclick=function(){addCast()};$("poster").oninput=updatePoster;$("uploadBtn").onclick=upload;
 $("prepareInstagramBtn").onclick=prepareInstagram;$("copyInstagramBtn").onclick=copyInstagram;$("publishInstagramBtn").onclick=publishInstagram;
 $("title").oninput=function(){if(!currentId&&!$("slug").value.trim())$("slug").value=slugify(this.value);updatePreviewLink()};$("slug").oninput=updatePreviewLink;$("eventType").onchange=toggleSaggiFields;
+if($("siaeBtn"))$("siaeBtn").onclick=function(){var e=collect();if(!e.title){setStatus("Inserisci almeno il titolo prima di creare la comunicazione SIAE.","err");return}openSiae(e)};
 clearForm();
 if(!endpoint){
   setStatus("Endpoint Gestionale non configurato.","err");

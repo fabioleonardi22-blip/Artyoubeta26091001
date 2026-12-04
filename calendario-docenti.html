@@ -646,12 +646,13 @@ input,select,textarea{border:1px solid #CCD5DC;border-radius:6px}
       </div>
       <div class="checks"><label><input id="publishSite" type="checkbox"> Crea/aggiorna evento sul sito</label></div>
     </div>
-    <div class="actions"><button class="btn danger hidden" id="deleteBtn">Elimina</button><button class="btn dark hidden" id="generatePlanBtn">Crea Piano Operativo</button><button class="btn soft" id="cancelBtn">Annulla</button><button class="btn primary" id="saveBtn">Salva appuntamento</button></div>
+    <div class="actions"><button class="btn danger hidden" id="deleteBtn">Elimina</button><button class="btn dark hidden" id="generatePlanBtn">Crea Piano Operativo</button><button type="button" class="btn soft hidden" id="siaeBtn" title="Crea la comunicazione alla SIAE per questo evento">Comunicazione SIAE</button><button class="btn soft" id="cancelBtn">Annulla</button><button class="btn primary" id="saveBtn">Salva appuntamento</button></div>
   </div>
 </div>
 
 
-<script src="/js/calendario-docenti-app.js?v=20261124-formatori"></script>
+<script src="/js/siae-comunicazione.js?v=20261204"></script>
+<script src="/js/calendario-docenti-app.js?v=20261204-siae"></script>
 <button type="button" class="admin-exit-btn" id="adminExitBtn"><span aria-hidden="true">↪</span> ESCI</button>
 <script src="/js/admin-logout.js"></script>
 </body>

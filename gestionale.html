@@ -30,6 +30,7 @@ label{font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:7px}
 .event-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .event-edit-btn{border:0;border-radius:5px;padding:6px 8px;background:#EEF2F5;color:#17212A;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
 .event-edit-btn:hover{background:#DDE8EF}
+.event-row-actions{display:inline-flex;gap:6px}.event-siae-btn{border:0;border-radius:5px;padding:6px 8px;background:#FFF0DF;color:#8A4B00;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}.event-siae-btn:hover{background:#FFE2C2}
 
 .repeat{display:flex;flex-direction:column;gap:9px}.repeat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.cast-row{grid-template-columns:1fr 1fr auto}
 .status{border-radius:7px;padding:11px 12px;font-size:12px;line-height:1.45}.status.ok{background:#EAF8F2;color:#12634E}.status.err{background:#FCEDEF;color:#8A2438}.status.info{background:#EDF6FB;color:#155A7A}
@@ -166,7 +167,7 @@ label{font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:7px}
   <main class="panel main">
     <div class="topline">
       <div><h1 id="formTitle">Nuovo evento</h1><p>Compila i campi e salva. Il sito userà automaticamente i dati pubblicati dal gestionale.</p></div>
-      <div class="toolbar"><a class="btn soft" id="previewBtn" href="/spettacolo.html" target="_blank" style="text-decoration:none">Anteprima</a><button class="btn primary" id="saveBtn">Salva evento</button><button class="btn danger" id="deleteBtn" style="display:none">Elimina</button></div>
+      <div class="toolbar"><a class="btn soft" id="previewBtn" href="/spettacolo.html" target="_blank" style="text-decoration:none">Anteprima</a><button class="btn soft" id="siaeBtn" type="button" title="Crea la comunicazione alla SIAE per questo evento">Comunicazione SIAE</button><button class="btn primary" id="saveBtn">Salva evento</button><button class="btn danger" id="deleteBtn" style="display:none">Elimina</button></div>
     </div>
 
     <input id="id" type="hidden">
@@ -338,6 +339,7 @@ label{font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:7px}
   </div>
 </div>
 
+<script src="/js/siae-comunicazione.js?v=20261204"></script>
 <script src="/js/gestionale-app.js"></script>
 <button type="button" class="admin-exit-btn" id="adminExitBtn"><span aria-hidden="true">↪</span> ESCI</button>
 <script src="/js/admin-logout.js"></script>
