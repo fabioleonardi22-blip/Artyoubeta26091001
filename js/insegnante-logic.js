@@ -43,11 +43,14 @@ class Component extends DCLogic {
     var bg = function (x) { return x.photo ? "url(" + x.photo + ")" : "none"; };
     var t = {
       name: cur.name, role: cur.role, ig: cur.ig, handle: cur.handle,
-      quote: cur.quote || "[Una frase personale sul proprio modo di insegnare]",
+      quote: cur.quote || "",
+      hasQuote: !!cur.quote,
+      hasIg: !!cur.ig && cur.ig.indexOf("[username]") < 0,
+      hasBio: !!cur.bio,
       bioTitle: cur.bioTitle || "Biografia",
-      bio: cur.bio || "[Chi è, come ha incontrato l’improvvisazione o il teatro, che tipo di formatore è. 6–8 righe.]",
-      training: cur.training || "[Scuole, maestri, compagnie, festival, spettacoli]",
-      hasTraining: cur.training !== "",
+      bio: cur.bio || "",
+      training: cur.training || "",
+      hasTraining: !!cur.training,
       tint: META[cur.disc[0]][2], bg: bg(cur), phOp: cur.photo ? 0 : 1,
       tags: cur.disc.map(function (d) { return { label: d, color: META[d][0], dot: META[d][1] }; }),
       courses: cur.courses, noCourses: cur.courses.length === 0,
