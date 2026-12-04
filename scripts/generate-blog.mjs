@@ -263,7 +263,8 @@ if(category!=="Festival Radar"){
   for(const s of sourcesForCategory(sourceList,category)){
     try{docs.push({source:s,text:await fetchText(s.url)});}catch(e){console.log(String(e));}
   }
-  if(docs.length<2) throw new Error("Fonti ufficiali insufficienti per generare in sicurezza.");\n  console.log("Fonti editoriali caricate per "+category+": "+docs.length);
+  if(docs.length<2) throw new Error("Fonti ufficiali insufficienti per generare in sicurezza.");
+  console.log("Fonti editoriali caricate per "+category+": "+docs.length);
 }
 
 const sourceBundle=docs.map((d,i)=>`FONTE ${i+1}: ${d.source.name}\nURL: ${d.source.url}\nTESTO: ${d.text}`).join("\n\n");
