@@ -71,7 +71,8 @@
 
 
 /* Site-wide multilingual selector */
-(function(){if(document.getElementById('artyou-language-loader'))return;var s=document.createElement('script');s.id='artyou-language-loader';s.src='/js/artyou-language.js';s.defer=true;document.head.appendChild(s);})();
+/* Traduttore rimosso (5 dic 2026): pulisce solo le tracce lasciate nei browser. */
+(function(){try{localStorage.removeItem('artyou_language_v1')}catch(e){}var x='; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';document.cookie='googtrans='+x;document.cookie='googtrans='+x+'; domain='+location.hostname;})();
 
 
 /* artyou-global-ux-v1: shared usability + responsive hardening */
