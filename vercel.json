@@ -254,7 +254,7 @@
       "permanent": true
     },
     {
-      "source": "/improv-generator/:slug",
+      "source": "/improv-generator/:slug([a-z0-9-]+)",
       "destination": "/improv-generator/:slug/",
       "permanent": true
     }
@@ -396,7 +396,7 @@
       "destination": "/merchandising.html"
     },
     {
-      "source": "/improv-generator/:slug/",
+      "source": "/improv-generator/:slug([a-z0-9-]+)/",
       "destination": "/api/improv-generator?slug=:slug"
     }
   ],
