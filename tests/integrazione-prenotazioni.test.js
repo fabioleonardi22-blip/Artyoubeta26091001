@@ -56,3 +56,27 @@ test("la query filtra per email e stati visibili, codice solo se attiva", async 
   assert.equal(rows[1].checkinCode, "");
   assert.deepEqual(await bookingsForEmail("", async () => { throw new Error("non chiamare"); }), []);
 });
+
+test("restituisce importo e riferimenti solo per pagamenti verificati o conferme in cassa", async () => {
+  let sql;
+  const rows = await bookingsForEmail("x@y.it", async (s) => {
+    sql = s;
+    return [
+      { public_id: "stripe", status: "PAGATO", payment_method: "Stripe (carta)", payment_id: 7, payment_status: "paid", payment_provider: "stripe", payment_reference: "cs_test_123", payment_amount: "30.00", payment_currency: "EUR", payment_created_at: "2026-11-20 10:00:00", declared_amount: "30.00" },
+      { public_id: "cash", status: "PAGATO", payment_method: "In cassa", declared_amount: "15.00", updated_at: "2026-11-20 11:00:00" },
+      { public_id: "unverified", status: "PAGATO", payment_method: "PayPal (online)", declared_amount: "15.00" },
+      { public_id: "reserved", status: "RISERVATO", payment_method: "In cassa", declared_amount: "15.00" }
+    ];
+  });
+  assert.match(sql, /p2\.status='paid'/);
+  assert.equal(rows[0].amount, 30);
+  assert.equal(rows[0].paymentStatus, "verified");
+  assert.equal(rows[0].paymentProvider, "stripe");
+  assert.equal(rows[0].paymentReference, "cs_test_123");
+  assert.equal(rows[1].amount, 15);
+  assert.equal(rows[1].paymentStatus, "manual_confirmed");
+  assert.equal(rows[2].amount, null);
+  assert.equal(rows[2].paymentStatus, "missing");
+  assert.equal(rows[3].amount, null);
+  assert.equal(rows[3].paymentStatus, "not_paid");
+});
