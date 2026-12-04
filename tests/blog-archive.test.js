@@ -53,8 +53,13 @@ test("Festival Radar does not ship hard-coded expired fallback events", () => {
 });
 
 test("article images do not depend on the optional image proxy and have a local fallback", () => {
-  assert.match(client, /if\(!x\.image\)x\.image=fallbackFor\(x,index,false\)/);
-  assert.match(client, /function imageFor\(a,thumb\)\{return \(thumb&&a\.imageThumb\)\|\|a\.image\|\|"\/img\/blog\/theatre-fallback\.svg";\}/);
+  // 1 articolo = 1 immagine editoriale: nessuna foto generica riassegnata ad altri articoli.
+  assert.doesNotMatch(client, /fallbackFor\(/);
+  // Senza immagine propria si usa l'illustrazione neutra locale.
+  assert.match(client, /var src=\(thumb&&a\.imageThumb\)\|\|a\.image\|\|"\/img\/blog\/theatre-fallback\.svg";/);
+  // Se il proxy /api/blog-image fallisce, si prova la foto originale e poi l'illustrazione locale.
+  assert.match(client, /var remote=\/\^\\\/api\\\/blog-image\\\?\/\.test\(original\);/);
   assert.match(client, /candidates\.push\("\/img\/blog\/theatre-fallback\.svg"\)/);
+  assert.match(client, /document\.addEventListener\("error",function\(e\)\{/);
   assert.doesNotMatch(client, /return match\?"\/api\/blog-image/);
 });

@@ -31,7 +31,7 @@ const pool = mysql.createPool({
 const clean=(v,n)=>String(v==null?"":v).replace(/[\u0000-\u001F]+/g," ").trim().slice(0,n);
 const keyOf=(a,b,c)=>[a,b,c].map(v=>String(v==null?"":v).trim()).join("|");
 const send=(res,status,obj)=>{const body=JSON.stringify(obj);res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(body)};
-const paypalUrl=(id,total)=>"https://www.paypal.com/cgi-bin/webscr?"+new URLSearchParams({cmd:"_xclick",business:PAYPAL_EMAIL,item_name:"Artyou Merch "+id,invoice:id,amount:Number(total).toFixed(2),currency_code:"EUR"}).toString();
+const paypalUrl=(id,total)=>"https://www.paypal.com/cgi-bin/webscr?"+new URLSearchParams({cmd:"_xclick",business:PAYPAL_EMAIL,item_name:"Raccolta fondi Artyou Roma – "+id,invoice:id,amount:Number(total).toFixed(2),currency_code:"EUR"}).toString();
 function sameSecret(a,b){
   const aa=Buffer.from(String(a||"")),bb=Buffer.from(String(b||""));
   if(!aa.length||aa.length!==bb.length)return false;
@@ -119,36 +119,36 @@ async function sendOrderEmails(o){
   }
   const itemsHtml=o.righe.map(r=>"<li>"+escHtml(r)+"</li>").join("");
   const adminHtml=
-    "<h2>Nuovo ordine merchandising "+escHtml(o.id)+"</h2>"+
+    "<h2>Nuova prenotazione gadget – raccolta fondi "+escHtml(o.id)+"</h2>"+
     "<p><b>"+escHtml(o.nome)+"</b> · "+escHtml(o.telefono)+" · "+escHtml(o.email)+"<br>Ritiro: sede "+escHtml(o.sede)+"</p>"+
     "<ul>"+itemsHtml+"</ul>"+
-    "<p><b>Totale: "+euro(o.totale)+"</b> · Pagamento: "+escHtml(o.pagamento)+"</p>"+
+    "<p><b>Offerta totale: "+euro(o.totale)+"</b> · Versamento: "+escHtml(o.pagamento)+"</p>"+
     (o.note?"<p>Note: "+escHtml(o.note)+"</p>":"");
   const adminDelivery=deliver("emailAdmin",{
     to:MERCH_ADMIN_EMAIL,
     bcc:MERCH_BACKUP_EMAIL||undefined,
     replyTo:o.email,
-    subject:"Ordine merch "+o.id+" – "+o.nome,
+    subject:"Raccolta fondi – prenotazione gadget "+o.id+" – "+o.nome,
     html:adminHtml,
-    text:"Nuovo ordine "+o.id+"\n"+o.righe.join("\n")+"\nTotale: "+euro(o.totale)
+    text:"Nuova prenotazione gadget (raccolta fondi) "+o.id+"\n"+o.righe.join("\n")+"\nOfferta totale: "+euro(o.totale)+"\nVersamento: "+o.pagamento+(o.note?"\nNote: "+o.note:"")
   });
 
   const pay=o.pagamento==="PayPal"
-    ? "<p>Hai scelto PayPal. Puoi completare il pagamento qui: <a href=\""+o.paypal+"\">"+euro(o.totale)+"</a>.</p>"
-    : "<p>Pagherai direttamente al ritiro in sede.</p>";
+    ? "<p>Hai scelto PayPal. Puoi versare la tua offerta qui: <a href=\""+o.paypal+"\">"+euro(o.totale)+"</a>.</p>"
+    : "<p>Verserai la tua offerta direttamente al ritiro in sede.</p>";
   const customerHtml=
-    "<h2>Grazie "+escHtml(o.nome.split(" ")[0])+", abbiamo ricevuto il tuo ordine!</h2>"+
-    "<p>Numero d’ordine: <b>"+escHtml(o.id)+"</b></p>"+
+    "<h2>Grazie "+escHtml(o.nome.split(" ")[0])+" per il tuo sostegno ad Artyou!</h2>"+
+    "<p>Abbiamo registrato la tua prenotazione per la raccolta fondi dell’associazione. Numero di prenotazione: <b>"+escHtml(o.id)+"</b></p>"+
     "<ul>"+itemsHtml+"</ul>"+
-    "<p><b>Totale: "+euro(o.totale)+"</b><br>Ritiro: sede <b>"+escHtml(o.sede)+"</b></p>"+
+    "<p><b>Offerta totale: "+euro(o.totale)+"</b><br>Ritiro: sede <b>"+escHtml(o.sede)+"</b></p>"+
     pay+
-    "<p>Ti avvisiamo quando è pronto. Per qualsiasi domanda scrivici a "+escHtml(MERCH_ADMIN_EMAIL)+".</p>";
+    "<p>L’intera offerta sostiene le attività di Artyou Roma: corsi, spettacoli e Roma Improv Festival. Ti avvisiamo quando i gadget sono pronti. Per qualsiasi domanda scrivici a "+escHtml(MERCH_ADMIN_EMAIL)+".</p>";
   const userDelivery=deliver("emailUtente",{
     to:o.email,
     replyTo:MERCH_ADMIN_EMAIL,
-    subject:"Il tuo ordine Artyou "+o.id,
+    subject:"Grazie per il tuo sostegno ad Artyou – prenotazione "+o.id,
     html:customerHtml,
-    text:"Grazie! Ordine "+o.id+"\n"+o.righe.join("\n")+"\nTotale: "+euro(o.totale)+"\nRitiro: sede "+o.sede
+    text:"Grazie per il tuo sostegno ad Artyou! Prenotazione "+o.id+"\n"+o.righe.join("\n")+"\nOfferta totale: "+euro(o.totale)+"\nRitiro: sede "+o.sede
   });
   await Promise.all([adminDelivery,userDelivery]);
   return results;
