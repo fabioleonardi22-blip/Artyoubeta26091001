@@ -24,6 +24,7 @@ if(rs&&rs.value)d.Risorse=rs.value;
 if(sr&&sr.value)d.Scelte=sr.value;else if(sy&&sy.value)d.Scelte=sy.value;
 var ny=document.getElementById("f-note-yep");if(ny&&ny.value)d.Note=ny.value;
 var pv=document.getElementById("f-privacy");if(pv)d.Privacy=!!pv.checked;
+var ts=document.getElementById("f-tessera");if(ts&&ts.value)d.Tessera=ts.value;
 document.querySelectorAll("#f-camera,#f-cibo,#f-scuola").forEach(function(el){if(el&&el.value&&el.value.trim())d[el.id.replace(/^f-/,"")]=el.value.trim();});
 return d;
 }
@@ -33,6 +34,8 @@ if(!d.Nome)return"Inserisci il nome.";
 if(!d.Cognome)return"Inserisci il cognome.";
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.Email))return"Inserisci un'email valida.";
 if((d.Telefono||"").replace(/\D/g,"").length<8)return"Inserisci un numero di telefono valido.";
+var ts=document.getElementById("f-tessera");
+if(ts&&!ts.value)return"Indica se hai già la tessera associativa.";
 var p=document.getElementById("f-privacy");
 if(p&&!p.checked)return"Devi accettare la privacy policy.";
 return"";
