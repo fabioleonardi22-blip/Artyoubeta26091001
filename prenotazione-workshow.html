@@ -17,6 +17,7 @@ body>x-dc,x-dc{width:100%!important;max-width:1200px!important;margin:0 auto!imp
 x-dc>div:first-of-type{width:100%!important;max-width:1200px!important;margin:0 auto!important;background:#fff!important;box-shadow:0 0 36px rgba(44,31,8,.30)!important;min-height:100vh!important;}
 @media(min-width:1200px){body>x-dc,x-dc,x-dc>div:first-of-type{width:1200px!important;max-width:1200px!important;}}
 @media(max-width:1199px){html,body{background:#fff!important;} body>x-dc,x-dc,x-dc>div:first-of-type{width:100%!important;max-width:100%!important;box-shadow:none!important;}}
+@media(max-width:560px){.ws-pay-btns{grid-template-columns:1fr!important;}}
 </style>
 
 
@@ -356,22 +357,23 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <div class="am-grid2 am-k" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;"><div style="display:flex;flex-direction:column;gap:8px;"><label for="f-nome" style="font-size:14px;font-weight:700;">Nome</label><input id="f-nome" type="text" autocomplete="given-name" placeholder="Mario" style="height:50px;border:1px solid #CFC8BA;border-radius:12px;padding:0 16px;font-size:16px;font-family:inherit;"></div><div style="display:flex;flex-direction:column;gap:8px;"><label for="f-cognome" style="font-size:14px;font-weight:700;">Cognome</label><input id="f-cognome" type="text" autocomplete="family-name" placeholder="Rossi" style="height:50px;border:1px solid #CFC8BA;border-radius:12px;padding:0 16px;font-size:16px;font-family:inherit;"></div></div>
 <div class="am-grid2 am-k" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;"><div style="display:flex;flex-direction:column;gap:8px;"><label for="f-mail" style="font-size:14px;font-weight:700;">Email</label><input id="f-mail" type="email" autocomplete="email" placeholder="nome@email.it" style="height:50px;border:1px solid #CFC8BA;border-radius:12px;padding:0 16px;font-size:16px;font-family:inherit;"></div><div style="display:flex;flex-direction:column;gap:8px;"><label for="f-tel" style="font-size:14px;font-weight:700;">Telefono</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="+39 ..." style="height:50px;border:1px solid #CFC8BA;border-radius:12px;padding:0 16px;font-size:16px;font-family:inherit;"></div></div>
 <div id="ws-payment-box" style="display:flex;flex-direction:column;gap:10px;">
-  <span style="font-size:14px;font-weight:700;color:#13181D;">Come vuoi pagare?</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button id="ws-pay-deposit" type="button" data-artyou-no-submit="1" style="padding:11px 16px;border-radius:999px;border:2px solid #13181D;background:#13181D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">Iscrizione 10 € e saldo prima del WorkshoW™</button>
-    <button id="ws-pay-full" type="button" data-artyou-no-submit="1" style="padding:11px 16px;border-radius:999px;border:2px solid #CFC8BA;background:#FFFFFF;color:#13181D;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">Quota intera · 20 €</button>
+  <span style="font-size:14px;font-weight:700;color:#13181D;">Quote del WorkshoW™</span>
+  <div class="ws-pay-btns" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+    <button id="ws-pay-socio" type="button" data-artyou-no-submit="1" aria-pressed="true" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid #13181D;background:#13181D;color:#FFFFFF;font-family:inherit;cursor:pointer;"><span style="font-weight:800;font-size:16px;">Diventa socio · 12 €</span><span class="ws-pay-sub" style="font-size:12.5px;line-height:1.4;opacity:.85;">Tessera associativa Artyou, obbligatoria per partecipare</span></button>
+    <button id="ws-pay-corso" type="button" data-artyou-no-submit="1" aria-pressed="true" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid #13181D;background:#13181D;color:#FFFFFF;font-family:inherit;cursor:pointer;"><span style="font-weight:800;font-size:16px;">Paga il corso · 50 €</span><span class="ws-pay-sub" style="font-size:12.5px;line-height:1.4;opacity:.85;">Iscrizione al WorkshoW™ scelto</span></button>
   </div>
-  <span id="ws-pay-note" style="font-size:13px;line-height:1.5;color:#555D64;">Prenoti ora senza pagare online: i <strong>10 €</strong> di iscrizione e il saldo si regolano con la segreteria prima del WorkshoW™.</span>
+  <span id="ws-pay-note" style="font-size:13px;line-height:1.5;color:#555D64;">Totale <strong>62 €</strong> (tessera 12 € + corso 50 €). Sei già socio? Tocca “Diventa socio” per toglierla. Prenoti ora senza pagare online: la segreteria ti contatta per regolare le quote.</span>
 </div>
 <input id="f-paga-online" type="hidden" value="false">
-<input id="f-pagamento-modalita" type="hidden" value="Iscrizione 10 € + saldo prima del WorkshoW · da regolare con la segreteria">
-<input id="f-prezzo" type="hidden" value="10">
+<input id="f-pagamento-modalita" type="hidden" value="Tessera 12 € + corso 50 € · da regolare con la segreteria">
+<input id="f-prezzo" type="hidden" value="62">
+<input id="f-tessera" type="hidden" value="da_fare">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3F474E;line-height:1.4;"><input id="f-privacy" type="checkbox" style="width:20px;height:20px;margin:0;flex-shrink:0;">Ho letto e accetto la privacy policy (obbligatorio)</label>
 <button id="ws-submit" type="button" onclick="workshowSuccess()" disabled style="height:58px;border:none;border-radius:14px;background:#F09000;color:#1C1606;font-family:inherit;font-weight:800;font-size:17px;cursor:not-allowed;opacity:.45;">Verifica disponibilità…</button>
 </div>
 <div id="ws-success" style="display:none;background:#FFF;border:1px solid #E4DED2;border-radius:24px;padding:32px;flex-direction:column;gap:16px;"><h2 style="margin:0;font-family:'Bricolage Grotesque',Georgia,sans-serif;font-weight:800;font-size:32px;">Prenotazione inviata!</h2><p style="margin:0;font-size:17px;line-height:1.55;color:#3F474E;">Abbiamo ricevuto la tua richiesta per <strong id="ws-success-label">il WorkshoW™</strong>. Riceverai la conferma via email.</p><a href="/workshow/" style="font-weight:700;">Torna ai WorkshoW™</a></div>
 </div>
-<aside style="display:flex;flex-direction:column;gap:20px;"><div style="background:#13181D;color:#F6F3EC;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;"><h2 class="am-fs-m" style="margin:0;font-family:'Bricolage Grotesque',Georgia,sans-serif;font-weight:800;font-size:28px;">Cosa succede dopo</h2><ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5;color:#C4CCD2;"><li>Ricevi l’email di conferma della richiesta.</li><li>Verifichiamo la disponibilità del WorkshoW™.</li><li>Il pagamento online è sospeso: la segreteria ti contatta per regolare la quota scelta.</li></ol></div><div id="ws-calendar-box" style="display:flex;background:#FFFFFF;border:1px solid #E4DED2;border-radius:18px;padding:16px 18px;flex-direction:column;gap:10px;">
+<aside style="display:flex;flex-direction:column;gap:20px;"><div style="background:#13181D;color:#F6F3EC;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;"><h2 class="am-fs-m" style="margin:0;font-family:'Bricolage Grotesque',Georgia,sans-serif;font-weight:800;font-size:28px;">Cosa succede dopo</h2><ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5;color:#C4CCD2;"><li>Ricevi l’email di conferma della richiesta.</li><li>Verifichiamo la disponibilità del WorkshoW™.</li><li>Il pagamento online è sospeso: la segreteria ti contatta per regolare la tessera (12 €, se non sei già socio) e il corso (50 €).</li></ol></div><div id="ws-calendar-box" style="display:flex;background:#FFFFFF;border:1px solid #E4DED2;border-radius:18px;padding:16px 18px;flex-direction:column;gap:10px;">
   <div style="display:flex;flex-direction:column;gap:4px;">
     <strong style="font-family:'Bricolage Grotesque',Georgia,sans-serif;font-size:20px;line-height:1.1;color:#13181D;">Aggiungi al calendario</strong>
     <span id="ws-calendar-subtext" style="font-size:12px;line-height:1.4;color:#555D64;">Salva il WorkshoW™ e ricevi un promemoria.</span>
@@ -398,36 +400,43 @@ a{color:#1A6E99}a:hover{color:#12506F}
 
 <script id="workshow-payment-mode">
 (function(){
-  function init(){
-    var dep=document.getElementById("ws-pay-deposit");
-    var full=document.getElementById("ws-pay-full");
-    var hidden=document.getElementById("f-pagamento-modalita");
-    var note=document.getElementById("ws-pay-note");
-    if(!dep||!full||!hidden||!note)return;
-
-    function choose(mode){
-      var isDeposit=mode==="deposit";
-      hidden.value=isDeposit
-        ?"Iscrizione 10 € + saldo prima del WorkshoW"
-        :"Pagamento completo 20 €";
-      dep.style.background=isDeposit?"#13181D":"#FFFFFF";
-      dep.style.color=isDeposit?"#FFFFFF":"#13181D";
-      dep.style.borderColor=isDeposit?"#13181D":"#CFC8BA";
-      full.style.background=isDeposit?"#FFFFFF":"#13181D";
-      full.style.color=isDeposit?"#13181D":"#FFFFFF";
-      full.style.borderColor=isDeposit?"#CFC8BA":"#13181D";
-      var price=document.getElementById("f-prezzo");
-      if(price) price.value=isDeposit?"10":"20";
-      note.innerHTML=isDeposit
-        ?"Prenoti ora senza pagare online: i <strong>10 €</strong> di iscrizione e il saldo si regolano con la segreteria prima del WorkshoW."
-        :"Prenoti ora senza pagare online: i <strong>20 €</strong> si regolano con la segreteria.";
-    }
-
-    dep.addEventListener("click",function(){choose("deposit");});
-    full.addEventListener("click",function(){choose("full");});
-    choose("deposit");
+  // Quote del WorkshoW: tessera associativa (12 €, se non si è già soci) + iscrizione al corso (50 €).
+  // Gli elementi vengono cercati a ogni clic (delega sul documento) perché la pagina
+  // può ricostruire il modulo dopo il caricamento.
+  var TESSERA=12,CORSO=50,nuovoSocio=true;
+  function el(id){return document.getElementById(id);}
+  function paint(btn,on){
+    if(!btn)return;
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    btn.style.background=on?"#13181D":"#FFFFFF";
+    btn.style.color=on?"#FFFFFF":"#13181D";
+    btn.style.borderColor=on?"#13181D":"#CFC8BA";
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  function render(){
+    var socio=el("ws-pay-socio"),corso=el("ws-pay-corso");
+    if(!socio||!corso)return;
+    paint(socio,nuovoSocio);paint(corso,true);
+    var sub=socio.querySelector(".ws-pay-sub");
+    if(sub)sub.textContent=nuovoSocio?"Tessera associativa Artyou, obbligatoria per partecipare":"Sono già socio: tessera non necessaria";
+    if(el("f-tessera"))el("f-tessera").value=nuovoSocio?"da_fare":"si";
+    if(el("f-prezzo"))el("f-prezzo").value=String(CORSO+(nuovoSocio?TESSERA:0));
+    if(el("f-pagamento-modalita"))el("f-pagamento-modalita").value=nuovoSocio
+      ?"Tessera 12 € + corso 50 € · da regolare con la segreteria"
+      :"Corso 50 € (già socio) · da regolare con la segreteria";
+    if(el("ws-pay-note"))el("ws-pay-note").innerHTML=nuovoSocio
+      ?"Totale <strong>62 €</strong> (tessera 12 € + corso 50 €). Sei già socio? Tocca “Diventa socio” per toglierla. Prenoti ora senza pagare online: la segreteria ti contatta per regolare le quote."
+      :"Totale <strong>50 €</strong> per il corso: risulti già socio. Se la tessera è scaduta, tocca di nuovo “Diventa socio”. Prenoti ora senza pagare online: la segreteria ti contatta per regolare la quota.";
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target&&e.target.closest?e.target.closest("#ws-pay-socio,#ws-pay-corso"):null;
+    if(!t)return;
+    e.preventDefault();
+    // L'iscrizione al corso è sempre inclusa: solo la tessera si può togliere.
+    if(t.id==="ws-pay-socio")nuovoSocio=!nuovoSocio;
+    render();
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render);else render();
+  window.addEventListener("load",render);
 })();
 </script>
 
