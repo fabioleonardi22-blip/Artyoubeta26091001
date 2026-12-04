@@ -4,7 +4,7 @@ window.ARTYOU_DC_LOGIC_FACTORY = function(DCLogic, React) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { type: 0, lv: 0, room: 0, pay: 0, confirmed: false };
+    this.state = { type: 0, lv: 0, room: 0, socio: true, confirmed: false };
   }
   componentDidMount() {
     var self = this;
@@ -37,7 +37,7 @@ class Component extends DCLogic {
   renderVals() {
     var self = this, st = this.state || {};
     var typeNames = ["Alloggio + workshop", "Solo vacanza", "Solo workshop"];
-    var type = st.type || 0, lv = st.lv || 0, room = st.room || 0, pay = st.pay == null ? 0 : st.pay;
+    var type = st.type || 0, lv = st.lv || 0, room = st.room || 0, nuovoSocio = st.socio !== false;
     var mysqlCap = window.ARTYOU_YEP_MYSQL_CAP || {};
     var mysqlEvents = window.ARTYOU_YEP_MYSQL_EVENT_INFO || {};
     var capMap = Object.keys(mysqlCap).length ? mysqlCap : (window.ARTYOU_CAP || {});
@@ -137,15 +137,6 @@ class Component extends DCLogic {
       }, self.row(i === room));
     });
 
-    var payOpts = [
-      "Paga l’iscrizione · 10 € e salda prima del Festival",
-      "Paga tutto · prezzo completo"
-    ].map(function(l,i){
-      return Object.assign({
-        label:l,
-        pick:function(){ self.setState({pay:i}); }
-      },self.chip(i===pay));
-    });
 
     var what = typeNames[type] + (hasWorkshop ? " · " + lvData[lv].label : "") + (hasStay ? " · " + roomData[room].label : "");
     var eventId = hasWorkshop ? levelIds[lv] : "yep-2027-solo-soggiorno";
@@ -162,17 +153,26 @@ class Component extends DCLogic {
     else fullPrice=Number(tier.soloWorkshop||0);
     var priceText=fullPrice?fullPrice+" €":"Supplemento su richiesta";
     var roomNote=hasStay?"Preferenza camera: "+roomData[room].label:"Nessun alloggio";
+    // Quote YEP: tessera associativa Artyou (12 €, si toglie se già socio) + contributo corsi (dipende dalla scelta).
+    var TESSERA=12;
+    var contributoText=fullPrice?fullPrice+" €":"da confermare";
+    var totale=(fullPrice||0)+(nuovoSocio?TESSERA:0);
+    var payOpts=[
+      Object.assign({label:"Diventa socio · 12 €",pick:function(){ self.setState({socio:!nuovoSocio}); }},self.chip(nuovoSocio)),
+      Object.assign({label:"Contributo corsi · "+contributoText,pick:function(){}},self.chip(true))
+    ];
 
     return {
       accent: this.props.accent ?? "#F09000",
       eventId: eventId,
       bookingResources: "",
       bookingChoice: what,
-      bookingNote: roomNote + " · Prezzo YEP: " + priceText,
+      bookingNote: roomNote + " · Contributo corsi YEP: " + priceText + (nuovoSocio ? " · Tessera 12 € da fare" : " · Già socio"),
       bookingSeats: 1,
       payOnline: true,
-      paymentMode: pay===0 ? "Iscrizione 10 € + saldo prima del Festival · da regolare con la segreteria" : "Quota intera · da regolare con la segreteria",
-      paymentAmount: pay===0 ? 10 : fullPrice,
+      paymentMode: nuovoSocio ? "Tessera 12 € + contributo corsi " + contributoText + " · da regolare con la segreteria" : "Contributo corsi " + contributoText + " (già socio) · da regolare con la segreteria",
+      paymentAmount: totale || "",
+      tesseraValue: nuovoSocio ? "da_fare" : "si",
       payOpts: payOpts,
       wsCards: wsCards,
       types: types, levels: levels, rooms: rooms,
@@ -181,9 +181,10 @@ class Component extends DCLogic {
       soldOut: capacityReady && rem === 0,
       capacityPending: !capacityReady,
       soldTitle: "Workshop al completo",
-      payNote: pay===0
-        ? "Prenoti ora senza pagare online: i <strong>10 €</strong> di iscrizione e il saldo si regolano con la segreteria prima del Festival. La camera resta una preferenza."
-        : "Prenoti ora senza pagare online: l’importo di <strong>"+(fullPrice?fullPrice+" €":"da confermare")+"</strong> da regolare con la segreteria: ti scriviamo noi con le istruzioni." + (hasStay ? " La camera resta una preferenza." : ""),
+      payNote: (nuovoSocio
+        ? "Totale "+(fullPrice?totale+" €":"12 € + contributo corsi da confermare")+" (tessera associativa 12 € + contributo corsi "+contributoText+"). Sei già socio? Tocca “Diventa socio” per toglierla."
+        : "Totale "+(fullPrice?totale+" €":"da confermare")+" per il contributo corsi: risulti già socio. Se la tessera è scaduta, tocca di nuovo “Diventa socio”.")
+        + " Prenoti ora senza pagare online: la segreteria ti contatta per regolare le quote." + (hasStay ? " La camera resta una preferenza." : ""),
       ctaLabel: "Conferma prenotazione",
       wa: "https://wa.me/393271881956?text=" + encodeURIComponent("Ciao! Vorrei prenotare YEP 2027: " + what + "."),
       waWait: "https://wa.me/393271881956?text=" + encodeURIComponent("Ciao! Per YEP 2027 (" + what + ") il workshop risulta completo: potete mettermi in lista d’attesa?"),
