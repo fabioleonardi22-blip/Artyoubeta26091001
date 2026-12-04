@@ -9,6 +9,26 @@
    pagina prodotto. Per legare una foto extra a un colore:
    gallery:[{src:"/img/merch/foto.webp",color:"Bordeaux"}]. */
 const WHATSAPP="393397578967",PAYPAL_EMAIL="info@artyouroma.it";
+/* ===== Campagna di raccolta fondi =====
+   I gadget si ricevono solo durante una campagna con date di inizio e fine:
+   fuori da queste date la pagina resta visibile ma non si possono più
+   prenotare gadget (resta possibile la donazione libera).
+   Per una nuova campagna cambia nome, date e testo di stato.
+   Le date sono incluse (inizio dalle 00:00, fine fino alle 23:59, ora di Roma). */
+const CAMPAIGN={
+  nome:"Raccolta fondi Artyou 2026/27",
+  inizio:"2026-12-01",
+  fine:"2027-03-14"
+};
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const dataIt=iso=>{const [y,m,d]=iso.split("-").map(Number);return (d===1?"1°":d)+" "+MESI[m-1]+" "+y};
+function campaignState(now){
+  const t=(now||new Date()).getTime();
+  if(t<new Date(CAMPAIGN.inizio+"T00:00:00+01:00").getTime())return "soon";
+  if(t>new Date(CAMPAIGN.fine+"T23:59:59+01:00").getTime())return "closed";
+  return "open";
+}
+const OPEN=campaignState()==="open";
 const CATS=[
   {id:"all",label:"Tutti"},
   {id:"tshirt",label:"T-shirt"},
@@ -115,7 +135,7 @@ function priceOf(p,c,z){
 }
 let cart=store.get(K_CART,[]).filter(l=>PRODUCTS.some(p=>p.id===l.id));
 function inCart(p,c,z){return cart.filter(l=>l.id===p.id&&l.color===c&&l.size===z).reduce((n,l)=>n+l.qty,0)}
-function maxAddable(p,c,z){const q=qtyOf(p,c,z);return q===null?10:Math.max(0,Math.min(10,q-inCart(p,c,z)))}
+function maxAddable(p,c,z){if(!OPEN)return 0;const q=qtyOf(p,c,z);return q===null?10:Math.max(0,Math.min(10,q-inCart(p,c,z)))}
 function fixSel(p,s){
   const cs=colorsOf(p);if(cs.length&&cs.indexOf(s.color)<0)s.color=cs[0];
   if(live()&&!qtyOf(p,s.color,s.size)){const ok=p.sizes.find(z=>qtyOf(p,s.color,z)>0);if(ok)s.size=ok}
@@ -156,10 +176,11 @@ function sizesHTML(p,color,cur){
   }).join("");
 }
 function addLabel(p,c,z,qty){
+  if(!OPEN)return campaignState()==="soon"?"Raccolta non ancora aperta":"Raccolta chiusa";
   if(totalOf(p)===0)return "Esaurito";
   if(qtyOf(p,c,z)===0)return "Taglia esaurita";
-  if(maxAddable(p,c,z)===0)return "Già tutto nel carrello";
-  return qty?"Aggiungi al carrello · "+euro(priceOf(p,c,z)*qty):"Aggiungi";
+  if(maxAddable(p,c,z)===0)return "Già tutto nella tua selezione";
+  return qty?"Sostieni con "+euro(priceOf(p,c,z)*qty):"Scegli";
 }
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2600)}
 
@@ -170,7 +191,7 @@ function closeOverlay(el){el.classList.remove("open");el.setAttribute("aria-hidd
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.querySelector(".overlay.open");o&&closeOverlay(o)}});
 
 
-/* Carrello sempre raggiungibile sotto l'intestazione, anche nelle schede prodotto. */
+/* Selezione dei gadget ("il tuo sostegno") sempre raggiungibile sotto l'intestazione. */
 const cartStyle=document.createElement("style");
 cartStyle.textContent=`
 #merch-floating-cart{position:fixed;top:100px;right:20px;z-index:900;display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 18px;border:2px solid #FFBC54;border-radius:999px;background:#FF9F16;color:#17130B;font:700 15px 'Instrument Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px #0003}
@@ -184,7 +205,7 @@ body.locked #merch-floating-cart{visibility:hidden}
 @media print{#merch-floating-cart{display:none!important}}
 `;
 document.head.appendChild(cartStyle);
-document.body.insertAdjacentHTML("beforeend",'<button id="merch-floating-cart" type="button" data-cart-open aria-label="Apri il carrello" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Carrello</span><span data-cart-count hidden></span></button>');
+document.body.insertAdjacentHTML("beforeend",'<button id="merch-floating-cart" type="button" data-cart-open aria-label="Apri il tuo sostegno" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Il tuo sostegno</span><span data-cart-count hidden></span></button>');
 const cartHeader=document.querySelector("header"),floatingCart=document.getElementById("merch-floating-cart");
 function positionCart(){
   const r=cartHeader&&cartHeader.getBoundingClientRect();
@@ -196,14 +217,14 @@ addEventListener("resize",positionCart,{passive:true});
 addEventListener("scroll",positionCart,{passive:true});
 if(cartHeader&&window.ResizeObserver)new ResizeObserver(positionCart).observe(cartHeader);
 
-/* ===== Carrello (pannello laterale, uguale su tutte le pagine merch) ===== */
+/* ===== Il tuo sostegno (pannello laterale, uguale su tutte le pagine merch) ===== */
 document.body.insertAdjacentHTML("beforeend",`
 <div class="overlay" id="drawer" aria-hidden="true">
   <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <div class="panel-head"><h2 id="cartTitle">Il tuo ordine</h2><button class="close" data-close aria-label="Chiudi il carrello">×</button></div>
+    <div class="panel-head"><h2 id="cartTitle">Il tuo sostegno</h2><button class="close" data-close aria-label="Chiudi">×</button></div>
     <div class="panel-scroll" id="cartItems"></div>
     <form class="checkout" id="checkout" novalidate>
-      <div class="total"><span>Totale</span><strong id="cartTotal">€ 0,00</strong></div>
+      <div class="total"><span>Totale offerta</span><strong id="cartTotal">€ 0,00</strong></div>
       <div class="fields">
         <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
         <label>Telefono<input name="tel" type="tel" autocomplete="tel" required></label>
@@ -218,26 +239,26 @@ document.body.insertAdjacentHTML("beforeend",`
         <label class="full">Note (facoltative)<textarea name="note" rows="2" placeholder="Es. corso del martedì, ritiro dopo lezione"></textarea></label>
       </div>
       <fieldset class="pay">
-        <legend>Come vuoi pagare?</legend>
+        <legend>Come vuoi versare l’offerta?</legend>
         <label class="pay-opt"><input type="radio" name="pagamento" value="In sede" checked>
           <span class="pay-card"><span class="pay-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
-          <span><strong>Paga in sede</strong><small>Contanti o carta al ritiro</small></span></span></label>
+          <span><strong>In sede</strong><small>Contanti o carta al ritiro</small></span></span></label>
         <label class="pay-opt"><input type="radio" name="pagamento" value="PayPal">
           <span class="pay-card"><span class="pay-ico pp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h3"/></svg></span>
-          <span><strong>Paga ora con PayPal</strong><small>Paghi subito online</small></span></span></label>
+          <span><strong>Ora con PayPal</strong><small>Versi subito online</small></span></span></label>
       </fieldset>
       <div class="err" id="formErr" role="alert"></div>
-      <button type="submit" class="btn btn-orange send">Invia l’ordine</button>
-      <p class="fine" id="payFine">Ti mettiamo da parte i capi e li paghi al ritiro in sede. I dati servono solo a gestire l’ordine (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).</p>
+      <button type="submit" class="btn btn-orange send">Conferma il tuo sostegno</button>
+      <p class="fine" id="payFine">Ti mettiamo da parte i gadget e versi l’offerta al ritiro in sede. I dati servono solo a gestire la raccolta (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).</p>
     </form>
     <div class="done" id="done" hidden>
       <div class="done-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h3>Ordine ricevuto!</h3>
-      <p>Il tuo ordine <strong id="doneId"></strong> è registrato e i capi sono messi da parte per te.</p>
-      <p>Ritiro nella sede <strong id="doneSede"></strong> · totale <strong id="doneTot"></strong><span id="donePay">, da pagare al ritiro</span>. Ti abbiamo mandato la conferma via email e ti scriviamo quando è pronto.</p>
-      <a class="btn btn-orange" id="donePaypal" href="#" hidden>Paga ora con PayPal</a>
+      <h3>Grazie per il tuo sostegno!</h3>
+      <p>La tua prenotazione <strong id="doneId"></strong> è registrata e i gadget sono messi da parte per te.</p>
+      <p>Ritiro nella sede <strong id="doneSede"></strong> · offerta <strong id="doneTot"></strong><span id="donePay">, da versare al ritiro</span>. Ti abbiamo mandato la conferma via email e ti scriviamo quando è pronto.</p>
+      <a class="btn btn-orange" id="donePaypal" href="#" hidden>Versa ora con PayPal</a>
       <a class="btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
-      <button class="btn more" data-close>Continua lo shopping</button>
+      <button class="btn more" data-close>Torna alla raccolta</button>
     </div>
   </aside>
 </div>
@@ -252,7 +273,7 @@ function addToCart(p,color,size,qty){
   if(line)line.qty+=qty;else cart.push({id:p.id,color,size,qty});
   saveCart();renderCart();
   document.querySelectorAll("[data-cart-open]").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")});
-  toast(p.name+" ("+color+", "+size+") aggiunto al carrello");
+  toast(p.name+" ("+color+", "+size+") aggiunto al tuo sostegno");
   return true;
 }
 const lineP=l=>PRODUCTS.find(p=>p.id===l.id);
@@ -265,7 +286,7 @@ function showStep(st){
 function renderCart(){
   const n=cart.reduce((a,l)=>a+l.qty,0);
   document.querySelectorAll("[data-cart-count]").forEach(el=>{el.textContent=n;el.hidden=!n});
-  document.querySelectorAll("[data-cart-open]").forEach(b=>b.setAttribute("aria-label","Apri il carrello ("+n+" articoli)"));
+  document.querySelectorAll("[data-cart-open]").forEach(b=>b.setAttribute("aria-label","Apri il tuo sostegno ("+n+" gadget)"));
   $("#cartTotal").textContent=euro(cartTotal());
   showStep(step==="done"&&!cart.length?"done":"cart");
   $("#cartItems").innerHTML=cart.length?cart.map((l,i)=>{
@@ -275,7 +296,7 @@ function renderCart(){
       (warn?'<br><small class="warn-txt">'+(q===0?'Non più disponibile':'Disponibili solo '+q)+'</small>':'')+'</div>'+
       '<div class="right"><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Diminuisci">−</button><output>'+l.qty+'</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Aumenta"'+(maxAddable(p,l.color,l.size)<1?' disabled':'')+'>+</button></div>'+
       '<button class="remove" data-rm="'+i+'">Rimuovi</button></div></div>';
-  }).join(""):'<div class="cart-empty"><p>Il carrello è vuoto.</p><a class="btn btn-orange" href="'+SHOP_URL+'#shop">Guarda la collezione</a></div>';
+  }).join(""):'<div class="cart-empty"><p>Non hai ancora scelto nessun gadget.</p><a class="btn btn-orange" href="'+SHOP_URL+'#shop">Guarda i gadget</a><p><a href="'+SHOP_URL+'#dona">Oppure fai una donazione libera</a></p></div>';
 }
 $("#cartItems").addEventListener("click",e=>{
   const d=e.target.closest("[data-d]"),r=e.target.closest("[data-rm]");
@@ -290,59 +311,61 @@ document.addEventListener("click",e=>{
   if(e.target.closest("header nav a")){const t=$("#menu-toggle");t&&(t.checked=false)}
 });
 
-/* ===== Invio ordine ===== */
-function waText(lines,extra){return ["Ciao Artyou! Vorrei ordinare dal merchandising:",""].concat(lines,[""],extra).join("\n")}
+/* ===== Invio della prenotazione dei gadget ===== */
+function waText(lines,extra){return ["Ciao Artyou! Vorrei sostenere la "+CAMPAIGN.nome+" con questi gadget:",""].concat(lines,[""],extra).join("\n")}
 function waUrl(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
-function paypalUrl(id,tot){return "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business="+encodeURIComponent(PAYPAL_EMAIL)+"&item_name="+encodeURIComponent("Artyou Merch "+id)+"&invoice="+encodeURIComponent(id)+"&amount="+encodeURIComponent(Number(tot).toFixed(2))+"&currency_code=EUR"}
+function paypalUrl(id,tot){return "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business="+encodeURIComponent(PAYPAL_EMAIL)+"&item_name="+encodeURIComponent(CAMPAIGN.nome+" – "+id)+"&invoice="+encodeURIComponent(id)+"&amount="+encodeURIComponent(Number(tot).toFixed(2))+"&currency_code=EUR"}
 function sendLabel(){const f=$("#checkout"),pp=(f.querySelector('[name=pagamento]:checked')||{}).value==="PayPal";
-  f.querySelector(".send").textContent=pp?"Ordina e paga con PayPal":"Invia l’ordine";
-  $("#payFine").innerHTML=(pp?"Dopo l’invio ti portiamo su PayPal per pagare: i capi restano riservati per te.":"Ti mettiamo da parte i capi e li paghi al ritiro in sede.")+' I dati servono solo a gestire l’ordine (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).'}
+  f.querySelector(".send").textContent=pp?"Conferma e versa con PayPal":"Conferma il tuo sostegno";
+  $("#payFine").innerHTML=(pp?"Dopo la conferma ti portiamo su PayPal per versare l’offerta: i gadget restano riservati per te.":"Ti mettiamo da parte i gadget e versi l’offerta al ritiro in sede.")+' I dati servono solo a gestire la raccolta (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).'}
 $("#checkout").addEventListener("change",e=>{if(e.target.name==="pagamento")sendLabel()});
-const ERRORI={campi_mancanti:"Compila nome, telefono, email e sede di ritiro.",email_non_valida:"Controlla l’indirizzo email.",email_mancante:"Per pagare con PayPal serve l’email.",telefono_non_valido:"Controlla il numero di telefono.",
+const ERRORI={campi_mancanti:"Compila nome, telefono, email e sede di ritiro.",email_non_valida:"Controlla l’indirizzo email.",email_mancante:"Per versare con PayPal serve l’email.",telefono_non_valido:"Controlla il numero di telefono.",
   sede_non_valida:"Scegli una sede dall’elenco.",quantita_eccessiva:"Puoi ordinare al massimo 10 pezzi per articolo e 20 in tutto.",
-  carrello_vuoto:"Il carrello è vuoto.",server_occupato:"Troppe richieste in questo momento: riprova tra qualche secondo."};
+  carrello_vuoto:"Non hai scelto nessun gadget.",raccolta_chiusa:"La raccolta fondi è chiusa: non si possono più prenotare gadget.",server_occupato:"Troppe richieste in questo momento: riprova tra qualche secondo."};
 $("#checkout").addEventListener("submit",e=>{
   e.preventDefault();
   const f=e.target,err=$("#formErr"),send=f.querySelector(".send");
   const nome=f.nome.value.trim(),tel=f.tel.value.trim(),sede=f.sede.value,note=f.note.value.trim();
   const email=f.email.value.trim(),pagamento=(f.querySelector('[name=pagamento]:checked')||{}).value||"In sede";
   err.innerHTML="";
+  if(!OPEN){err.textContent=ERRORI.raccolta_chiusa;return}
   if(!cart.length){err.textContent=ERRORI.carrello_vuoto;return}
   if(!nome||!tel||!email||!sede){err.textContent=ERRORI.campi_mancanti;(!nome?f.nome:!tel?f.tel:!email?f.email:f.sede).focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=ERRORI.email_non_valida;f.email.focus();return}
   if(tel.replace(/\D/g,"").length<8){err.textContent=ERRORI.telefono_non_valido;f.tel.focus();return}
   const righe=cart.map(l=>{const p=lineP(l);return "• "+l.qty+"× "+p.family+" "+p.name+" – "+l.color+", taglia "+l.size+" ("+euro(priceOf(p,l.color,l.size)*l.qty)+")"});
-  const dati=["Totale: "+euro(cartTotal()),"Nome: "+nome,"Telefono: "+tel,"Email: "+email,"Ritiro: sede "+sede,"Pagamento: "+pagamento].concat(note?["Note: "+note]:[]);
+  const dati=["Offerta totale: "+euro(cartTotal()),"Nome: "+nome,"Telefono: "+tel,"Email: "+email,"Ritiro: sede "+sede,"Versamento: "+pagamento].concat(note?["Note: "+note]:[]);
   if(!live()){
     window.open(waUrl(waText(righe,dati)),"_blank","noopener");
     cart=[];saveCart();renderCart();f.reset();closeOverlay(drawer);
-    toast("Ordine pronto su WhatsApp: premi invio per mandarlo!");return;
+    toast("Messaggio pronto su WhatsApp: premi invio per mandarlo!");return;
   }
   send.disabled=true;send.textContent="Invio in corso…";
   fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
-    action:"ordine",nome,telefono:tel,email,sede,note,pagamento,
+    action:"ordine",nome,telefono:tel,email,sede,pagamento,
+    note:("["+CAMPAIGN.nome+"] "+note).trim(),
     items:cart.map(l=>({id:l.id,colore:l.color,taglia:l.size,qty:l.qty}))
   })}).then(r=>r.json()).then(j=>{
     if(j&&j.ok&&/^MERCH-/.test(j.id||"")){
       const tot=typeof j.totale==="number"?j.totale:cartTotal();
       $("#doneId").textContent=j.id;$("#doneSede").textContent=sede;$("#doneTot").textContent=euro(tot);
       const pp=pagamento==="PayPal"?(j.paypal||paypalUrl(j.id,tot)):"";
-      $("#donePay").textContent=pp?", da pagare con PayPal":", da pagare al ritiro";
+      $("#donePay").textContent=pp?", da versare con PayPal":", da versare al ritiro";
       const ppBtn=$("#donePaypal");ppBtn.hidden=!pp;if(pp){ppBtn.href=pp;setTimeout(()=>{location.href=pp},1800)}
-      $("#doneWa").href=waUrl("Ciao Artyou! Ho appena fatto l’ordine "+j.id+" dal sito ("+euro(tot)+"), ritiro nella sede "+sede+". Nome: "+nome+".");
+      $("#doneWa").href=waUrl("Ciao Artyou! Ho appena confermato il mio sostegno alla raccolta fondi, prenotazione "+j.id+" ("+euro(tot)+"), ritiro nella sede "+sede+". Nome: "+nome+".");
       cart=[];saveCart();f.reset();renderCart();showStep("done");loadStock();return;
     }
     if(j&&j.errore==="non_disponibile"){
       if(j.varianti)STOCK=j.varianti;
       renderCart();onStock.forEach(fn=>fn());
-      err.textContent="Nel frattempo alcuni capi sono finiti: li trovi segnati in rosso. Riduci le quantità o rimuovili e invia di nuovo.";
+      err.textContent="Nel frattempo alcuni gadget sono finiti: li trovi segnati in rosso. Riduci le quantità o rimuovili e invia di nuovo.";
       return;
     }
     throw new Error((j&&j.errore)||"errore");
   }).catch(x=>{
     const m=ERRORI[x&&x.message];
     if(m){err.textContent=m;return}
-    err.innerHTML='Non riusciamo a registrare l’ordine in questo momento. <a href="'+waUrl(waText(righe,dati))+'" target="_blank" rel="noopener">Invialo su WhatsApp</a> e lo registriamo noi.';
+    err.innerHTML='Non riusciamo a registrare la prenotazione in questo momento. <a href="'+waUrl(waText(righe,dati))+'" target="_blank" rel="noopener">Inviala su WhatsApp</a> e la registriamo noi.';
   }).finally(()=>{send.disabled=false;sendLabel()});
 });
 addEventListener("storage",e=>{if(e.key===K_CART){cart=store.get(K_CART,[]);renderCart();onStock.forEach(f=>f())}});
@@ -350,7 +373,7 @@ addEventListener("storage",e=>{if(e.key===K_CART){cart=store.get(K_CART,[]);rend
 /* ===== Mini-card usata nei caroselli ===== */
 function miniHTML(p){
   return '<a class="mini" href="'+productUrl(p)+'"><span class="mini-img">'+mediaHTML(p,colorsOf(p)[0]||p.colors[0])+'</span>'+
-    '<span class="mini-name">'+esc(p.name)+'</span><span class="mini-price">'+euro(priceOf(p))+(totalOf(p)===0?' · <em>esaurito</em>':'')+'</span></a>';
+    '<span class="mini-name">'+esc(p.name)+'</span><span class="mini-price">Offerta '+euro(priceOf(p))+(totalOf(p)===0?' · <em>esaurito</em>':'')+'</span></a>';
 }
 function railHTML(title,list,id){
   return '<section class="rail" aria-labelledby="'+id+'"><div class="rail-head"><h2 id="'+id+'">'+esc(title)+'</h2>'+
@@ -384,7 +407,7 @@ if(grid){
     const b=e.target.closest("[data-cat]");if(!b)return;
     filter=b.dataset.cat;
     tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));
-    $("#shopTitle").textContent=filter==="all"?"Tutta la collezione":catLabel(filter);
+    $("#shopTitle").textContent=filter==="all"?"I gadget della raccolta":catLabel(filter);
     renderGrid();
     const top=$("#shop").getBoundingClientRect().top+scrollY-170;
     if(scrollY>top)scrollTo({top,behavior:"smooth"});
@@ -398,16 +421,16 @@ if(grid){
   const cardHTML=p=>{
     const s=sel[p.id],url=productUrl(p,s.color),t=totalOf(p),alt=hoverImg(p,s.color),cols=colorsOf(p);
     const badges=(t===0?'<span class="badge out">Esaurito</span>':t!==null&&t<=5?'<span class="badge low">Ultimi pezzi</span>':p.nuovo?'<span class="badge new">Nuovo</span>':'');
-    const quick=t===0?'':'<div class="quick-add" aria-label="Aggiunta veloce, colore '+s.color+'"><span>Aggiungi in taglia</span><div class="qa-sizes">'+
+    const quick=(t===0||!OPEN)?'':'<div class="quick-add" aria-label="Aggiunta veloce, colore '+s.color+'"><span>Aggiungi in taglia</span><div class="qa-sizes">'+
       p.sizes.map(z=>{const out=qtyOf(p,s.color,z)===0||maxAddable(p,s.color,z)===0;return '<button type="button" data-quick="'+z+'"'+(out?' disabled':'')+'>'+z+'</button>'}).join("")+'</div></div>';
     return '<article class="card'+(alt?' has-alt':'')+(t===0?' is-out':'')+'" data-id="'+p.id+'">'+
       '<div class="media">'+
-        '<a class="media-link" href="'+url+'" aria-label="'+esc(p.family+" "+p.name)+': vedi il prodotto">'+
+        '<a class="media-link" href="'+url+'" aria-label="'+esc(p.family+" "+p.name)+': vedi il gadget">'+
           '<span class="img-a">'+mediaHTML(p,s.color)+'</span>'+(alt?'<span class="img-b"><img src="'+alt+'" alt="" loading="lazy"></span>':'')+
         '</a>'+badges+quick+
       '</div>'+
       '<div class="card-info">'+
-        '<div class="card-line"><h3><a href="'+url+'">'+esc(p.name)+'</a></h3><span class="price">'+euro(priceOf(p))+'</span></div>'+
+        '<div class="card-line"><h3><a href="'+url+'">'+esc(p.name)+'</a></h3><span class="price"><span class="offer-lbl">Offerta</span>'+euro(priceOf(p))+'</span></div>'+
         '<div class="card-line sub"><span class="cat">'+esc(p.family)+'</span>'+
           (cols.length>1?'<span class="dots">'+cols.map(c=>'<button type="button" class="dot" data-color="'+c+'" aria-pressed="'+(c===s.color)+'" aria-label="Colore '+c+'" title="'+c+'" style="background:'+SWATCH[c]+'"></button>').join("")+'</span>':'<span class="one-color">'+esc(cols[0]||"")+'</span>')+
         '</div>'+
@@ -415,7 +438,7 @@ if(grid){
   };
   function renderGrid(){
     const list=PRODUCTS.filter(p=>isActive(p)&&(filter==="all"||p.cat===filter));
-    grid.innerHTML=list.length?list.map(cardHTML).join(""):'<p class="empty">Nessun prodotto in questa categoria.</p>';
+    grid.innerHTML=list.length?list.map(cardHTML).join(""):'<p class="empty">Nessun gadget in questa categoria.</p>';
   }
   grid.addEventListener("click",e=>{
     const card=e.target.closest(".card");if(!card)return;
@@ -436,7 +459,7 @@ if(pdp){
   const qs=new URLSearchParams(location.search);
   const p=PRODUCTS.find(x=>x.id===qs.get("id"));
   if(!p){
-    pdp.innerHTML='<div class="notfound"><h1>Prodotto non trovato</h1><p>Forse il link è vecchio o il prodotto non è più disponibile.</p><a class="btn btn-orange" href="'+SHOP_URL+'">Torna al merchandising</a></div>';
+    pdp.innerHTML='<div class="notfound"><h1>Gadget non trovato</h1><p>Forse il link è vecchio o il gadget non è più disponibile.</p><a class="btn btn-orange" href="'+SHOP_URL+'">Torna alla raccolta fondi</a></div>';
     $("#pdpMore")&&($("#pdpMore").hidden=true);
   }else{
     const s={...sel[p.id]};
@@ -448,13 +471,13 @@ if(pdp){
     if(p.images.default&&!gal.some(g=>g.src===p.images.default))gal.unshift({src:p.images.default});
     (p.gallery||[]).forEach(g=>gal.push(typeof g==="string"?{src:g,color:p.galleryColor||p.colors[0]}:g));
 
-    document.title=p.family+" "+p.name+" | Merchandising Artyou Roma";
+    document.title=p.family+" "+p.name+" | Raccolta fondi Artyou Roma";
     const md=document.querySelector('meta[name="description"]');if(md)md.content=p.desc;
     const cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href="https://artyouroma.it"+productUrl(p);
     const og=document.querySelector('meta[property="og:image"]');if(og&&mainSrc)og.content="https://artyouroma.it"+mainSrc;
 
     const crumbs=$("#pdpCrumbs");
-    crumbs.innerHTML='<a href="/">Home</a><span>/</span><a href="'+SHOP_URL+'">Merchandising</a><span>/</span><span>'+esc(p.name)+'</span>';
+    crumbs.innerHTML='<a href="/">Home</a><span>/</span><a href="'+SHOP_URL+'">Raccolta fondi</a><span>/</span><span>'+esc(p.name)+'</span>';
 
     pdp.innerHTML=
       '<div class="gallery'+(gal.length>1?'':' single')+'">'+
@@ -474,7 +497,7 @@ if(pdp){
             '<div class="qty" aria-label="Quantità"><button type="button" data-q="-1" aria-label="Diminuisci">−</button><output id="pQty">1</output><button type="button" data-q="1" aria-label="Aumenta">+</button></div></div>'+
           '<button class="btn btn-orange add-big" id="pAdd" type="button"></button>'+
         '</div>'+
-        '<ul class="perks"><li>Ritiro gratuito in tutte le sedi Artyou</li><li>Paghi al ritiro in sede o online con PayPal</li><li>Dubbi sulla taglia? <a href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent("Ciao Artyou! Ho una domanda sulla taglia di "+p.family+" "+p.name+".")+'" target="_blank" rel="noopener">Scrivici su WhatsApp</a></li></ul>'+
+        '<ul class="perks"><li>L’intera offerta sostiene le attività di Artyou Roma</li><li>Versi l’offerta al ritiro in sede o online con PayPal</li><li>Ritiro in tutte le sedi Artyou</li><li>Vuoi sostenerci senza gadget? <a href="'+SHOP_URL+'#dona">Fai una donazione libera</a></li><li>Dubbi sulla taglia? <a href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent("Ciao Artyou! Ho una domanda sulla taglia di "+p.family+" "+p.name+".")+'" target="_blank" rel="noopener">Scrivici su WhatsApp</a></li></ul>'+
       '</div>';
 
     function render(){
@@ -484,7 +507,7 @@ if(pdp){
       
       pdp.querySelector(".main-img").innerHTML=imgHTML(mainSrc,p.family+" "+p.name+" – "+s.color,true)+badgeHTML(p);
       const th=pdp.querySelector(".thumbs");if(th)th.innerHTML=gal.length>1?gal.map((g,i)=>'<button type="button" class="thumb'+(g.src===mainSrc?' on':'')+'" data-g="'+i+'" aria-label="Foto '+(i+1)+(g.color?" – "+g.color:"")+'" aria-pressed="'+(g.src===mainSrc)+'"><img src="'+g.src+'" alt="'+esc(p.family+" "+p.name+(g.color?" – "+g.color:"")+" – foto "+(i+1))+'"></button>').join(""):"";
-      $("#pPrice").textContent=euro(priceOf(p,s.color,s.size));
+      $("#pPrice").innerHTML='<span class="offer-lbl">Offerta per la raccolta fondi</span>'+euro(priceOf(p,s.color,s.size));
       $("#pColor").textContent=s.color;$("#pSize").textContent=s.size;
       $("#pColors").innerHTML=swatchesHTML(p,s.color);
       $("#pSizes").innerHTML=sizesHTML(p,s.color,s.size);
@@ -492,9 +515,10 @@ if(pdp){
       pdp.querySelector('[data-q="1"]').disabled=qty>=max;pdp.querySelector('[data-q="-1"]').disabled=qty<=1;
       const q=qtyOf(p,s.color,s.size),msgs=[];
       if(Object.keys(p.images).length&&(p.noPhoto||[]).includes(s.color))msgs.push("La foto del colore "+s.color+" è in arrivo: il capo è lo stesso, cambia solo il colore.");
+      if(!OPEN)msgs.push(campaignState()==="soon"?"La raccolta apre il "+dataIt(CAMPAIGN.inizio)+".":"La raccolta fondi si è chiusa il "+dataIt(CAMPAIGN.fine)+": puoi ancora sostenerci con una donazione libera.");
       if(q!==null&&q>0&&q<=3)msgs.push("Ne restano solo "+q+" in questa taglia.");
       const note=$("#pNote");note.hidden=!msgs.length;note.textContent=msgs.join(" ");
-      const b=$("#pAdd"),narrow=false;b.disabled=max===0;b.innerHTML=(max>0?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>':'')+esc(addLabel(p,s.color,s.size,qty).replace(narrow?"Aggiungi al carrello":"\u0000","Aggiungi"));
+      const b=$("#pAdd"),narrow=false;b.disabled=max===0;b.innerHTML=(max>0?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>':'')+esc(addLabel(p,s.color,s.size,qty));
       history.replaceState(null,"",productUrl(p,s.color));
       setLd();
     }
@@ -531,14 +555,17 @@ if(pdp){
     }
     function openGuide(){window.openGuide&&window.openGuide()}
 
-    // dati strutturati per Google
+    // dati strutturati: pagina del gadget dentro la raccolta fondi (niente Product/Offer:
+    // i gadget non sono in vendita, sono il grazie per un'offerta)
     function setLd(){
       let el=$("#pdpLd");if(!el){el=document.createElement("script");el.type="application/ld+json";el.id="pdpLd";document.head.appendChild(el)}
-      const t=totalOf(p);
-      el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.family+" "+p.name,description:p.desc,
-        image:gal.map(g=>"https://artyouroma.it"+g.src),brand:{"@type":"Brand",name:"Artyou Roma"},
-        offers:{"@type":"Offer",priceCurrency:"EUR",price:priceOf(p).toFixed(2),url:"https://artyouroma.it"+productUrl(p),
-          availability:"https://schema.org/"+(t===0?"OutOfStock":"InStock")}});
+      el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebPage",name:p.family+" "+p.name+" | Raccolta fondi Artyou Roma",description:p.desc,
+        url:"https://artyouroma.it"+productUrl(p),primaryImageOfPage:gal.length?"https://artyouroma.it"+gal[0].src:undefined,
+        isPartOf:{"@id":"https://artyouroma.it/merchandising/#webpage"},
+        breadcrumb:{"@type":"BreadcrumbList",itemListElement:[
+          {"@type":"ListItem",position:1,name:"Home",item:"https://artyouroma.it/"},
+          {"@type":"ListItem",position:2,name:"Raccolta fondi",item:"https://artyouroma.it/merchandising/"},
+          {"@type":"ListItem",position:3,name:p.family+" "+p.name}]}});
     }
 
     // caroselli in fondo: le altre categorie (quella del prodotto è già sopra in "Altri modelli simili")
@@ -548,8 +575,8 @@ if(pdp){
       const same=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id&&isActive(x));
       const rest=CATS.filter(c=>c.id!=="all"&&c.id!==p.cat).reduce((a,c)=>a.concat(PRODUCTS.filter(x=>x.cat===c.id&&isActive(x))),[]);
       const groups=[];
-      if(same.length)groups.push({c:{label:p.cat==="tshirt"?"Altre t-shirt":p.cat==="felpe"?"Altre felpe":"Altri modelli"},list:same});
-      if(rest.length)groups.push({c:{label:"Completa il look"},list:rest});
+      if(same.length)groups.push({c:{label:p.cat==="tshirt"?"Altre t-shirt della raccolta":p.cat==="felpe"?"Altre felpe della raccolta":"Altri gadget"},list:same});
+      if(rest.length)groups.push({c:{label:"Altri gadget della raccolta"},list:rest});
       more.hidden=!groups.length;
       more.querySelector(".rails").innerHTML=groups.map((g,i)=>railHTML(g.c.label,g.list,"rMore"+i)).join("");
       wireRails(more);
@@ -558,6 +585,19 @@ if(pdp){
     render();renderMore();wireRails(pdp);
   }
 }
+
+/* Stato della campagna nella pagina principale */
+(function(){
+  const st=campaignState(),box=$("#campaignStatus"),txt=$("#campaignStatusText");
+  if(box&&txt){
+    box.dataset.state=st;
+    txt.textContent=st==="open"?"Raccolta aperta fino al "+dataIt(CAMPAIGN.fine)
+      :st==="soon"?"La raccolta apre il "+dataIt(CAMPAIGN.inizio)
+      :"Raccolta chiusa il "+dataIt(CAMPAIGN.fine)+" · grazie a chi ci ha sostenuto";
+  }
+  const shopHead=$("#shop .shop-head");
+  if(!OPEN&&shopHead)shopHead.insertAdjacentHTML("afterend",'<p class="campaign-closed-note">'+(st==="soon"?"La raccolta apre il "+dataIt(CAMPAIGN.inizio)+": da quel giorno potrai prenotare i gadget.":"La raccolta fondi è chiusa: i gadget non si possono più prenotare. Puoi sempre sostenerci con una <a href=\"#dona\">donazione libera</a>.")+'</p>');
+})();
 
 renderCart();loadStock();
 })();
