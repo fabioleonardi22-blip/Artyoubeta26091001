@@ -23,6 +23,8 @@ const CAMPAGNE=[
 ];
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const dataIt=(iso,anno)=>{const [y,m,d]=iso.split("-").map(Number);return (d===1?"1°":d)+" "+MESI[m-1]+(anno===false?"":" "+y)};
+// stesso mese: "20–27 dicembre" (più corto, per la riga di stato in alto)
+const periodoBreve=c=>c.inizio.slice(0,7)===c.fine.slice(0,7)?Number(c.inizio.slice(8,10))+"–"+dataIt(c.fine,false):periodoIt(c);
 const periodoIt=c=>"dal "+dataIt(c.inizio,c.inizio.slice(0,4)!==c.fine.slice(0,4))+" al "+dataIt(c.fine);
 function oggiRoma(now){
   try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(now||new Date())}
@@ -597,7 +599,7 @@ if(pdp){
   if(box&&txt){
     box.dataset.state=st;
     txt.textContent=st==="open"?CORRENTE.nome+" aperta fino al "+dataIt(CORRENTE.fine)
-      :st==="soon"?"Prossima: "+PROSSIMA.nome.replace("Raccolta fondi ","raccolta ")+", "+periodoIt(PROSSIMA)
+      :st==="soon"?"Prossima raccolta: "+PROSSIMA.nome.replace(/^Raccolta fondi (di |del |della |dell’|dell'|d’)?/i,"")+", "+periodoBreve(PROSSIMA)
       :"Raccolte chiuse · grazie a chi ci ha sostenuto";
   }
   const cal=$("#campaignCalendar");
