@@ -392,7 +392,7 @@
       else nav.appendChild(company);
 
       /* Logical desktop/mobile order:
-         Chi Siamo → Corsi → Spettacoli → WorkshoW → Festival → Aziende → Blog → Merchandising → Contatti.
+         Chi Siamo → Corsi → Spettacoli → WorkshoW → Festival → Aziende → Blog → Sostienici → Contatti.
          Keep any non-primary links after the main navigation items. */
       var desiredOrder=[
         {label:/^\s*chi siamo\s*$/i, href:'/chi-siamo/'},
