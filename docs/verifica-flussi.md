@@ -32,3 +32,13 @@ Codice di uscita: `0` nessun errore · `1` almeno un errore · `2` controlli non
 Livelli: **ERRORE** = soldi o dati incoerenti da correggere · **AVVISO** = da controllare a mano · **INFO** = da sapere.
 Lo script non scrive nulla: ogni controllo SQL è un `SELECT` (verificato dai test).
 Per il gestionale legge solo `ag_state`.
+
+## Verifica del contratto sito ↔ gestionale (senza database)
+
+```bash
+node scripts/verifica-contratto.mjs ../gestionaleartyou/platform
+```
+
+Fa passare dati di prova dalle funzioni vere del sito (feed incassi, prenotazioni dell'allievo) a quelle vere
+del gestionale e controlla che importi, date, metodi e stati arrivino intatti e che i dati scartati siano
+quelli giusti. Si può lanciare ovunque, anche senza password.
