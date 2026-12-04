@@ -1,6 +1,24 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-12-04",
   "articles": [
+    {
+      "slug": "armando-diaz-magnet-theater",
+      "title": "Armando Diaz: dalle radici di Chicago alla nascita del Magnet Theater",
+      "category": "Impro People",
+      "date": "2026-12-04",
+      "excerpt": "Scopriamo Armando Diaz, figura centrale dell'improvvisazione formatosi a Chicago sotto la guida di Del Close e fondatore del Magnet Theater a New York.",
+      "url": "/la-finestra-sul-cortile/armando-diaz-magnet-theater/",
+      "imageQuery": "new york theater stage",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Interior_of_the_New_York_State_Theater_at_Lincoln_Center_%28view_from_the_stage_-_February_12%2C_2006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/9/90/Interior_of_the_New_York_State_Theater_at_Lincoln_Center_%28view_from_the_stage_-_February_12%2C_2006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageAlt": "Interior of the New York State Theater at Lincoln Center (view from the stage - February 12, 2006)",
+      "imageCredit": {
+        "name": "No machine-readable author provided. Burdettekevin assumed (based on copyright claims).",
+        "url": "https://commons.wikimedia.org/wiki/File:Interior_of_the_New_York_State_Theater_at_Lincoln_Center_(view_from_the_stage_-_February_12,_2006).jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_the_New_York_State_Theater_at_Lincoln_Center_(view_from_the_stage_-_February_12,_2006).jpg",
+      "imageLicense": "Public domain"
+    },
     {
       "slug": "festival-radar-vancouver-oxford-edimburgo-gennaio-febbraio-2027",
       "title": "Festival Radar: Vancouver, Oxford ed Edimburgo a gennaio-febbraio 2027",
