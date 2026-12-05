@@ -6,7 +6,7 @@
   "dependencies": {
     "@vercel/blob": "2.9.0",
     "@vercel/functions": "^3.11.4",
-    "mysql2": "3.24.6",
+    "mysql2": "3.26.0",
     "stripe": "22.6.0"
   },
   "scripts": {
