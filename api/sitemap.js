@@ -22,7 +22,7 @@ const STATIC_URLS = [
   "/la-finestra-sul-cortile/",
   "/la-finestra-sul-cortile/improv-around-the-world-da-chicago-a-londra-e-barcellona/",
   "/la-finestra-sul-cortile/perche-guardare-oltre-il-proprio-palco/",
-  "/merchandising/",
+  "/sostienici/",
   "/privacy-policy/",
   "/countdown/",
   "/improv-generator/",

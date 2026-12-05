@@ -121,7 +121,7 @@ const PRODUCTS=[
 /* ===== Magazzino (Google Sheet tramite /api/merch) =====
    Se il magazzino non risponde, il sito resta usabile: niente
    disponibilità mostrate e l'ordine parte solo via WhatsApp. */
-const API="/api/merch",K_CART="artyou_merch_cart",SHOP_URL="/merchandising/";
+const API="/api/merch",K_CART="artyou_merch_cart",SHOP_URL="/sostienici/";
 const productUrl=(p,color)=>"/merchandising-prodotto.html?id="+encodeURIComponent(p.id)+(color?"&colore="+encodeURIComponent(color):"");
 let STOCK=null;
 const store={
@@ -568,10 +568,10 @@ if(pdp){
       let el=$("#pdpLd");if(!el){el=document.createElement("script");el.type="application/ld+json";el.id="pdpLd";document.head.appendChild(el)}
       el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebPage",name:p.family+" "+p.name+" | Raccolta fondi Artyou Roma",description:p.desc,
         url:"https://artyouroma.it"+productUrl(p),primaryImageOfPage:gal.length?"https://artyouroma.it"+gal[0].src:undefined,
-        isPartOf:{"@id":"https://artyouroma.it/merchandising/#webpage"},
+        isPartOf:{"@id":"https://artyouroma.it/sostienici/#webpage"},
         breadcrumb:{"@type":"BreadcrumbList",itemListElement:[
           {"@type":"ListItem",position:1,name:"Home",item:"https://artyouroma.it/"},
-          {"@type":"ListItem",position:2,name:"Raccolta fondi",item:"https://artyouroma.it/merchandising/"},
+          {"@type":"ListItem",position:2,name:"Raccolta fondi",item:"https://artyouroma.it/sostienici/"},
           {"@type":"ListItem",position:3,name:p.family+" "+p.name}]}});
     }
 

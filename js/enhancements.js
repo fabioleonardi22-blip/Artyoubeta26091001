@@ -403,7 +403,7 @@
         {label:/^\s*festival\s*$/i, href:'/rome-improv-festival/'},
         {label:/^\s*aziende\s*$/i, href:'/formazione-aziende/'},
         {label:/^\s*blog\s*$/i, href:'/la-finestra-sul-cortile/'},
-        {label:/^\s*(?:merchandising|sostienici)\s*$/i, href:'/merchandising/'},
+        {label:/^\s*(?:merchandising|sostienici)\s*$/i, href:'/sostienici/'},
         {label:/^\s*contatti\s*$/i}
       ];
       var links=Array.from(nav.querySelectorAll(':scope > a'));

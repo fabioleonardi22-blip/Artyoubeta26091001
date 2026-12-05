@@ -80,12 +80,27 @@
     },
     {
       "source": "/merchandising.html",
-      "destination": "/merchandising/",
+      "destination": "/sostienici/",
       "permanent": true
     },
     {
       "source": "/merchandising",
-      "destination": "/merchandising/",
+      "destination": "/sostienici/",
+      "permanent": true
+    },
+    {
+      "source": "/merchandising/",
+      "destination": "/sostienici/",
+      "permanent": true
+    },
+    {
+      "source": "/sostienici.html",
+      "destination": "/sostienici/",
+      "permanent": true
+    },
+    {
+      "source": "/sostienici",
+      "destination": "/sostienici/",
       "permanent": true
     },
     {
@@ -392,8 +407,8 @@
       "destination": "/lezione-gratuita.html"
     },
     {
-      "source": "/merchandising/",
-      "destination": "/merchandising.html"
+      "source": "/sostienici/",
+      "destination": "/sostienici.html"
     },
     {
       "source": "/improv-generator/:slug([a-z0-9-]+)/",

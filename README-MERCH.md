@@ -2,7 +2,7 @@
 
 ## La pagina è una raccolta fondi, non un negozio
 
-Dal 4 dicembre 2026 la pagina `/merchandising/` è impostata come **campagna di raccolta fondi** dell’associazione: i gadget (t-shirt, felpe, calzini…) si ricevono a fronte di un’**offerta** e solo durante la campagna. Riferimenti: art. 79 c. 4 lett. a) e art. 89 D.Lgs. 117/2017, Circolare AdE 1/E/2026.
+Dal 4 dicembre 2026 la pagina `/sostienici/` è impostata come **campagna di raccolta fondi** dell’associazione: i gadget (t-shirt, felpe, calzini…) si ricevono a fronte di un’**offerta** e solo durante la campagna. Riferimenti: art. 79 c. 4 lett. a) e art. 89 D.Lgs. 117/2017, Circolare AdE 1/E/2026.
 
 - Le raccolte (Natale, Befana, Pasqua, 1° Maggio) sono nell’elenco `CAMPAGNE` all’inizio di `js/merch.js` (`inizio`, `fine`, date incluse, ora di Roma); il calendario visibile è nella sezione `#campaignCalendar` di `merchandising.html` e va aggiornato insieme. Fuori da questi periodi la pagina resta online ma non si possono prenotare gadget; resta la donazione libera.
 - Nella pagina si parla di **offerta**, **sostegno**, **prenotazione del gadget**: evitare “prezzo”, “acquista”, “carrello”, “shop”.
