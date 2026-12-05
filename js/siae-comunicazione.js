@@ -85,6 +85,7 @@
     L.push("");
     L.push("Roma, lì " + v(d.placeDate));
     L.push("Recapito telefonico: " + v(d.phone));
+    L.push("Firma della Presidente: Giulia Scarpino");
     return L.join("\n");
   }
 
@@ -239,7 +240,7 @@
       "<div class=\"siae-sign\"><div class=\"left\">" +
       line(["Roma, lì", { k: "placeDate", c: "sm", a: "Data" }], mode, d) +
       line(["Recapito telefonico", { k: "phone", a: "Recapito telefonico" }], mode, d) +
-      "</div><div class=\"siae-firma\"><div></div>Firma</div></div>";
+      "</div><div class=\"siae-firma\"><div></div>Firma<div style=\"border:0;height:30px\"></div><div></div>Firma della Presidente<br><b>Giulia Scarpino</b></div></div>";
   }
 
   function build() {
