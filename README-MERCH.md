@@ -4,13 +4,13 @@
 
 Dal 4 dicembre 2026 la pagina `/sostienici/` è impostata come **campagna di raccolta fondi** dell’associazione: i gadget (t-shirt, felpe, calzini…) si ricevono a fronte di un’**offerta** e solo durante la campagna. Riferimenti: art. 79 c. 4 lett. a) e art. 89 D.Lgs. 117/2017, Circolare AdE 1/E/2026.
 
-- Le raccolte (Natale, Befana, Pasqua, 1° Maggio) sono nell’elenco `CAMPAGNE` all’inizio di `js/merch.js` (`inizio`, `fine`, date incluse, ora di Roma); il calendario visibile è nella sezione `#campaignCalendar` di `merchandising.html` e va aggiornato insieme. Fuori da questi periodi la pagina resta online ma non si possono prenotare gadget; resta la donazione libera.
+- Le raccolte (Natale, Befana, Pasqua, 1° Maggio) sono nell’elenco `CAMPAGNE` all’inizio di `js/merch.js` (`inizio`, `fine`, date incluse, ora di Roma); il calendario visibile è nella sezione `#campaignCalendar` di `sostienici.html` e va aggiornato insieme. Fuori da questi periodi la pagina resta online ma non si possono prenotare gadget; resta la donazione libera.
 - Nella pagina si parla di **offerta**, **sostegno**, **prenotazione del gadget**: evitare “prezzo”, “acquista”, “carrello”, “shop”.
 - Le **donazioni libere** (sezione `#dona`) sono separate dalle offerte per i gadget: vanno registrate a parte nel rendiconto.
 - Ogni prenotazione porta nelle note il nome della campagna, così a fine raccolta si può fare il rendiconto separato.
 - Da verificare con la commercialista: numero e vicinanza delle raccolte (Natale e Befana sono quasi attaccate), quali gadget sono di “modico valore” (felpe e jogger), e se va attivato invece il regime delle attività diverse.
 
-Il magazzino del merchandising vive in un **Google Sheet dedicato**. Le pagine `merchandising.html` e `merchandising-prodotto.html` lo leggono tramite `/api/merch` (proxy Vercel in `api/merch.js`), che a sua volta chiama lo script `google-apps-script/MerchMagazzino.gs`.
+Il magazzino del merchandising vive in un **Google Sheet dedicato**. Le pagine `sostienici.html` e `sostienici-prodotto.html` lo leggono tramite `/api/merch` (proxy Vercel in `api/merch.js`), che a sua volta chiama lo script `google-apps-script/MerchMagazzino.gs`.
 
 Finché lo script non è collegato, la pagina funziona lo stesso in **modalità solo WhatsApp**: niente disponibilità mostrate, l'ordine parte come messaggio WhatsApp.
 
@@ -58,7 +58,7 @@ Finché lo script non è collegato, la pagina funziona lo stesso in **modalità 
 - Il carrello del cliente resta salvato nel suo browser finché non invia l'ordine.
 
 ## File delle pagine
-- `merchandising.html` – il negozio (griglia prodotti con filtri).
-- `merchandising-prodotto.html?id=<id>` – la pagina di ogni prodotto (galleria, colori, taglie, modelli simili, altri prodotti).
+- `sostienici.html` – il negozio (griglia prodotti con filtri).
+- `sostienici-prodotto.html?id=<id>` – la pagina di ogni prodotto (galleria, colori, taglie, modelli simili, altri prodotti).
 - `css/merch.css` e `js/merch.js` – stile, catalogo, carrello e collegamento al magazzino, condivisi dalle due pagine.
 - Foto extra di un prodotto (retro, dettagli): caricale in `img/merch/` e aggiungile in `js/merch.js` come `gallery:["/img/merch/nome-foto.webp"]`; compaiono come miniature nella pagina prodotto.

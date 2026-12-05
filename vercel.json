@@ -79,6 +79,11 @@
       "permanent": true
     },
     {
+      "source": "/merchandising-prodotto.html",
+      "destination": "/sostienici-prodotto.html",
+      "permanent": true
+    },
+    {
       "source": "/merchandising.html",
       "destination": "/sostienici/",
       "permanent": true

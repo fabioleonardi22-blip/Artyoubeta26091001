@@ -122,7 +122,7 @@ const PRODUCTS=[
    Se il magazzino non risponde, il sito resta usabile: niente
    disponibilità mostrate e l'ordine parte solo via WhatsApp. */
 const API="/api/merch",K_CART="artyou_merch_cart",SHOP_URL="/sostienici/";
-const productUrl=(p,color)=>"/merchandising-prodotto.html?id="+encodeURIComponent(p.id)+(color?"&colore="+encodeURIComponent(color):"");
+const productUrl=(p,color)=>"/sostienici-prodotto.html?id="+encodeURIComponent(p.id)+(color?"&colore="+encodeURIComponent(color):"");
 let STOCK=null;
 const store={
   get(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}},
@@ -397,7 +397,7 @@ function wireRails(root){
 }
 
 /* ======================================================
-   PAGINA NEGOZIO (merchandising.html)
+   PAGINA NEGOZIO (sostienici.html)
    ====================================================== */
 const grid=$("#grid");
 if(grid){
@@ -459,7 +459,7 @@ if(grid){
 }
 
 /* ======================================================
-   PAGINA PRODOTTO (merchandising-prodotto.html?id=...)
+   PAGINA PRODOTTO (sostienici-prodotto.html?id=...)
    ====================================================== */
 const pdp=$("#pdp");
 if(pdp){
