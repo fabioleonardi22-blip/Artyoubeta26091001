@@ -85,7 +85,7 @@
     L.push("");
     L.push("Roma, lì " + v(d.placeDate));
     L.push("Recapito telefonico: " + v(d.phone));
-    L.push("Firma della Presidente: Giulia Scarpino");
+    if (d.presSign === "si") L.push("Firma della Presidente: Giulia Scarpino");
     return L.join("\n");
   }
 
@@ -153,6 +153,7 @@
     ".siae-hint{display:block;font-size:11px;margin:2px 0 0 6px}" +
     ".siae-mini{border:0;background:#EEF2F5;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px;color:#17202A}" +
     ".siae-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:30px}" +
+    ".siae-firma .siae-pres{font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive,Arial;font-size:20px;color:#0B2A6B;line-height:36px;height:36px;text-align:center}" +
     ".siae-sign .left{flex:1}.siae-firma{width:40%;text-align:center;font-size:11px}.siae-firma div{border-bottom:1px solid #000;height:36px;margin-bottom:4px}" +
     // Pannello email e azioni
     ".siae-panel{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;color:#17202A}" +
@@ -177,7 +178,7 @@
     "#siaePrint .siae-box.x::before,#siaePrint .siae-box.x::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
 
   var built = false, bodyEdited = false, subjectEdited = false;
-  var choice = { companyType: "amatoriale", paid: "pagamento", music: "no" };
+  var choice = { companyType: "amatoriale", paid: "pagamento", music: "no", presSign: "no" };
   function el(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -240,7 +241,9 @@
       "<div class=\"siae-sign\"><div class=\"left\">" +
       line(["Roma, lì", { k: "placeDate", c: "sm", a: "Data" }], mode, d) +
       line(["Recapito telefonico", { k: "phone", a: "Recapito telefonico" }], mode, d) +
-      "</div><div class=\"siae-firma\"><div></div>Firma<div style=\"border:0;height:30px\"></div><div></div>Firma della Presidente<br><b>Giulia Scarpino</b></div></div>";
+      "</div><div class=\"siae-firma\"><div></div>Firma</div></div>" +
+      "<div class=\"siae-sign\"><div class=\"left\">" + (edit ? "<span>Firma della Presidente Giulia Scarpino: " + boxes("presSign", [["si", "apponi"], ["no", "non apporre"]], mode, d) + "</span>" : "") +
+      "</div><div class=\"siae-firma\"><div class=\"siae-pres\">" + (d.presSign === "si" || (edit && choice.presSign === "si") ? "Giulia Scarpino" : "") + "</div>La Presidente</div></div>";
   }
 
   function build() {
@@ -308,6 +311,7 @@
   function setVal(k, v) { var n = el("siae_" + k); if (n) n.value = v == null ? "" : v; }
   function setChoice(group, value) {
     choice[group] = value;
+    if (group === "presSign") document.querySelectorAll(".siae-sheet .siae-pres").forEach(function (n) { n.textContent = value === "si" ? "Giulia Scarpino" : ""; });
     document.querySelectorAll(".siae-sheet .siae-box[data-group=\"" + group + "\"]").forEach(function (b) {
       var on = b.dataset.value === value;
       b.classList.toggle("x", on);
@@ -319,7 +323,7 @@
     var d = {};
     TEXT_KEYS.forEach(function (k) { d[k] = getVal(k); });
     d.notes = [d.notes, d.notes2].filter(Boolean).join(" ");
-    d.companyType = choice.companyType; d.paid = choice.paid; d.music = choice.music;
+    d.companyType = choice.companyType; d.paid = choice.paid; d.music = choice.music; d.presSign = choice.presSign;
     d.repSame = false;
     d.to = el("siaeTo").value.trim();
     return d;
