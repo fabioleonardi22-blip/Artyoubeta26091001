@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "articles": [
+    {
+      "slug": "impro-theatre-los-angeles-drammaturgia-improvvisata",
+      "title": "Impro Theatre a Los Angeles: quando l'improvvisazione incontra i grandi drammaturghi",
+      "category": "Improv around the world",
+      "date": "2026-12-07",
+      "excerpt": "A Los Angeles, Impro Theatre trasforma l'improvvisazione in opere teatrali integrali d'autore, unendo lo studio della drammaturgia alle radici del Theatresports.",
+      "url": "/la-finestra-sul-cortile/impro-theatre-los-angeles-drammaturgia-improvvisata/",
+      "imageQuery": "los angeles theater",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Los_Angeles_Theater_Sidewalk.jpg/1920px-Los_Angeles_Theater_Sidewalk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Los_Angeles_Theater_Sidewalk.jpg/1920px-Los_Angeles_Theater_Sidewalk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageAlt": "Los Angeles Theater Sidewalk",
+      "imageCredit": {
+        "name": "Visitor7",
+        "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Theater_Sidewalk.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Theater_Sidewalk.jpg",
+      "imageLicense": "CC BY-SA 3.0"
+    },
     {
       "slug": "armando-diaz-magnet-theater",
       "title": "Armando Diaz: dalle radici di Chicago alla nascita del Magnet Theater",
