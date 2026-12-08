@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "articles": [
+    {
+      "slug": "magnet-touring-company-improv-su-strada",
+      "title": "Magnet Touring Company: improv su strada tra Nord Carolina, Hawaii, Providence e Canada",
+      "category": "Improv around the world",
+      "date": "2026-12-08",
+      "excerpt": "Il Magnet Touring Company porta improvvisazione e workshop in Nord Carolina, Hawaii, Providence e Canada, estendendo la scena oltre New York.",
+      "url": "/la-finestra-sul-cortile/magnet-touring-company-improv-su-strada/",
+      "imageQuery": "touring improv theater",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/HK_NDH_%E4%B8%8A%E6%B0%B4_Sheung_Shui_%E5%8C%97%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82_Northern_District_City_Hall_Theatre_%E8%88%9E%E8%87%BA_stage_%E5%8F%B0%E4%B8%8A%E5%8F%B0%E4%B8%8B_night_June_2022_SS2_02.jpg/1920px-HK_NDH_%E4%B8%8A%E6%B0%B4_Sheung_Shui_%E5%8C%97%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82_Northern_District_City_Hall_Theatre_%E8%88%9E%E8%87%BA_stage_%E5%8F%B0%E4%B8%8A%E5%8F%B0%E4%B8%8B_night_June_2022_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/HK_NDH_%E4%B8%8A%E6%B0%B4_Sheung_Shui_%E5%8C%97%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82_Northern_District_City_Hall_Theatre_%E8%88%9E%E8%87%BA_stage_%E5%8F%B0%E4%B8%8A%E5%8F%B0%E4%B8%8B_night_June_2022_SS2_02.jpg/1920px-HK_NDH_%E4%B8%8A%E6%B0%B4_Sheung_Shui_%E5%8C%97%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82_Northern_District_City_Hall_Theatre_%E8%88%9E%E8%87%BA_stage_%E5%8F%B0%E4%B8%8A%E5%8F%B0%E4%B8%8B_night_June_2022_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageAlt": "HK NDH 上水 Sheung Shui 北區大會堂 Northern District City Hall Theatre 舞臺 stage 台上台下 night June 2022 SS2 02",
+      "imageCredit": {
+        "name": "BorGorZHUTze M0615",
+        "url": "https://commons.wikimedia.org/wiki/File:HK_NDH_%E4%B8%8A%E6%B0%B4_Sheung_Shui_%E5%8C%97%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82_Northern_District_City_Hall_Theatre_%E8%88%9E%E8%87%BA_stage_%E5%8F%B0%E4%B8%8A%E5%8F%B0%E4%B8%8B_night_June_2022_SS2_02.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:HK_NDH_%E4%B8%8A%E6%B0%B4_Sheung_Shui_%E5%8C%97%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82_Northern_District_City_Hall_Theatre_%E8%88%9E%E8%87%BA_stage_%E5%8F%B0%E4%B8%8A%E5%8F%B0%E4%B8%8B_night_June_2022_SS2_02.jpg",
+      "imageLicense": "CC BY-SA 4.0"
+    },
     {
       "slug": "impro-theatre-los-angeles-drammaturgia-improvvisata",
       "title": "Impro Theatre a Los Angeles: quando l'improvvisazione incontra i grandi drammaturghi",
