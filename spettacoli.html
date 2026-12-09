@@ -446,6 +446,12 @@ var current="Tutti",events=[];
 function badge(label,tbd){
  if(tbd)return{day:"?",month:"presto"};
  var s=String(label||"");
+ var n=s.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d{2})\b/)||s.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+ if(n){
+   var iso=/^20\d{2}$/.test(n[1]),dd=iso?n[3]:n[1],mm=iso?n[2]:n[2];
+   var short=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][Number(mm)-1];
+   if(short)return{day:String(dd).padStart(2,"0"),month:short};
+ }
  var m=s.match(/\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/i);
  if(!m)return{day:"•",month:"data"};
  var mo={gennaio:"gen",febbraio:"feb",marzo:"mar",aprile:"apr",maggio:"mag",giugno:"giu",luglio:"lug",agosto:"ago",settembre:"set",ottobre:"ott",novembre:"nov",dicembre:"dic"};
@@ -472,6 +478,8 @@ function eventEndTime(e){
    if(!m[3]&&mon<now.getMonth()-6)year+=1;
    values.push(new Date(year,mon,Number(m[1]),23,59,59,999).getTime());
  }
+ var nre=/(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d{2})/g,k;
+ while((k=nre.exec(labels))){values.push(new Date(Number(k[3]),Number(k[2])-1,Number(k[1]),23,59,59,999).getTime());}
  return values.length?Math.max.apply(Math,values):Infinity;
 }
 function eventHref(ev,firstDate){
