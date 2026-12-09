@@ -603,7 +603,7 @@
     if(!document.getElementById('artyou-workshow-tm-style')){
       var s=document.createElement('style');
       s.id='artyou-workshow-tm-style';
-      s.textContent='.artyou-tm{display:inline-block!important;font-family:inherit!important;font-size:.4em!important;line-height:1!important;letter-spacing:.02em!important;word-spacing:0!important;white-space:nowrap!important;vertical-align:top!important;position:relative!important;top:.39em!important;margin-left:.12em!important;font-weight:700!important;text-transform:none!important;opacity:.9;} header nav .artyou-tm{top:.52em!important;} h1 .artyou-tm{top:0!important;} h2 .artyou-tm,h3 .artyou-tm{top:.52em!important;} nav[aria-label="Percorso"] .artyou-tm{top:.82em!important;font-size:.34em!important;}';
+      s.textContent='.artyou-tm{display:inline-block!important;font-family:inherit!important;font-size:.4em!important;line-height:0!important;letter-spacing:.02em!important;word-spacing:0!important;white-space:nowrap!important;vertical-align:1.05em!important;position:static!important;top:auto!important;margin-left:.12em!important;font-weight:700!important;text-transform:none!important;opacity:.9;}';
       document.head.appendChild(s);
     }
     var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
