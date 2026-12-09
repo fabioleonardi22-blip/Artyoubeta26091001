@@ -43,11 +43,10 @@ html,body{margin:0;background:#11181D;color:var(--ink);font-family:'Instrument S
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:100%}
 .poster{width:100%;aspect-ratio:4/5;height:auto;background:#26343D center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:#C9D2D8;flex:0 0 auto}
-.poster-duo{display:grid!important;grid-template-columns:1fr 1fr;gap:4px;background:#4A1040!important;padding:0;aspect-ratio:4/5}
-.poster-duo .half{position:relative;display:flex;align-items:flex-end;background:#4A1040 center/cover no-repeat;text-decoration:none;color:#fff;min-height:0}
-.poster-duo .half+.half{border-left:2px solid #fff}
-.poster-duo .half-label{width:100%;padding:28px 10px 10px;background:linear-gradient(to top,rgba(20,6,18,.88),rgba(20,6,18,0));font-size:12px;line-height:1.25;font-weight:700}
-.poster-duo .half-label small{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.poster-duo{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start!important;gap:6px;background:#fff!important;padding:0;aspect-ratio:auto!important;height:auto!important}
+.poster-duo .half{position:relative;display:flex;align-items:flex-end;width:100%;aspect-ratio:4/5;border-radius:0;background:#4A1040 center/cover no-repeat;text-decoration:none;color:#fff;min-height:0}
+.poster-duo .half-label{width:100%;padding:28px 12px 10px;background:linear-gradient(to top,rgba(20,6,18,.88),rgba(20,6,18,0));font-size:13px;line-height:1.25;font-weight:700}
+.poster-duo .half-label small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.9;margin-bottom:2px}
 .poster-duo .badge{z-index:2}
 .badge{position:absolute;top:18px;left:18px;background:#fff;color:#13181D;border-radius:14px;padding:10px 14px;min-width:58px;text-align:center}
 .badge strong{display:block;font-family:'Bricolage Grotesque',Georgia,sans-serif;font-size:30px;line-height:1}
