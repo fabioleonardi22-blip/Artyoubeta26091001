@@ -647,6 +647,7 @@ a{color:#1A6E99}a:hover{color:#12506F}
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3F474E;">I posti nei workshop e le camere sono limitati. La quota è composta dalla <strong>tessera associativa Artyou (12 €)</strong>, se non sei già socio, e dal <strong>contributo corsi</strong>, che dipende da cosa scegli (vedi i prezzi qui sopra). Il pagamento online è temporaneamente sospeso: prenoti ora e la segreteria (<strong>info@artyouroma.it</strong>) ti contatta per regolare le quote.</p>
 <div style="display: flex; flex-direction: column; gap: 16px;">
 <h3 class="am-fs-s" style="margin: 0; font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 24px;">I workshop e i loro formatori</h3>
+<p id="yep-formatori-note" style="margin: -4px 0 0; font-size: 16px; line-height: 1.5; color: #3F474E;">I prossimi insegnanti verranno svelati all’inizio del 2027.</p>
 <div class="am-grid2 am-k" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
 <sc-for list="{{wsCards}}" as="w" hint-placeholder-count="4">
 <article style="background: #FFFFFF; border: 2px solid {{w.border}}; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
@@ -1106,7 +1107,7 @@ class Component extends DCLogic {
       return /I workshop e i loro formatori/i.test(x.textContent||"");
     });
     if(h){
-      var box=h.nextElementSibling;
+      var box=h.nextElementSibling; if(box&&box.id==="yep-formatori-note") box=box.nextElementSibling;
       var cards=box?Array.from(box.querySelectorAll("article")):[];
       ids.forEach(function(id,i){
         var ev=info[id], card=cards[i];
