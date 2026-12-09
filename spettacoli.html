@@ -43,11 +43,6 @@ html,body{margin:0;background:#11181D;color:var(--ink);font-family:'Instrument S
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:100%}
 .poster{width:100%;aspect-ratio:4/5;height:auto;background:#26343D center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:#C9D2D8;flex:0 0 auto}
-.poster-duo{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start!important;gap:6px;background:#fff!important;padding:0;aspect-ratio:auto!important;height:auto!important}
-.poster-duo .half{position:relative;display:flex;align-items:flex-end;width:100%;aspect-ratio:4/5;border-radius:0;background:#4A1040 center/cover no-repeat;text-decoration:none;color:#fff;min-height:0}
-.poster-duo .half-label{width:100%;padding:28px 12px 10px;background:linear-gradient(to top,rgba(20,6,18,.88),rgba(20,6,18,0));font-size:13px;line-height:1.25;font-weight:700}
-.poster-duo .half-label small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.9;margin-bottom:2px}
-.poster-duo .badge{z-index:2}
 .badge{position:absolute;top:18px;left:18px;background:#fff;color:#13181D;border-radius:14px;padding:10px 14px;min-width:58px;text-align:center}
 .badge strong{display:block;font-family:'Bricolage Grotesque',Georgia,sans-serif;font-size:30px;line-height:1}
 .badge span{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
@@ -515,20 +510,7 @@ function renderCard(e,past){
  var where=[e.venue,e.addr].filter(Boolean).join(" · "),detailHref=eventHref(e,first);
  var actions=past?"":
    '<div class="actions"><a class="btn primary" href="'+detailHref+'">'+(e.informational?'Chiedi informazioni':'Prenota')+'</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/393271881956?text='+encodeURIComponent("Ciao! Vorrei informazioni su "+(e.title||"questo evento")+" · "+(first.label||"")+".")+'">WhatsApp</a></div>';
- var isSaggi=/vortice/.test(slugText+" "+titleText)||/^saggi$/i.test(e.cat||"")||!!(e.saggi&&(e.saggi.show1||e.saggi.show2));
- var posterHtml;
- if(isSaggi){
-   // due spettacoli nella stessa serata: un box per ciascuna locandina (file /img/saggi/<giorno>-feb-spettacolo-<n>.jpg)
-   var sg=e.saggi||{},dayNum=/^\d+$/.test(b.day)?String(Number(b.day)):"";
-   var halves=[1,2].map(function(n){
-     var sh=sg["show"+n]||{},src=sh.poster||(dayNum?"/img/saggi/"+dayNum+"-feb-spettacolo-"+n+".jpg":"");
-     var label=sh.title?esc(sh.title):"";
-     return '<a href="'+detailHref+'" class="half" aria-label="Locandina del '+(n===1?"primo":"secondo")+' spettacolo" style="'+(src?'background-image:url('+encodeURI(src)+');':'')+'"><span class="half-label"><small>'+(n===1?"1° spettacolo":"2° spettacolo")+'</small>'+label+'</span></a>';
-   }).join("");
-   posterHtml='<div class="poster poster-duo">'+halves+'<div class="badge"><strong>'+esc(b.day)+'</strong><span>'+esc(b.month)+'</span></div></div>';
- }else{
-   posterHtml='<a href="'+detailHref+'" class="poster" style="'+posterStyle+';text-decoration:none"><div class="badge"><strong>'+esc(b.day)+'</strong><span>'+esc(b.month)+'</span></div></a>';
- }
+ var posterHtml='<a href="'+detailHref+'" class="poster" style="'+posterStyle+';text-decoration:none"><div class="badge"><strong>'+esc(b.day)+'</strong><span>'+esc(b.month)+'</span></div></a>';
  art.innerHTML=posterHtml+
    '<div class="card-body"><span class="cat" style="color:'+col[1]+'">'+esc(e.cat||"Evento")+'</span>'+
    '<h2><a href="'+detailHref+'" style="color:inherit;text-decoration:none">'+esc(e.title||"Evento")+'</a></h2>'+
@@ -536,10 +518,27 @@ function renderCard(e,past){
    (e.desc?'<p class="desc">'+esc(e.desc)+'</p>':'')+actions+'</div>';
  return art;
 }
+function expandSaggi(list){
+ // Un Vortice di Emozioni: ogni serata ha due spettacoli, quindi due finestre (locandine) per giornata
+ var out=[];
+ list.forEach(function(e){
+   var t=(String(e.slug||"")+" "+String(e.title||"")).toLowerCase();
+   if(!(/vortice/.test(t)||(e.saggi&&(e.saggi.show1||e.saggi.show2)))){out.push(e);return;}
+   var first=e.dates&&e.dates.length?e.dates[0]:{label:""},day=badge(first.label,e.tbd).day,sg=e.saggi||{};
+   [1,2].forEach(function(n){
+     var sh=sg["show"+n]||{},copy=Object.assign({},e);
+     copy.title=sh.title||((e.title||"Un Vortice di Emozioni")+" · "+(n===1?"primo":"secondo")+" spettacolo");
+     copy.poster=sh.poster||(/^\d+$/.test(day)?"/img/saggi/"+String(Number(day))+"-feb-spettacolo-"+n+".jpg":"");
+     copy.desc=(n===1?"Primo":"Secondo")+" spettacolo della serata"+(sh.teacher?" · Formatore: "+sh.teacher:"")+".";
+     out.push(copy);
+   });
+ });
+ return out;
+}
 function render(){
  var box=document.getElementById("grid"),pastBox=document.getElementById("past-grid"),empty=document.getElementById("empty"),pastEmpty=document.getElementById("past-empty");
  box.innerHTML="";pastBox.innerHTML="";
- var filtered=events.filter(function(e){return current==="Tutti"||e.cat===current});
+ var filtered=expandSaggi(events.filter(function(e){return current==="Tutti"||e.cat===current}));
  var now=Date.now(),upcoming=filtered.filter(function(e){return eventEndTime(e)>=now}),past=filtered.filter(function(e){return eventEndTime(e)<now});
  upcoming.sort(function(a,b){return eventEndTime(a)-eventEndTime(b)});
  past.sort(function(a,b){return eventEndTime(b)-eventEndTime(a)});
