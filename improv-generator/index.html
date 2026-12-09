@@ -217,7 +217,16 @@ object:[
 };
 var current={place:"",status:"",emotion:"",character:"",relation:"",objective:"",genre:"",object:""},timerId=null;
 function $(id){return document.getElementById(id)}
-function random(kind){var a=DATA[kind],prev=current[kind],v=prev;if(a.length<2)return a[0];while(v===prev)v=a[Math.floor(Math.random()*a.length)];current[kind]=v;return v}
+var bag={};
+// Estrazione "a sacchetto": ogni parola esce una volta sola finché non sono uscite tutte, poi si rimescola
+// (senza ripetere subito l'ultima uscita). Prima si pescava a caso ogni volta, quindi le ripetizioni erano frequenti.
+function refill(kind){
+ var a=DATA[kind].slice(),i,j,t;
+ for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}
+ if(a.length>1&&a[a.length-1]===current[kind]){t=a[0];a[0]=a[a.length-1];a[a.length-1]=t}
+ bag[kind]=a;
+}
+function random(kind){var a=DATA[kind],v;if(a.length<2)return a[0];if(!bag[kind]||!bag[kind].length)refill(kind);v=bag[kind].pop();current[kind]=v;return v}
 function flash(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
 function sync(kind){
  var cap=kind.charAt(0).toUpperCase()+kind.slice(1);
