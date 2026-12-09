@@ -156,10 +156,13 @@ class Component extends DCLogic {
     // Quote YEP: tessera associativa Artyou (12 €, si toglie se già socio) + contributo corsi (dipende dalla scelta).
     var TESSERA=12;
     var contributoText=fullPrice?fullPrice+" €":"da confermare";
-    var totale=(fullPrice||0)+(nuovoSocio?TESSERA:0);
+    var ANTICIPO=110; // anticipo per bloccare il posto, sul contributo corsi
+    var anticipo=(fullPrice&&fullPrice>ANTICIPO)?ANTICIPO:(fullPrice||0);
+    var saldo=fullPrice?Math.max(fullPrice-anticipo,0):0;
+    var totale=(anticipo||0)+(nuovoSocio?TESSERA:0);
     var payOpts=[
       Object.assign({label:"Diventa socio · 12 €",pick:function(){ self.setState({socio:!nuovoSocio}); }},self.chip(nuovoSocio)),
-      Object.assign({label:"Contributo corsi · "+contributoText,pick:function(){}},self.chip(true))
+      Object.assign({label:(fullPrice?"Blocca il tuo posto · "+anticipo+" €":"Contributo corsi · "+contributoText),pick:function(){}},self.chip(true))
     ];
 
     return {
@@ -167,10 +170,10 @@ class Component extends DCLogic {
       eventId: eventId,
       bookingResources: "",
       bookingChoice: what,
-      bookingNote: roomNote + " · Contributo corsi YEP: " + priceText + (nuovoSocio ? " · Tessera 12 € da fare" : " · Già socio"),
+      bookingNote: roomNote + " · Contributo corsi YEP: " + priceText + (nuovoSocio ? " · Tessera 12 € da fare" : " · Già socio") + (fullPrice ? " · Anticipo per bloccare il posto: " + anticipo + " € (saldo " + saldo + " €)" : ""),
       bookingSeats: 1,
       payOnline: true,
-      paymentMode: nuovoSocio ? "Tessera 12 € + contributo corsi " + contributoText + " · da regolare con la segreteria" : "Contributo corsi " + contributoText + " (già socio) · da regolare con la segreteria",
+      paymentMode: fullPrice ? (nuovoSocio ? "Tessera 12 € + anticipo " + anticipo + " € per bloccare il posto (contributo corsi " + contributoText + ", saldo " + saldo + " €) · da regolare con la segreteria" : "Anticipo " + anticipo + " € per bloccare il posto (contributo corsi " + contributoText + ", saldo " + saldo + " €, già socio) · da regolare con la segreteria") : (nuovoSocio ? "Tessera 12 € + contributo corsi " + contributoText + " · da regolare con la segreteria" : "Contributo corsi " + contributoText + " (già socio) · da regolare con la segreteria"),
       paymentAmount: totale || "",
       tesseraValue: nuovoSocio ? "da_fare" : "si",
       payOpts: payOpts,
@@ -182,8 +185,8 @@ class Component extends DCLogic {
       capacityPending: !capacityReady,
       soldTitle: "Workshop al completo",
       payNote: (nuovoSocio
-        ? "Totale "+(fullPrice?totale+" €":"12 € + contributo corsi da confermare")+" (tessera associativa 12 € + contributo corsi "+contributoText+"). Sei già socio? Tocca “Diventa socio” per toglierla."
-        : "Totale "+(fullPrice?totale+" €":"da confermare")+" per il contributo corsi: risulti già socio. Se la tessera è scaduta, tocca di nuovo “Diventa socio”.")
+        ? (fullPrice?"Per bloccare il posto: "+totale+" € (tessera associativa 12 € + anticipo "+anticipo+" € sul contributo corsi di "+contributoText+"). Il saldo di "+saldo+" € si regola con la segreteria.":"12 € + contributo corsi da confermare")+" Sei già socio? Tocca “Diventa socio” per toglierla."
+        : (fullPrice?"Per bloccare il posto: "+totale+" € di anticipo sul contributo corsi di "+contributoText+" (saldo "+saldo+" €): risulti già socio.":"Contributo corsi da confermare: risulti già socio.")+" Se la tessera è scaduta, tocca di nuovo “Diventa socio”.")
         + " Prenoti ora senza pagare online: la segreteria ti contatta per regolare le quote." + (hasStay ? " La camera resta una preferenza." : ""),
       ctaLabel: "Conferma prenotazione",
       wa: "https://wa.me/393271881956?text=" + encodeURIComponent("Ciao! Vorrei prenotare YEP 2027: " + what + "."),
