@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderArticle, bodyFromParagraphs, sourcesFromList } from "./blog-template.mjs";
-import { findImage, QUERY_RUBRICA } from "./blog-images.mjs";
+import { findImage } from "./blog-images.mjs";
 import { sourcesForCategory, proposeUnique } from "./blog-editorial.mjs";
 
 // Due articoli a settimana:
@@ -177,11 +177,12 @@ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u03
    Legge i calendari pubblici dei festival (sources.json, type "festival-directory"),
    fa estrarre al modello SOLO i festival presenti in quei testi e poi controlla il sito
    ufficiale di ognuno: è "verificato" se il sito risponde e cita il nome e l'anno. */
+let estrazioneFallita=false;
 async function trovaFestival(){
   const dirs=sourceList.filter(s=>s.type==="festival-directory");
   const docs=[];
   for(const s of dirs){
-    try{docs.push({source:s,text:await fetchText(s.url,{limit:15000})});}catch(e){console.log(String(e));}
+    try{docs.push({source:s,text:await fetchText(s.url,{limit:7000})});}catch(e){console.log(String(e));}
   }
   if(!docs.length){console.log("Nessun calendario di festival raggiungibile.");return [];}
   const prompt=`Oggi è ${today}. Qui sotto ci sono calendari pubblici di festival di improvvisazione teatrale.
@@ -194,7 +195,7 @@ ${docs.map((d,i)=>`CALENDARIO ${i+1}: ${d.source.name}\nURL: ${d.source.url}\nTE
 Restituisci SOLO JSON:
 {"festivals":[{"name":"","city":"","country":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","official_url":"","directory_url":""}]}`;
   let out;
-  try{out=await chiediAI(prompt);}catch(e){console.log("Estrazione festival fallita:",String(e));return [];}
+  try{out=await chiediAI(prompt);}catch(e){console.log("Estrazione festival fallita:",String(e));estrazioneFallita=true;return [];}
   const dirUrls=new Set(dirs.map(d=>d.url));
   const seen=new Set();
   const list=[];
@@ -256,6 +257,11 @@ if(category==="Festival Radar"){
   for(const u of dirs){
     const s=sourceList.find(x=>x.url===u);
     try{docs.push({source:{name:s?.name||u,url:u},text:await fetchText(u)});}catch(e){console.log(String(e));}
+  }
+  if(estrazioneFallita&&!process.env.RUBRICA){
+    // errore temporaneo del modello: meglio far fallire l'esecuzione e lasciar ripartire i tentativi di riserva
+    // del giorno, invece di sostituire il Festival Radar del lunedì con un'altra rubrica
+    throw new Error("Estrazione dei festival non riuscita (servizio AI): riprovo con i tentativi di riserva.");
   }
   if(festivalScelti.length<1||docs.length<1){
     console.log("Festival insufficienti: passo alla rubrica Improv around the world.");
@@ -355,8 +361,8 @@ let img=null;
 try{
   const q=String(a.image_query||"").replace(/[^\w\s-]/g," ").trim().slice(0,60);
   const exclude=[...usedImages];
-  img=await findImage(q||QUERY_RUBRICA[a.category]||"improv theatre stage",{seed:a.slug,exclude});
-  if(!img&&q) img=await findImage(QUERY_RUBRICA[a.category]||"improv theatre stage",{seed:a.slug+"-category",exclude});
+  // niente ricerche di riserva "per rubrica": le copertine generiche di categoria sono vietate (AGENTS.md)
+  if(q) img=await findImage(q,{seed:a.slug,exclude});
 }catch(e){console.log("Foto non trovata:",String(e));}
 if(!img||!img.image) throw new Error("Copertina editoriale unica non disponibile: pubblicazione bloccata per evitare immagini duplicate o generiche.");
 if(usedImages.has(String(img.image).split("?")[0])) throw new Error("Copertina già utilizzata: pubblicazione bloccata.");
