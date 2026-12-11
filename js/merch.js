@@ -231,7 +231,7 @@ document.body.insertAdjacentHTML("beforeend",`
     <div class="panel-head"><h2 id="cartTitle">Il tuo sostegno</h2><button class="close" data-close aria-label="Chiudi">×</button></div>
     <div class="panel-scroll" id="cartItems"></div>
     <form class="checkout" id="checkout" novalidate>
-      <div class="total"><span>Totale offerta</span><strong id="cartTotal">€ 0,00</strong></div>
+      <div class="total"><span>Totale offerta minima consigliata</span><strong id="cartTotal">€ 0,00</strong></div>
       <div class="fields">
         <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
         <label>Telefono<input name="tel" type="tel" autocomplete="tel" required></label>
@@ -256,7 +256,7 @@ document.body.insertAdjacentHTML("beforeend",`
       </fieldset>
       <div class="err" id="formErr" role="alert"></div>
       <button type="submit" class="btn btn-orange send">Conferma il tuo sostegno</button>
-      <p class="fine" id="payFine">Ti mettiamo da parte i gadget e versi l’offerta al ritiro in sede. I dati servono solo a gestire la raccolta (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).</p>
+      <p class="fine" id="payFine">Ti mettiamo da parte i gadget e versi l’offerta al ritiro in sede. L’importo è un’erogazione liberale e il gadget un ringraziamento simbolico: non è una vendita. I dati servono solo a gestire la raccolta (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).</p>
     </form>
     <div class="done" id="done" hidden>
       <div class="done-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -324,7 +324,7 @@ function waUrl(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t
 function paypalUrl(id,tot){return "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business="+encodeURIComponent(PAYPAL_EMAIL)+"&item_name="+encodeURIComponent(CAMPAIGN.nome+" – "+id)+"&invoice="+encodeURIComponent(id)+"&amount="+encodeURIComponent(Number(tot).toFixed(2))+"&currency_code=EUR"}
 function sendLabel(){const f=$("#checkout"),pp=(f.querySelector('[name=pagamento]:checked')||{}).value==="PayPal";
   f.querySelector(".send").textContent=pp?"Conferma e versa con PayPal":"Conferma il tuo sostegno";
-  $("#payFine").innerHTML=(pp?"Dopo la conferma ti portiamo su PayPal per versare l’offerta: i gadget restano riservati per te.":"Ti mettiamo da parte i gadget e versi l’offerta al ritiro in sede.")+' I dati servono solo a gestire la raccolta (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).'}
+  $("#payFine").innerHTML=(pp?"Dopo la conferma ti portiamo su PayPal per versare l’offerta: i gadget restano riservati per te.":"Ti mettiamo da parte i gadget e versi l’offerta al ritiro in sede.")+' L’importo è un’erogazione liberale e il gadget un ringraziamento simbolico: non è una vendita. I dati servono solo a gestire la raccolta (<a href="/privacy-policy/" target="_blank" rel="noopener">privacy</a>).'}
 $("#checkout").addEventListener("change",e=>{if(e.target.name==="pagamento")sendLabel()});
 const ERRORI={campi_mancanti:"Compila nome, telefono, email e sede di ritiro.",email_non_valida:"Controlla l’indirizzo email.",email_mancante:"Per versare con PayPal serve l’email.",telefono_non_valido:"Controlla il numero di telefono.",
   sede_non_valida:"Scegli una sede dall’elenco.",quantita_eccessiva:"Puoi ordinare al massimo 10 pezzi per articolo e 20 in tutto.",
@@ -380,7 +380,7 @@ addEventListener("storage",e=>{if(e.key===K_CART){cart=store.get(K_CART,[]);rend
 /* ===== Mini-card usata nei caroselli ===== */
 function miniHTML(p){
   return '<a class="mini" href="'+productUrl(p)+'"><span class="mini-img">'+mediaHTML(p,colorsOf(p)[0]||p.colors[0])+'</span>'+
-    '<span class="mini-name">'+esc(p.name)+'</span><span class="mini-price">Offerta '+euro(priceOf(p))+(totalOf(p)===0?' · <em>esaurito</em>':'')+'</span></a>';
+    '<span class="mini-name">'+esc(p.name)+'</span><span class="mini-price">Offerta minima consigliata '+euro(priceOf(p))+(totalOf(p)===0?' · <em>esaurito</em>':'')+'</span></a>';
 }
 function railHTML(title,list,id){
   return '<section class="rail" aria-labelledby="'+id+'"><div class="rail-head"><h2 id="'+id+'">'+esc(title)+'</h2>'+
@@ -437,7 +437,7 @@ if(grid){
         '</a>'+badges+quick+
       '</div>'+
       '<div class="card-info">'+
-        '<div class="card-line"><h3><a href="'+url+'">'+esc(p.name)+'</a></h3><span class="price"><span class="offer-lbl">Offerta</span>'+euro(priceOf(p))+'</span></div>'+
+        '<div class="card-line"><h3><a href="'+url+'">'+esc(p.name)+'</a></h3><span class="price"><span class="offer-lbl">Offerta minima consigliata</span>'+euro(priceOf(p))+'</span></div>'+
         '<div class="card-line sub"><span class="cat">'+esc(p.family)+'</span>'+
           (cols.length>1?'<span class="dots">'+cols.map(c=>'<button type="button" class="dot" data-color="'+c+'" aria-pressed="'+(c===s.color)+'" aria-label="Colore '+c+'" title="'+c+'" style="background:'+SWATCH[c]+'"></button>').join("")+'</span>':'<span class="one-color">'+esc(cols[0]||"")+'</span>')+
         '</div>'+
@@ -504,7 +504,7 @@ if(pdp){
             '<div class="qty" aria-label="Quantità"><button type="button" data-q="-1" aria-label="Diminuisci">−</button><output id="pQty">1</output><button type="button" data-q="1" aria-label="Aumenta">+</button></div></div>'+
           '<button class="btn btn-orange add-big" id="pAdd" type="button"></button>'+
         '</div>'+
-        '<ul class="perks"><li>L’intera offerta sostiene le attività di Artyou Roma</li><li>Versi l’offerta al ritiro in sede o online con PayPal</li><li>Ritiro in tutte le sedi Artyou</li><li>Vuoi sostenerci senza gadget? <a href="'+SHOP_URL+'#dona">Fai una donazione libera</a></li><li>Dubbi sulla taglia? <a href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent("Ciao Artyou! Ho una domanda sulla taglia di "+p.family+" "+p.name+".")+'" target="_blank" rel="noopener">Scrivici su WhatsApp</a></li></ul>'+
+        '<ul class="perks"><li>L’offerta è un’erogazione liberale che sostiene le attività di Artyou Roma APS; il gadget è un ringraziamento simbolico di modico valore</li><li>Versi l’offerta al ritiro in sede o online con PayPal</li><li>Ritiro in tutte le sedi Artyou</li><li>Vuoi sostenerci senza gadget? <a href="'+SHOP_URL+'#dona">Fai una donazione libera</a></li><li>Dubbi sulla taglia? <a href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent("Ciao Artyou! Ho una domanda sulla taglia di "+p.family+" "+p.name+".")+'" target="_blank" rel="noopener">Scrivici su WhatsApp</a></li></ul>'+
       '</div>';
 
     function render(){
@@ -514,7 +514,7 @@ if(pdp){
       
       pdp.querySelector(".main-img").innerHTML=imgHTML(mainSrc,p.family+" "+p.name+" – "+s.color,true)+badgeHTML(p);
       const th=pdp.querySelector(".thumbs");if(th)th.innerHTML=gal.length>1?gal.map((g,i)=>'<button type="button" class="thumb'+(g.src===mainSrc?' on':'')+'" data-g="'+i+'" aria-label="Foto '+(i+1)+(g.color?" – "+g.color:"")+'" aria-pressed="'+(g.src===mainSrc)+'"><img src="'+g.src+'" alt="'+esc(p.family+" "+p.name+(g.color?" – "+g.color:"")+" – foto "+(i+1))+'"></button>').join(""):"";
-      $("#pPrice").innerHTML='<span class="offer-lbl">Offerta per la raccolta fondi</span>'+euro(priceOf(p,s.color,s.size));
+      $("#pPrice").innerHTML='<span class="offer-lbl">Offerta minima consigliata</span>'+euro(priceOf(p,s.color,s.size));
       $("#pColor").textContent=s.color;$("#pSize").textContent=s.size;
       $("#pColors").innerHTML=swatchesHTML(p,s.color);
       $("#pSizes").innerHTML=sizesHTML(p,s.color,s.size);
