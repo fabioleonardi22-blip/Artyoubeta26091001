@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "articles": [
+    {
+      "slug": "del-close-maestro-harold-chicago",
+      "title": "Del Close: il maestro dell'Harold e l'anima visionaria di Chicago",
+      "category": "Impro People",
+      "date": "2026-12-11",
+      "excerpt": "Dall'invenzione dell'Harold alla nascita dell'Improv Olympic: la carriera di Del Close, maestro anticonformista che ha segnato la storia della commedia a Chicago.",
+      "url": "/la-finestra-sul-cortile/del-close-maestro-harold-chicago/",
+      "imageQuery": "vintage theater stage",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageAlt": "Big Day Out (8392285402)",
+      "imageCredit": {
+        "name": "Eva Rinaldi",
+        "url": "https://commons.wikimedia.org/wiki/File:Big_Day_Out_(8392285402).jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Day_Out_(8392285402).jpg",
+      "imageLicense": "CC BY-SA 2.0"
+    },
     {
       "slug": "magnet-touring-company-improv-su-strada",
       "title": "Magnet Touring Company: improv su strada tra Nord Carolina, Hawaii, Providence e Canada",
