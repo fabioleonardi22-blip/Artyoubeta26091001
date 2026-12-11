@@ -290,6 +290,67 @@ async function adminCancelOrder(data,db=pool){
  }catch(e){await conn.rollback();throw e}finally{conn.release()}
 }
 
+// Raccolte fondi: stessa lista di CAMPAGNE di js/merch.js (se cambiano le date, aggiornare entrambe).
+const CAMPAGNE=[
+  {nome:"Raccolta fondi di Natale",inizio:"2026-12-20",fine:"2026-12-27"},
+  {nome:"Raccolta fondi della Befana",inizio:"2027-01-01",fine:"2027-01-06"},
+  {nome:"Raccolta fondi di Pasqua",inizio:"2027-03-22",fine:"2027-03-29"},
+  {nome:"Raccolta fondi del 1° Maggio",inizio:"2027-04-26",fine:"2027-05-02"}
+];
+const METODI_INCASSO=new Set(["Contanti","Carta","PayPal","Bonifico"]);
+const PAID_RE=/^(pagato|paid|consegnato|completed|ritirato)/i;
+const CLOSED_RE=/annullato|scaduto|rimborsato|reso/i;
+const isoDay=v=>{const d=v instanceof Date?v:new Date(String(v||"").replace(" ","T"));return Number.isNaN(d.getTime())?"":d.toISOString().slice(0,10)};
+// La campagna è nel prefisso delle note ("[Raccolta fondi di Natale] …"); in mancanza, si deduce dalla data.
+function campaignOf(notes,orderedAt){
+  const m=/^\s*\[([^\]]{3,80})\]/.exec(String(notes||""));
+  const byName=m&&CAMPAGNE.find(c=>c.nome===m[1].trim());
+  if(byName)return byName;
+  const day=isoDay(orderedAt);
+  return CAMPAGNE.find(c=>day>=c.inizio&&day<=c.fine)||null;
+}
+function mapFundraisingOrder(row){
+  const total=Number(row.total);
+  if(!Number.isFinite(total)||total<=0||CLOSED_RE.test(String(row.status||"")))return null;
+  const campaign=campaignOf(row.notes,row.ordered_at);
+  const meta=typeof row.metadata==="string"?(()=>{try{return JSON.parse(row.metadata)}catch(_){return {}}})():(row.metadata||{});
+  const paid=PAID_RE.test(String(row.status||""));
+  const method=METODI_INCASSO.has(meta.paidMethod)?meta.paidMethod:(String(row.payment_method||"")==="PayPal"?"PayPal":"In sede");
+  return {
+    id:"merch-order:"+String(row.order_code),
+    campaign:campaign?campaign.nome:"Altra raccolta fondi",
+    campaignStart:campaign?campaign.inizio:"",
+    campaignEnd:campaign?campaign.fine:"",
+    orderedAt:isoDay(row.ordered_at),
+    paidAt:paid?(isoDay(meta.paidAt)||isoDay(row.ordered_at)):"",
+    amount:Number(total.toFixed(2)),currency:"EUR",
+    pieces:Math.max(0,Number(row.pieces)||0),
+    method,paid
+  };
+}
+// Feed aggregato per il gestionale: nessun nome, telefono, email o indirizzo.
+async function fundraisingFeed(db=pool){
+  const [rows]=await db.execute("SELECT order_code,ordered_at,total,status,payment_method,notes,pieces,metadata FROM merch_orders ORDER BY id LIMIT 5000");
+  const orders=[],seen=new Set();
+  for(const r of rows){const o=mapFundraisingOrder(r);if(o&&!seen.has(o.id)){seen.add(o.id);orders.push(o)}}
+  return {ok:true,source:"artyou-fundraising-orders",orders,count:orders.length};
+}
+// Conferma dell'incasso di un'offerta (in sede o PayPal): da qui l'ordine entra nel rendiconto della raccolta.
+async function adminMarkPaid(data,db=pool){
+  const id=Number(data.id),method=String(data.method||"");
+  if(!Number.isSafeInteger(id)||id<1||!METODI_INCASSO.has(method))throw Object.assign(new Error("dati_non_validi"),{status:400});
+  const conn=await db.getConnection();
+  try{
+    await conn.beginTransaction();
+    const [[row]]=await conn.execute("SELECT id,status FROM merch_orders WHERE id=? FOR UPDATE",[id]);
+    if(!row)throw Object.assign(new Error("ordine_non_trovato"),{status:404});
+    if(PAID_RE.test(String(row.status))){await conn.rollback();return {ok:true,gia_pagato:true}}
+    if(CLOSED_RE.test(String(row.status)))throw Object.assign(new Error("ordine_non_pagabile"),{status:409});
+    await conn.execute("UPDATE merch_orders SET status='Pagato',metadata=JSON_SET(COALESCE(metadata,JSON_OBJECT()),'$.paidMethod',?,'$.paidAt',?) WHERE id=?",[method,new Date().toISOString(),id]);
+    await conn.commit();return {ok:true};
+  }catch(e){try{await conn.rollback()}catch(_){}throw e}finally{conn.release()}
+}
+
 // Iscrizioni ai corsi (Amatori ecc.): invio di riserva via Resend quando le email
 // dello Script Google (MailApp) non partono. Invia solo i destinatari richiesti.
 const ENROLL_FIELDS=["Corso","Modulo","Scelte","Nome","Cognome","Email","Telefono","Data di nascita","Codice fiscale","Sede","Giorno","Orario","Pagamento","Importo","Note"];
@@ -391,7 +452,14 @@ const server=http.createServer(async(req,res)=>{
       const data=await readBody(req);
       if(data.action==="update_variant")return send(res,200,await adminUpdateVariant(data));
       if(data.action==="cancel_order")return send(res,200,await adminCancelOrder(data));
+      if(data.action==="mark_paid")return send(res,200,await adminMarkPaid(data));
       return send(res,400,{ok:false,errore:"azione_sconosciuta"});
+    }
+    if(url.pathname==="/raccolte-feed"){
+      if(!PROXY_SECRET||!sameSecret(req.headers["x-artyou-proxy-secret"],PROXY_SECRET))return send(res,403,{ok:false,errore:"forbidden"});
+      if(req.method!=="GET")return send(res,405,{ok:false,errore:"metodo_non_consentito"});
+      if(!allowRequest(req,60,60*1000))return send(res,429,{ok:false,errore:"troppi_tentativi"});
+      return send(res,200,await fundraisingFeed());
     }
     if(url.pathname==="/siae-email"){
       if(!PROXY_SECRET||!sameSecret(req.headers["x-artyou-proxy-secret"],PROXY_SECRET))return send(res,403,{ok:false,errore:"forbidden"});
@@ -425,7 +493,7 @@ const server=http.createServer(async(req,res)=>{
     return send(res,404,{ok:false,errore:"not_found"});
   }catch(e){
     const msg=e&&e.message||"server_error";
-    const known=["dati_non_validi","ordine_non_trovato","variante_non_trovata","ordine_non_annullabile","azione_sconosciuta","campi_mancanti","telefono_non_valido","email_non_valida","sede_non_valida","carrello_vuoto","quantita_eccessiva","bad_json","too_large","destinatario_non_consentito","allegato_mancante","allegato_non_valido","allegato_troppo_grande","mail_non_configurata","mail_provider_error"];
+    const known=["dati_non_validi","ordine_non_trovato","variante_non_trovata","ordine_non_annullabile","ordine_non_pagabile","azione_sconosciuta","campi_mancanti","telefono_non_valido","email_non_valida","sede_non_valida","carrello_vuoto","quantita_eccessiva","bad_json","too_large","destinatario_non_consentito","allegato_mancante","allegato_non_valido","allegato_troppo_grande","mail_non_configurata","mail_provider_error"];
     return send(res,e&&e.status||500,{ok:false,errore:known.includes(msg)?msg:"server_error"});
   }
 });
@@ -438,5 +506,5 @@ if(require.main===module){
     setTimeout(sweep,60*1000);setInterval(sweep,15*60*1000).unref();
   }
 }
-module.exports={releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail,sendEnrollmentEmails,siaeMailRequest,sendSiaeEmail};
+module.exports={fundraisingFeed,mapFundraisingOrder,campaignOf,adminMarkPaid,releaseExpiredPaypalOrders,createOrder,adminCancelOrder,adminUpdateVariant,sendOrderEmails,sendMail,sendEnrollmentEmails,siaeMailRequest,sendSiaeEmail};
 
