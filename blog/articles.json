@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-15",
   "articles": [
+    {
+      "slug": "theatresports-sfida-squadre-lezione-fallimento",
+      "title": "Theatresports: la sfida a squadre e la lezione del fallimento",
+      "category": "Dentro l'improv",
+      "date": "2026-12-15",
+      "excerpt": "Dalla Royal Court alla scena internazionale, la dinamica a squadre del Theatresports di Keith Johnstone usa la sfida aperta per allenare prontezza e gestione dell'errore.",
+      "url": "/la-finestra-sul-cortile/theatresports-sfida-squadre-lezione-fallimento/",
+      "imageQuery": "theater stage contest",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%22Grannies%22_Play_Svetlana_Zemlyakova_Stage_Director_Theater_Praktika_Moscow_Russia.jpg/1920px-%22Grannies%22_Play_Svetlana_Zemlyakova_Stage_Director_Theater_Praktika_Moscow_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%22Grannies%22_Play_Svetlana_Zemlyakova_Stage_Director_Theater_Praktika_Moscow_Russia.jpg/1920px-%22Grannies%22_Play_Svetlana_Zemlyakova_Stage_Director_Theater_Praktika_Moscow_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageAlt": "\"Grannies\" Play Svetlana Zemlyakova Stage Director Theater Praktika Moscow Russia",
+      "imageCredit": {
+        "name": "EgorovaSvetlana",
+        "url": "https://commons.wikimedia.org/wiki/File:%22Grannies%22_Play_Svetlana_Zemlyakova_Stage_Director_Theater_Praktika_Moscow_Russia.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:%22Grannies%22_Play_Svetlana_Zemlyakova_Stage_Director_Theater_Praktika_Moscow_Russia.jpg",
+      "imageLicense": "CC BY-SA 4.0"
+    },
     {
       "slug": "del-close-maestro-harold-chicago",
       "title": "Del Close: il maestro dell'Harold e l'anima visionaria di Chicago",
@@ -406,24 +424,6 @@
     }
   ],
   "radar": [
-    {
-      "name": "Impro INvention 2026",
-      "place": "Canberra, Australia",
-      "date": "7–13 dicembre 2026",
-      "start": "2026-12-07",
-      "end": "2026-12-13",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
-    {
-      "name": "Improv Festivus",
-      "place": "Richmond, USA",
-      "date": "10–12 dicembre 2026",
-      "start": "2026-12-10",
-      "end": "2026-12-12",
-      "url": "https://improvfestivals.org/",
-      "verified": false
-    },
     {
       "name": "SF Sketchfest",
       "place": "San Francisco, USA",
