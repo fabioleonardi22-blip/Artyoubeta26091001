@@ -159,6 +159,11 @@
       "permanent": true
     },
     {
+      "source": "/compagnia",
+      "destination": "/compagnia/",
+      "permanent": true
+    },
+    {
       "source": "/spettacoli",
       "destination": "/spettacoli/",
       "permanent": true
@@ -382,6 +387,10 @@
     {
       "source": "/workshow/",
       "destination": "/workshow-corso.html"
+    },
+    {
+      "source": "/compagnia/",
+      "destination": "/compagnia.html"
     },
     {
       "source": "/spettacoli/",

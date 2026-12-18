@@ -18,6 +18,7 @@ const STATIC_URLS = [
   "/rome-improv-festival/",
   "/yep/",
   "/spettacoli/",
+  "/compagnia/",
   "/un-vortice-di-emozioni/",
   "/la-finestra-sul-cortile/",
   "/la-finestra-sul-cortile/improv-around-the-world-da-chicago-a-londra-e-barcellona/",

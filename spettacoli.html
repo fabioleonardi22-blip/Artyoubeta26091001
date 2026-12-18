@@ -377,7 +377,7 @@ footer a{color:#9AA5AE}
 <a id="artyou-trial-header-cta" href="/lezione-gratuita/" class="am-fs-body" style="background:#25D366;color:#0B2E1A;border:2px solid #79FF9C;box-shadow:0 0 0 2px rgba(121,255,156,.14),0 6px 18px rgba(37,211,102,.22);padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;"><span class="am-long">Lezione di Prova Gratuita</span><span class="am-short">Prova Gratuita</span></a>
 <label for="artyou-menu-toggle" class="artyou-menu-btn" role="button" aria-label="Apri il menu" style="display: none;"><svg class="am-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="am-close" style="display: none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></label></div>
 </header>
-
+<div aria-hidden="true" style="height: 6px; background: #7A1631;"></div><nav aria-label="Spettacoli" id="artyou-spettacoli-subnav" class="am-px am-wrap am-fs-body" style="background: #FFFFFF; border-bottom: 1px solid #E4DED2; padding: 0 120px; display: flex; gap: 32px; height: 56px; align-items: center; font-size: 15px; position: sticky; top: 96px; z-index: 400;"><span style="font-weight: 700; color: #575e64; text-transform: uppercase; letter-spacing: 1.5px; font-size: 13px;">Spettacoli</span><a href="/spettacoli/" id="artyou-sub-spettacoli" class="am-wrap" style="text-decoration: none; height: 56px; display: flex; align-items: center; box-sizing: border-box; color: #13181D; font-weight: 700; border-bottom: 3px solid #F09000;" aria-current="page">Spettacoli</a><a href="/compagnia/" id="artyou-sub-compagnia" class="am-wrap" style="text-decoration: none; height: 56px; display: flex; align-items: center; box-sizing: border-box; color: #3F474E; font-weight: 500; border-bottom: 3px solid transparent;">Compagnia</a><a href="/spettacoli/#eventi" id="artyou-sub-eventi" class="am-wrap" style="text-decoration: none; height: 56px; display: flex; align-items: center; box-sizing: border-box; color: #3F474E; font-weight: 500; border-bottom: 3px solid transparent;">Eventi</a></nav>
 <section class="hero">
 <div>
 <p class="eyebrow">In scena</p>
@@ -443,6 +443,8 @@ var FALLBACK=[
  {slug:"standup-bistrot68",title:"Stand-up comedy · lo spettacolo del corso",cat:"Stand-up",poster:"/img/standup-locandina-8-edizione.jpg",desc:"Gli allievi del corso salgono sul palco con i loro monologhi.",venue:"Bistrot68 Centocelle",addr:"",tbd:true,dates:[{label:"Data da definire"}]}
 ];
 var current="Tutti",events=[];
+function view(){return /^#eventi/i.test(location.hash)?"eventi":"spettacoli"}
+function inView(e){return view()==="eventi"?e.cat==="Eventi":e.cat!=="Eventi"}
 function badge(label,tbd){
  if(tbd)return{day:"?",month:"presto"};
  var s=String(label||"");
@@ -458,7 +460,7 @@ function badge(label,tbd){
  return{day:String(m[1]).padStart(2,"0"),month:mo[m[2].toLowerCase()]||m[2].slice(0,3).toLowerCase()};
 }
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function cats(){var out=["Tutti"];events.forEach(function(e){if(e.cat&&out.indexOf(e.cat)<0)out.push(e.cat)});return out}
+function cats(){var out=["Tutti"];events.forEach(function(e){if(inView(e)&&e.cat&&out.indexOf(e.cat)<0)out.push(e.cat)});return out}
 function renderFilters(){
  var box=document.getElementById("filters");box.innerHTML="";
  cats().forEach(function(cat){var b=document.createElement("button");b.className="filter"+(cat===current?" active":"");b.textContent=cat;b.onclick=function(){current=cat;renderFilters();render()};box.appendChild(b)});
@@ -538,7 +540,7 @@ function expandSaggi(list){
 function render(){
  var box=document.getElementById("grid"),pastBox=document.getElementById("past-grid"),empty=document.getElementById("empty"),pastEmpty=document.getElementById("past-empty");
  box.innerHTML="";pastBox.innerHTML="";
- var filtered=expandSaggi(events.filter(function(e){return current==="Tutti"||e.cat===current}));
+ var filtered=expandSaggi(events.filter(function(e){return inView(e)&&(current==="Tutti"||e.cat===current)}));
  var now=Date.now(),upcoming=filtered.filter(function(e){return eventEndTime(e)>=now}),past=filtered.filter(function(e){return eventEndTime(e)<now});
  upcoming.sort(function(a,b){return eventEndTime(a)-eventEndTime(b)});
  past.sort(function(a,b){return eventEndTime(b)-eventEndTime(a)});
@@ -549,8 +551,19 @@ function render(){
 function load(){
  events=window.ARTYOU_EVENTS_LOADED?window.ARTYOU_PUBLIC_PROGRAM():FALLBACK.filter(function(e){return !/^spettacolo-/.test(e.slug)});
  events=events.filter(function(e){return !/^(Workshop|WorkshoW)$/i.test(e.cat||e.eventType||e.tipo||"")});
+ syncView();
+}
+function syncView(){
+ var ev=view()==="eventi",on="text-decoration: none; height: 56px; display: flex; align-items: center; box-sizing: border-box; color: #13181D; font-weight: 700; border-bottom: 3px solid #F09000;",off="text-decoration: none; height: 56px; display: flex; align-items: center; box-sizing: border-box; color: #3F474E; font-weight: 500; border-bottom: 3px solid transparent;";
+ if(cats().indexOf(current)<0)current="Tutti";
+ var a=document.getElementById("artyou-sub-spettacoli"),b=document.getElementById("artyou-sub-eventi");
+ if(a){a.setAttribute("style",ev?off:on);ev?a.removeAttribute("aria-current"):a.setAttribute("aria-current","page")}
+ if(b){b.setAttribute("style",ev?on:off);ev?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")}
+ var t=document.getElementById("upcoming-title");if(t)t.textContent=ev?"Prossimi eventi":"Prossimi spettacoli";
+ var p=document.getElementById("past-title");if(p)p.textContent=ev?"Eventi passati":"Spettacoli passati";
  renderFilters();render();
 }
+window.addEventListener("hashchange",syncView);
 window.addEventListener("artyou-events-loaded",load);
 setTimeout(load,250);
 })();
