@@ -28,7 +28,7 @@
       "categoria": "Eventi",
       "tipo": "Evento",
       "data": "",
-      "capienza": null,
+      "capienza": 100,
       "prezzo": null,
       "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
     },
@@ -38,7 +38,7 @@
       "categoria": "Eventi",
       "tipo": "Evento",
       "data": "",
-      "capienza": null,
+      "capienza": 100,
       "prezzo": null,
       "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
     },
@@ -48,7 +48,7 @@
       "categoria": "Eventi",
       "tipo": "Evento",
       "data": "",
-      "capienza": null,
+      "capienza": 100,
       "prezzo": null,
       "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
     },
@@ -58,7 +58,7 @@
       "categoria": "Eventi",
       "tipo": "Evento",
       "data": "",
-      "capienza": null,
+      "capienza": 100,
       "prezzo": null,
       "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
     },
@@ -68,7 +68,7 @@
       "categoria": "Eventi",
       "tipo": "Evento",
       "data": "",
-      "capienza": null,
+      "capienza": 100,
       "prezzo": null,
       "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
     }
