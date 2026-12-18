@@ -561,7 +561,7 @@ var FALLBACK=[
 ];
 var current="Tutti",events=[];
 function view(){return /^#(eventi|aperitivo-inizio-anno|festa-di-natale|pranzi-e-aperitivi|festa-di-primavera|festa-di-fine-anno)$/i.test(location.hash)?"eventi":"spettacoli"}
-function inView(e){return view()==="eventi"?e.cat==="Eventi":e.cat!=="Eventi"}
+function inView(e){var own=/^(aperitivo-inizio-anno|festa-di-natale|pranzi-e-aperitivi|festa-di-primavera|festa-di-fine-anno)$/.test(String(e.slug||""));return view()==="eventi"?(e.cat==="Eventi"&&!own):e.cat!=="Eventi"}
 function badge(label,tbd){
  if(tbd)return{day:"?",month:"presto"};
  var s=String(label||"");

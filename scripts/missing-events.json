@@ -21,6 +21,56 @@
       "capienza": null,
       "prezzo": 15,
       "fonte": "api/mysql-events.js defaultRifConfig (Spettacolo ALL IN, sabato 13 marzo, ore 22:00, 15 €)"
+    },
+    {
+      "slug": "aperitivo-inizio-anno",
+      "titolo": "Aperitivo di Inizio Anno",
+      "categoria": "Eventi",
+      "tipo": "Evento",
+      "data": "",
+      "capienza": null,
+      "prezzo": null,
+      "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
+    },
+    {
+      "slug": "festa-di-natale",
+      "titolo": "Festa di Natale",
+      "categoria": "Eventi",
+      "tipo": "Evento",
+      "data": "",
+      "capienza": null,
+      "prezzo": null,
+      "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
+    },
+    {
+      "slug": "pranzi-e-aperitivi",
+      "titolo": "Pranzi e Aperitivi",
+      "categoria": "Eventi",
+      "tipo": "Evento",
+      "data": "",
+      "capienza": null,
+      "prezzo": null,
+      "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
+    },
+    {
+      "slug": "festa-di-primavera",
+      "titolo": "Festa di Primavera",
+      "categoria": "Eventi",
+      "tipo": "Evento",
+      "data": "",
+      "capienza": null,
+      "prezzo": null,
+      "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
+    },
+    {
+      "slug": "festa-di-fine-anno",
+      "titolo": "Festa di Fine Anno",
+      "categoria": "Eventi",
+      "tipo": "Evento",
+      "data": "",
+      "capienza": null,
+      "prezzo": null,
+      "fonte": "spettacoli.html#eventi: form di registrazione dell'evento (js/eventi-registrazione.js)"
     }
   ]
 }
