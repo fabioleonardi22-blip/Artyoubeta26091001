@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-24",
   "articles": [
+    {
+      "slug": "summer-intensive-di-io-theater",
+      "title": "L’Summer Intensive di iO Theater: cinque settimane per chi arriva da fuori",
+      "category": "Improv around the world",
+      "date": "2026-12-24",
+      "excerpt": "L’iO Summer Intensive di iO Theater: cinque settimane, cinque livelli e una performance finale per chi arriva da fuori.",
+      "url": "/la-finestra-sul-cortile/summer-intensive-di-io-theater/",
+      "imageQuery": "summer intensive theater",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Wildfire_basic_training_in_Oregon_%2848138758528%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/1/11/Wildfire_basic_training_in_Oregon_%2848138758528%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageAlt": "Wildfire basic training in Oregon (48138758528)",
+      "imageCredit": {
+        "name": "BLM Oregon & Washington",
+        "url": "https://commons.wikimedia.org/wiki/File:Wildfire_basic_training_in_Oregon_(48138758528).jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Wildfire_basic_training_in_Oregon_(48138758528).jpg",
+      "imageLicense": "Public domain"
+    },
     {
       "slug": "theatresports-sfida-squadre-lezione-fallimento",
       "title": "Theatresports: la sfida a squadre e la lezione del fallimento",
