@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "articles": [
+    {
+      "slug": "festival-radar-san-francisco-west-jordan-bethlehem-gennaio-2027",
+      "title": "Festival Radar: San Francisco, West Jordan e Bethlehem a gennaio 2027",
+      "category": "Festival Radar",
+      "date": "2026-12-28",
+      "excerpt": "Tre festival di improvvisazione negli Stati Uniti a gennaio 2027: SF Sketchfest a San Francisco, Wasatch nello Utah e SteelStacks in Pennsylvania.",
+      "url": "/la-finestra-sul-cortile/festival-radar-san-francisco-west-jordan-bethlehem-gennaio-2027/",
+      "imageQuery": "comedy festival stage",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/67/Zainab_Johnson_Melbourne_comedy_festival_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageThumb": "https://upload.wikimedia.org/wikipedia/commons/6/67/Zainab_Johnson_Melbourne_comedy_festival_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageAlt": "Zainab Johnson Melbourne comedy festival 2018",
+      "imageCredit": {
+        "name": "Harlemdartagnan",
+        "url": "https://commons.wikimedia.org/wiki/File:Zainab_Johnson_Melbourne_comedy_festival_2018.jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Zainab_Johnson_Melbourne_comedy_festival_2018.jpg",
+      "imageLicense": "CC BY-SA 4.0"
+    },
     {
       "slug": "summer-intensive-di-io-theater",
       "title": "L’Summer Intensive di iO Theater: cinque settimane per chi arriva da fuori",
@@ -493,12 +511,12 @@
       "date": "27–31 gennaio 2027",
       "start": "2027-01-27",
       "end": "2027-01-31",
-      "url": "https://oxfordimprovfest.com/",
-      "verified": true
+      "url": "https://improvfestivals.org/",
+      "verified": false
     },
     {
       "name": "The Last Word Comedy Festival",
-      "place": "Williamsburg, USA",
+      "place": "Williamsburg, United States",
       "date": "28–31 gennaio 2027",
       "start": "2027-01-28",
       "end": "2027-01-31",
@@ -507,12 +525,12 @@
     },
     {
       "name": "Edinburgh International Improv Festival",
-      "place": "Edinburgh, United Kingdom",
+      "place": "Edinburgh, Scotland",
       "date": "4–7 febbraio 2027",
       "start": "2027-02-04",
       "end": "2027-02-07",
-      "url": "https://www.edimprovfest.com/",
-      "verified": true
+      "url": "https://improvfestivals.org/",
+      "verified": false
     },
     {
       "name": "SAVI FEST 2027 - Join an Ensemble as a Solo Improvisor",
@@ -524,16 +542,37 @@
       "verified": false
     },
     {
+      "name": "ESPONTÂNEO",
+      "place": "Sintra, Portugal",
+      "date": "19–28 febbraio 2027",
+      "start": "2027-02-19",
+      "end": "2027-02-28",
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
       "name": "Sonoran All-Valley Improv (SAVI) Fest",
       "place": "Mesa, USA",
       "date": "19–21 febbraio 2027",
       "start": "2027-02-19",
       "end": "2027-02-21",
-      "url": "https://savifest.com/",
-      "verified": true
+      "url": "https://improvfestivals.org/",
+      "verified": false
+    },
+    {
+      "name": "ImproHotel Festival Februar 2027 in Nürnberg (Vollpension)",
+      "place": "Nürnberg, Deutschland",
+      "date": "19–21 febbraio 2027",
+      "start": "2027-02-19",
+      "end": "2027-02-21",
+      "url": "https://www.improfestivals.com/",
+      "verified": false
     }
   ],
   "festivalsCovered": [
+    "SF Sketchfest",
+    "Wasatch Improv Festival",
+    "SteelStacks Improv Comedy Festival",
     "The Heat",
     "Oxford Improv Festival",
     "Edinburgh International Improv Festival",
@@ -552,5 +591,5 @@
     "Imperdible. Festival Internacional de Impro de Galicia",
     "Diablo Improv Festival"
   ],
-  "radarUpdated": "2026-11-23"
+  "radarUpdated": "2026-12-28"
 }
