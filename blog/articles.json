@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "articles": [
+    {
+      "slug": "ellen-idelson-los-angeles-theatresports-diversity-scholarship",
+      "title": "Ellen Idelson: dalle origini di LA Theatresports all'eredità inclusiva",
+      "category": "Impro People",
+      "date": "2026-12-31",
+      "excerpt": "Co-fondatrice di Los Angeles Theatresports nel 1988, Ellen Idelson ha segnato la scena californiana, ispirando la borsa di studio per l'inclusione teatrale.",
+      "url": "/la-finestra-sul-cortile/ellen-idelson-los-angeles-theatresports-diversity-scholarship/",
+      "imageQuery": "improv theater stage",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Making_connections_through_theater_%288263799%29.jpg/1920px-Making_connections_through_theater_%288263799%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageThumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Making_connections_through_theater_%288263799%29.jpg/1920px-Making_connections_through_theater_%288263799%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageAlt": "Making connections through theater (8263799)",
+      "imageCredit": {
+        "name": "U.S. Air Force photo by Airman 1st Class Eve Daugherty",
+        "url": "https://commons.wikimedia.org/wiki/File:Making_connections_through_theater_(8263799).jpg"
+      },
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Making_connections_through_theater_(8263799).jpg",
+      "imageLicense": "Public domain"
+    },
     {
       "slug": "festival-radar-san-francisco-west-jordan-bethlehem-gennaio-2027",
       "title": "Festival Radar: San Francisco, West Jordan e Bethlehem a gennaio 2027",
